@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>경품 이벤트 보드 | 공공기관·지자체·대기업 진행 중 이벤트</title>
+  <meta name="description" content="공공기관·지자체·대기업의 웹 설문, 공식 유튜브 댓글, 온라인 퀴즈 경품 이벤트를 한국 시간(KST) 마감 임박 순으로 모아보는 모바일 맞춤 이벤트 보드입니다." />
+  <meta name="theme-color" content="#F4F5F7" />
+  <meta property="og:title" content="경품 이벤트 보드 — Event Finder" />
+  <meta property="og:description" content="진행 중인 공공기관·지자체·대기업 웹 설문, 유튜브 댓글, 온라인 퀴즈 경품 이벤트를 마감 임박 순으로 확인하세요." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141923'/%3E%3Cpath d='M18 32.5L27.5 42L46 22' stroke='%23FFFFFF' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="header-top">
+        <div class="brand">
+          <h1>경품 이벤트 보드</h1>
+          <p class="subtitle">공공기관·지자체·대기업 공식 링크</p>
+        </div>
+        <div class="kst-clock" id="kstDateBadge" aria-label="한국 시간 기준 날짜">
+          KST 기준 로딩 중…
+        </div>
+      </div>
+
+      <section class="summary-bar" aria-label="진행 현황 요약">
+        <div class="summary-item">
+          <span class="summary-label">진행 중</span>
+          <strong class="summary-value" id="statActive">-</strong>
+        </div>
+        <div class="summary-divider" aria-hidden="true"></div>
+        <div class="summary-item">
+          <span class="summary-label">마감 임박 (D-3)</span>
+          <strong class="summary-value is-urgent" id="statUrgent">-</strong>
+        </div>
+        <div class="summary-divider" aria-hidden="true"></div>
+        <div class="summary-item">
+          <span class="summary-label">미응모</span>
+          <strong class="summary-value is-accent" id="statUnapplied">-</strong>
+        </div>
+        <div class="summary-divider" aria-hidden="true"></div>
+        <div class="summary-item">
+          <span class="summary-label">응모 완료</span>
+          <strong class="summary-value is-done" id="statApplied">-</strong>
+        </div>
+      </section>
+    </header>
+
+    <div class="controls-sticky" id="controlsBar">
+      <div class="search-wrap">
+        <label for="searchInput" class="sr-only">이벤트 검색</label>
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="기관명, 이벤트명, 경품 검색"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <button type="button" id="searchClearBtn" class="search-clear" aria-label="검색어 지우기" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="tabs-scroll" aria-label="이벤트 분류 탭">
+        <div class="tabs-list" role="tablist" id="filterTabs">
+          <button type="button" role="tab" class="tab-btn is-active" id="tab-all" data-tab="all" aria-selected="true">
+            <span>전체</span>
+            <span class="tab-count" id="count-all">0</span>
+          </button>
+          <button type="button" role="tab" class="tab-btn" id="tab-unapplied" data-tab="unapplied" aria-selected="false">
+            <span>미응모만</span>
+            <span class="tab-count" id="count-unapplied">0</span>
+          </button>
+          <button type="button" role="tab" class="tab-btn" id="tab-survey" data-tab="survey" aria-selected="false">
+            <span>웹 설문</span>
+            <span class="tab-count" id="count-survey">0</span>
+          </button>
+          <button type="button" role="tab" class="tab-btn" id="tab-youtube" data-tab="youtube" aria-selected="false">
+            <span>유튜브 댓글</span>
+            <span class="tab-count" id="count-youtube">0</span>
+          </button>
+          <button type="button" role="tab" class="tab-btn" id="tab-quiz" data-tab="quiz" aria-selected="false">
+            <span>온라인 퀴즈</span>
+            <span class="tab-count" id="count-quiz">0</span>
+          </button>
+          <button type="button" role="tab" class="tab-btn" id="tab-applied" data-tab="applied" aria-selected="false">
+            <span>응모 완료</span>
+            <span class="tab-count" id="count-applied">0</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <main class="main-content" id="mainContent">
+      <div class="list-toolbar">
+        <p class="result-meta" id="resultMeta" aria-live="polite">불러오는 중…</p>
+        <div class="toolbar-right">
+          <span class="sort-pill">마감 임박 순</span>
+        </div>
+      </div>
+
+      <section id="eventList" class="event-list" aria-label="경품 이벤트 목록">
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+      </section>
+
+      <section id="emptyState" class="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+            <path d="M16 2v4"></path>
+            <path d="M8 2v4"></path>
+            <path d="M3 10h18"></path>
+          </svg>
+        </div>
+        <h2 class="empty-title" id="emptyTitle">조건에 맞는 이벤트가 없습니다</h2>
+        <p class="empty-desc" id="emptyDesc">검색어를 지우거나 다른 탭을 선택해 보세요.</p>
+        <button type="button" class="btn-reset" id="resetFiltersBtn">필터 초기화</button>
+      </section>
+
+      <div id="expiredToggleWrap" class="expired-toggle-wrap" hidden>
+        <button type="button" id="toggleExpiredBtn" class="expired-toggle-btn" aria-expanded="false">
+          마감된 이벤트 보기 (<span id="expiredCount">0</span>)
+        </button>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-updated" id="lastUpdatedText">데이터 업데이트: 확인 중…</p>
+      <p class="footer-note">
+        응모 완료 체크는 현재 브라우저(localStorage)에만 저장됩니다.<br />
+        본인인증·지인 태그 필수 및 사설 DB 수집성 이벤트는 제외되며, 정확한 일정과 경품은 주최 측 공식 안내를 우선 확인해 주세요.
+      </p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-message" id="toastMessage"></span>
+    <button type="button" class="toast-undo" id="toastUndoBtn" hidden>되돌리기</button>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
