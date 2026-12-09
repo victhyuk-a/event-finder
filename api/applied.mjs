@@ -55,7 +55,7 @@ function mergeChanges(ids, changes) {
   return [...result];
 }
 
-export default async function handler(request) {
+async function handleRequest(request) {
   const method = request.method;
   if (!['GET', 'POST', 'PATCH'].includes(method)) {
     return new Response(null, { status: 405, headers: { ...HEADERS, Allow: 'GET, POST, PATCH' } });
@@ -102,3 +102,5 @@ export default async function handler(request) {
     return json({ error: 'storage_unavailable' }, 503);
   }
 }
+
+export default { fetch: handleRequest };
