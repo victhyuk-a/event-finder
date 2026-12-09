@@ -1,6 +1,9 @@
 const LOCAL_KEY = 'eventFinder.applied.v1';
 const SYNC_KEY = 'eventFinder.appliedSync.v1';
 const CODE_PATTERN = /^[A-Za-z0-9_-]{43}$/;
+const API_URL = window.location.origin === 'https://victhyuk-a.github.io'
+  ? 'https://5wins-event.vercel.app/api/applied'
+  : '/api/applied';
 
 function readLocal(key, fallback) {
   try {
@@ -22,7 +25,7 @@ async function request(method, code, changes) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12000);
   try {
-    const response = await fetch('/api/applied', {
+    const response = await fetch(API_URL, {
       method,
       headers: {
         ...(code ? { Authorization: `Bearer ${code}` } : {}),
@@ -31,11 +34,16 @@ async function request(method, code, changes) {
       ...(changes ? { body: JSON.stringify({ changes }) } : {}),
       cache: 'no-store',
       signal: controller.signal,
+    }).catch((error) => {
+      if (error instanceof TypeError) throw new Error('저장 서버에 연결할 수 없습니다. 인터넷 연결을 확인해 주세요.');
+      throw error;
     });
-    if (response.status === 404 && code) throw new Error('동기화 코드를 찾을 수 없습니다.');
-    if (!response.ok) throw new Error('서버에 연결하지 못했습니다. 다시 시도해 주세요.');
-    const result = await response.json();
-    if (!Array.isArray(result.ids)) throw new Error('동기화 기록을 읽지 못했습니다.');
+    const result = await response.json().catch(() => null);
+    if (result?.error === 'code_not_found') throw new Error('동기화 코드를 찾을 수 없습니다.');
+    if (result?.error === 'invalid_changes') throw new Error('기존 응모 기록을 읽을 수 없어 연결하지 못했습니다.');
+    if (result?.error === 'storage_unavailable') throw new Error('저장 서버가 응답하지 않습니다. 잠시 후 다시 시도해 주세요.');
+    if (!response.ok) throw new Error(`동기화 요청에 실패했습니다 (${response.status}). 잠시 후 다시 시도해 주세요.`);
+    if (!Array.isArray(result?.ids)) throw new Error('동기화 기록을 읽지 못했습니다.');
     return result;
   } finally {
     clearTimeout(timeout);
@@ -132,6 +140,7 @@ export function createAppliedStore(onChange) {
         const result = code
           ? await request(changes.length ? 'PATCH' : 'GET', code, changes.length ? changes : undefined)
           : await request('POST', '', changes);
+        if (!code && !CODE_PATTERN.test(result.code || '')) throw new Error('동기화 코드를 받지 못했습니다.');
         device = { code: code || result.code, ids: result.ids, pending: [] };
         writeLocal(SYNC_KEY, device);
         const pendingLocal = Object.keys(local).filter((id) => local[id] && !result.ids.includes(id));

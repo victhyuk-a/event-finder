@@ -1,4 +1,4 @@
-import { createAppliedStore } from './applied-sync.js?v=20261209v6';
+import { createAppliedStore } from './applied-sync.js?v=20261209v7';
 
 (() => {
   'use strict';
