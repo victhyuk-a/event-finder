@@ -13,6 +13,8 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
   const OVERVIEW_ITEM_LIMIT = 4;
   const PULL_REFRESH_DISTANCE = 72;
   const DEFAULT_EVENT_TAB = 'unapplied';
+  // Let the iOS Home Screen app present out-of-scope links with its Done button.
+  const officialApplicationTarget = navigator.standalone === true ? '_self' : '_blank';
   const SECTION_IDS = ['quizzes', 'trials', 'gov24', 'attend', 'events', 'money', 'saved'];
   const VALID_SECTIONS = ['all', ...SECTION_IDS];
 
@@ -518,7 +520,7 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
         <div class="card-actions">
           <a
             href="${escapeHtml(ev.applyUrl)}"
-            target="_blank"
+            target="${officialApplicationTarget}"
             rel="noopener noreferrer"
             class="btn-apply"
           >

@@ -1,0 +1,10 @@
+{
+  "name": "생활 혜택 · 경품",
+  "short_name": "생활 혜택",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#F4F5F7",
+  "background_color": "#F4F5F7"
+}
