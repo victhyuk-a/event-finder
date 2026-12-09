@@ -1,14 +1,19 @@
+import { createAppliedStore } from './applied-sync.js?v=20261209v6';
+
 (() => {
   'use strict';
 
-  const STORAGE_APPLIED_KEY = 'eventFinder.applied.v1';
+  const STORAGE_BOOKMARKS_KEY = 'eventFinder.bookmarks.v1';
   const STORAGE_HUB_KEY = 'eventFinder.hub.v1';
   const STORAGE_MONEY_KEY = 'awesomePickle.hiddenMoney.v1';
   const EVENTS_URL = 'data/events.json';
   const HUB_URL = 'data/hub.json';
   const KST_TZ = 'Asia/Seoul';
-  const VALID_SECTIONS = ['all', 'quizzes', 'trials', 'gov24', 'attend', 'events', 'money'];
-  const SECTION_IDS = ['quizzes', 'trials', 'gov24', 'attend', 'events', 'money'];
+  const NO_DEADLINE = Infinity;
+  const OVERVIEW_DAY_LIMIT = 3;
+  const PULL_REFRESH_DISTANCE = 72;
+  const SECTION_IDS = ['quizzes', 'trials', 'gov24', 'attend', 'events', 'money', 'saved'];
+  const VALID_SECTIONS = ['all', ...SECTION_IDS];
 
   const CATEGORY_META = {
     survey: { label: '웹 설문', className: 'cat-survey' },
@@ -20,12 +25,18 @@
     activeSection: getInitialSection(),
     events: [],
     updatedAt: null,
+    refreshing: false,
+    hasLoadedData: false,
+    dataLoadFailed: false,
+    showAllDeadlineGroups: false,
     activeTab: 'all',
     searchQuery: '',
     showExpired: false,
     openQuizGuides: {},
     showTrialsTable: false,
-    appliedMap: loadJson(STORAGE_APPLIED_KEY, {}),
+    bookmarks: loadJson(STORAGE_BOOKMARKS_KEY, {}),
+    todayDeadlineOnly: false,
+    openCardDetails: new Set(),
     hubBase: { gov24Guide: null, trialsNotice: '', attend: [], trials: [], gov24: [], refundSources: [] },
     hubUser: loadJson(STORAGE_HUB_KEY, {
       attend: {},
@@ -47,6 +58,13 @@
   const els = {
     kstDateBadge: document.getElementById('kstDateBadge'),
     sectionTabs: document.getElementById('sectionTabs'),
+    deadlineOverview: document.getElementById('deadlineOverview'),
+    deadlineGroups: document.getElementById('deadlineGroups'),
+    toggleDeadlinesBtn: document.getElementById('toggleDeadlinesBtn'),
+    refreshBtn: document.getElementById('refreshBtn'),
+    refreshBtnLabel: document.getElementById('refreshBtnLabel'),
+    refreshStatus: document.getElementById('refreshStatus'),
+    pullRefreshHint: document.getElementById('pullRefreshHint'),
     summaryBar: document.getElementById('summaryBar'),
     kpiLabel0: document.getElementById('kpiLabel0'),
     kpiLabel1: document.getElementById('kpiLabel1'),
@@ -105,7 +123,27 @@
     toast: document.getElementById('toast'),
     toastMessage: document.getElementById('toastMessage'),
     toastUndoBtn: document.getElementById('toastUndoBtn'),
+    todayOverview: document.getElementById('todayOverview'),
+    todayDeadlineCount: document.getElementById('todayDeadlineCount'),
+    todayAttendCount: document.getElementById('todayAttendCount'),
+    todayUnappliedCount: document.getElementById('todayUnappliedCount'),
+    deadlineHeading: document.getElementById('deadlineHeading'),
+    mobileMoreBtn: document.getElementById('mobileMoreBtn'),
+    savedList: document.getElementById('savedList'),
+    syncStatus: document.getElementById('syncStatus'),
+    syncSetup: document.getElementById('syncSetup'),
+    syncConnected: document.getElementById('syncConnected'),
+    createSyncBtn: document.getElementById('createSyncBtn'),
+    copySyncBtn: document.getElementById('copySyncBtn'),
+    disconnectSyncBtn: document.getElementById('disconnectSyncBtn'),
+    joinSyncForm: document.getElementById('joinSyncForm'),
+    joinSyncCode: document.getElementById('joinSyncCode'),
   };
+
+  const appliedRecords = createAppliedStore((recordsChanged) => {
+    renderSyncUi();
+    if (recordsChanged) renderAll();
+  });
 
   function getInitialSection() {
     const hash = window.location.hash.replace(/^#/, '').trim();
@@ -191,26 +229,58 @@
   }
 
   function diffDaysFromKstToday(dateStr, todayKstStr) {
-    if (!dateStr) return 9999;
-    const [ty, tm, td] = todayKstStr.split('-').map(Number);
-    const [dy, dm, dd] = dateStr.split('-').map(Number);
-    const todayUtc = Date.UTC(ty, tm - 1, td);
-    const targetUtc = Date.UTC(dy, dm - 1, dd);
-    return Math.round((targetUtc - todayUtc) / 86400000);
+    const deadline = parseDeadline(dateStr);
+    if (deadline === null) return NO_DEADLINE;
+    return (deadline.getTime() - Date.parse(`${todayKstStr}T00:00:00Z`)) / 86400000;
+  }
+
+  function parseDeadline(dateStr) {
+    if (typeof dateStr !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+    const date = new Date(`${dateStr}T00:00:00Z`);
+    if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== dateStr) return null;
+    return date;
+  }
+
+  function compareDeadlineDays(a, b) {
+    if (a === b) return 0;
+    if ((a < 0) !== (b < 0)) return a < 0 ? 1 : -1;
+    return a < 0 ? b - a : a - b;
+  }
+
+  function cardDetails(key, label, content) {
+    return `<details class="card-details" data-details-key="${escapeHtml(key)}" ${state.openCardDetails.has(key) ? 'open' : ''}>
+      <summary>${escapeHtml(label)}</summary>
+      <div class="card-details-content">${content}</div>
+    </details>`;
+  }
+
+  function bookmarkButton(section, id) {
+    const key = `${section}:${id}`;
+    const saved = Object.hasOwn(state.bookmarks, key);
+    return `<button type="button" class="bookmark-button" data-bookmark="${escapeHtml(key)}" aria-label="${saved ? '저장 취소' : '항목 저장'}" aria-pressed="${saved}">
+      <span aria-hidden="true">${saved ? '★' : '☆'}</span>
+    </button>`;
+  }
+
+  function getHubListByDeadline(section, todayKst) {
+    return getMergedHubList(section).sort((a, b) => compareDeadlineDays(
+      diffDaysFromKstToday(a.deadline, todayKst),
+      diffDaysFromKstToday(b.deadline, todayKst)
+    ));
   }
 
   function formatKoreanShortDate(dateStr) {
-    if (!dateStr) return '연중 상시';
-    const [y, m, d] = dateStr.split('-').map(Number);
+    const date = parseDeadline(dateStr);
+    if (date === null) return '연중 상시';
     const weekday = new Intl.DateTimeFormat('ko-KR', {
       timeZone: 'UTC',
       weekday: 'short',
-    }).format(new Date(Date.UTC(y, m - 1, d)));
-    return `${m}.${d}(${weekday})`;
+    }).format(date);
+    return `${date.getUTCMonth() + 1}.${date.getUTCDate()}(${weekday})`;
   }
 
   function getDdayBadgeInfo(diffDays) {
-    if (diffDays === 9999) return { text: '상시', className: 'is-normal', isExpired: false };
+    if (diffDays === NO_DEADLINE) return { text: '상시', className: 'is-normal', isExpired: false };
     if (diffDays < 0) return { text: '마감', className: 'is-expired', isExpired: true };
     if (diffDays === 0) return { text: 'D-Day', className: 'is-today', isExpired: false };
     if (diffDays <= 3) return { text: `D-${diffDays}`, className: 'is-soon', isExpired: false };
@@ -313,7 +383,7 @@
       .map((ev) => {
         const diffDays = diffDaysFromKstToday(ev.deadline, todayKst);
         const badge = getDdayBadgeInfo(diffDays);
-        const applied = Boolean(state.appliedMap[ev.id]);
+        const applied = appliedRecords.has(ev.id);
         return {
           ...ev,
           diffDays,
@@ -323,11 +393,7 @@
           isApplied: applied,
         };
       })
-      .sort((a, b) => {
-        if (a.isExpired !== b.isExpired) return a.isExpired ? 1 : -1;
-        if (a.diffDays !== b.diffDays) return a.diffDays - b.diffDays;
-        return a.title.localeCompare(b.title, 'ko');
-      });
+      .sort((a, b) => compareDeadlineDays(a.diffDays, b.diffDays) || a.title.localeCompare(b.title, 'ko'));
   }
 
   /* ==========================================
@@ -408,6 +474,7 @@
       .join(' ');
     const showSourceRow = ev.sourceUrl && ev.sourceUrl !== ev.applyUrl;
     const announceInfo = ev.announceNote || (ev.announceDate ? `${ev.announceDate} 예정` : '');
+    const detailKey = `${defaultOpenQuiz ? 'quiz' : 'event'}:${ev.id}`;
 
     return `
       <article class="${cardClasses}" data-event-id="${escapeHtml(ev.id)}">
@@ -428,20 +495,15 @@
         </div>
 
         <p class="card-organizer">${escapeHtml(ev.organizer)}</p>
-        <h3 class="card-title">${escapeHtml(ev.title)}</h3>
+        <div class="card-heading-row"><h3 class="card-title">${escapeHtml(ev.title)}</h3>${bookmarkButton('events', ev.id)}</div>
 
         <div class="card-prize">
           <span class="prize-label">경품</span>
           <span class="prize-text">${escapeHtml(ev.prize)}</span>
         </div>
 
-        <p class="card-summary">${escapeHtml(ev.summary)}</p>
-
-        ${createQuizGuideHtml(ev, defaultOpenQuiz)}
-
         <div class="card-dates">
           <span class="date-item">마감 <strong>${escapeHtml(formatKoreanShortDate(ev.deadline))}</strong></span>
-          ${announceInfo ? `<span class="date-item">발표 <strong>${escapeHtml(announceInfo)}</strong></span>` : ''}
         </div>
 
         <div class="card-actions">
@@ -476,7 +538,11 @@
           </button>
         </div>
 
-        ${
+        ${cardDetails(detailKey, ev.qaList?.length ? '정답·응모 조건 보기' : '참여 조건·발표 보기', `
+          <p class="card-summary">${escapeHtml(ev.summary)}</p>
+          ${announceInfo ? `<p class="card-summary">발표 ${escapeHtml(announceInfo)}</p>` : ''}
+          ${createQuizGuideHtml(ev, true)}
+          ${
           showSourceRow
             ? `<div class="card-source-row">
                 <span>공식 공지 원문에서 세부 안내 확인</span>
@@ -485,7 +551,8 @@
                 </a>
               </div>`
             : ''
-        }
+          }
+        `)}
       </article>
     `;
   }
@@ -552,6 +619,15 @@
   }
 
   function renderEventsView(enriched) {
+    if (state.dataLoadFailed && !state.hasLoadedData) {
+      els.eventList.innerHTML = '';
+      els.emptyState.hidden = false;
+      els.emptyTitle.textContent = '데이터를 불러오지 못했습니다';
+      els.emptyDesc.textContent = '잠시 후 다시 시도해 주세요.';
+      els.resetFiltersBtn.textContent = '다시 불러오기';
+      els.resultMeta.textContent = '불러오기 오류';
+      return { active: 0, urgent: 0, unapplied: 0, applied: 0 };
+    }
     const active = enriched.filter((e) => !e.isExpired);
     const expired = enriched.filter((e) => e.isExpired);
     const urgent = active.filter((e) => e.diffDays <= 3);
@@ -681,7 +757,7 @@
   }
 
   function renderAttendView(todayKst) {
-    const all = getMergedHubList('attend');
+    const all = getHubListByDeadline('attend', todayKst);
     const doneToday = all.filter((i) => (i.checkedDates || []).includes(todayKst)).length;
     const totalMonthChecks = all.reduce((sum, i) => sum + getMonthAttendCount(i, todayKst), 0);
     const goalReached = all.filter((i) => getMonthAttendCount(i, todayKst) >= (i.targetDays || 10)).length;
@@ -691,9 +767,10 @@
       els.attendAddWrap.innerHTML = renderAddFormHtml('attend');
     }
 
-    const list = state.hubFilters.attend
-      ? all.filter((i) => !(i.checkedDates || []).includes(todayKst))
-      : all;
+    const pendingToday = all.filter((i) =>
+      diffDaysFromKstToday(i.deadline, todayKst) >= 0 && !(i.checkedDates || []).includes(todayKst)
+    );
+    const list = state.hubFilters.attend ? pendingToday : all;
 
     if (list.length === 0) {
       els.attendList.innerHTML = `
@@ -720,7 +797,7 @@
                 <span class="org-type-tag">${escapeHtml(item.org)}</span>
               </div>
 
-              <h3 class="card-title">${escapeHtml(item.title)}</h3>
+              <div class="card-heading-row"><h3 class="card-title">${escapeHtml(item.title)}</h3>${bookmarkButton('attend', item.id)}</div>
 
               <div class="attend-progress-box">
                 <div class="attend-progress-top">
@@ -739,7 +816,6 @@
               <div class="detail-dl">
                 <div class="detail-row"><span class="detail-key">비용</span><span class="detail-val"><strong>${escapeHtml(item.cost || '0원 (무료)')}</strong></span></div>
                 <div class="detail-row"><span class="detail-key">자격</span><span class="detail-val">${escapeHtml(item.eligibility || '공식 링크 참조')}</span></div>
-                <div class="detail-row"><span class="detail-key">제출·방식</span><span class="detail-val">${escapeHtml(item.submission || '매일 출석 클릭')}</span></div>
                 <div class="detail-row"><span class="detail-key">혜택</span><span class="detail-val">${escapeHtml(item.benefit || '-')}</span></div>
               </div>
 
@@ -757,6 +833,10 @@
                   <span>${checkedToday ? '✓ 오늘 완료' : '오늘 출석 체크'}</span>
                 </button>
               </div>
+              ${cardDetails(`attend:${item.id}`, '출석 조건·발표 보기', `
+                <p>출석 방식: ${escapeHtml(item.submission || '매일 출석 클릭')}</p>
+                ${item.announceDate ? `<p>발표: ${escapeHtml(item.announceDate)}</p>` : ''}
+              `)}
               ${item.isCustom ? renderCustomDeleteHtml('attend', item.id) : ''}
             </article>
           `;
@@ -764,7 +844,7 @@
         .join('');
     }
 
-    return { doneToday, total: all.length, totalMonthChecks, goalReached };
+    return { doneToday, total: all.length, totalMonthChecks, goalReached, pendingToday: pendingToday.length };
   }
 
   function renderTrialsView(todayKst) {
@@ -772,9 +852,7 @@
       els.trialsNoticeText.textContent = state.hubBase.trialsNotice;
     }
 
-    const all = getMergedHubList('trials').sort(
-      (a, b) => diffDaysFromKstToday(a.deadline, todayKst) - diffDaysFromKstToday(b.deadline, todayKst)
-    );
+    const all = getHubListByDeadline('trials', todayKst);
     const unapplied = all.filter((i) => (i.status || 'unapplied') === 'unapplied').length;
     const waiting = all.filter((i) => i.status === 'applied' || i.status === 'won_review_due').length;
     const done = all.filter((i) => i.status === 'review_done').length;
@@ -845,7 +923,7 @@
                 <span class="org-type-tag">${escapeHtml(item.org)}</span>
               </div>
 
-              <h3 class="card-title">${escapeHtml(item.title)}</h3>
+              <div class="card-heading-row"><h3 class="card-title">${escapeHtml(item.title)}</h3>${bookmarkButton('trials', item.id)}</div>
 
               <div class="card-prize">
                 <span class="prize-label">비용</span>
@@ -854,8 +932,6 @@
 
               <div class="detail-dl">
                 <div class="detail-row"><span class="detail-key">신청 자격</span><span class="detail-val">${escapeHtml(item.eligibility || '공고 참조')}</span></div>
-                <div class="detail-row"><span class="detail-key">신청 제출</span><span class="detail-val">${escapeHtml(item.applyFields || '공고 참조')}</span></div>
-                <div class="detail-row"><span class="detail-key">선정 후기</span><span class="detail-val">${escapeHtml(item.reviewFields || '선정 안내 참조')}</span></div>
               </div>
 
               <div class="card-dates">
@@ -876,6 +952,11 @@
                   <option value="closed" ${st === 'closed' ? 'selected' : ''}>미선정·종료</option>
                 </select>
               </div>
+
+              ${cardDetails(`trials:${item.id}`, '제출 항목·후기 조건 보기', `
+                <p>신청 제출: ${escapeHtml(item.applyFields || '공고 참조')}</p>
+                <p>선정 후 후기: ${escapeHtml(item.reviewFields || '선정 안내 참조')}</p>
+              `)}
 
               ${
                 item.subUrl
@@ -912,11 +993,7 @@
       els.govGuideUpdate.textContent = state.hubBase.gov24Guide.dec2026Update || '';
     }
 
-    const all = getMergedHubList('gov24').sort((a, b) => {
-      if (a.id === 'gov-custom-portal') return -1;
-      if (b.id === 'gov-custom-portal') return 1;
-      return diffDaysFromKstToday(a.deadline, todayKst) - diffDaysFromKstToday(b.deadline, todayKst);
-    });
+    const all = getHubListByDeadline('gov24', todayKst);
     const unchecked = all.filter((i) => (i.status || 'unchecked') === 'unchecked').length;
     const eligible = all.filter((i) => i.status === 'eligible').length;
     const activeDone = all.filter((i) => i.status === 'applied' || i.status === 'received').length;
@@ -962,7 +1039,7 @@
                 <span class="org-type-tag">${escapeHtml(item.org)}</span>
               </div>
 
-              <h3 class="card-title">${escapeHtml(item.title)}</h3>
+              <div class="card-heading-row"><h3 class="card-title">${escapeHtml(item.title)}</h3>${bookmarkButton('gov24', item.id)}</div>
 
               <div class="card-prize">
                 <span class="prize-label">지원</span>
@@ -1222,6 +1299,107 @@
   /* ==========================================
      MASTER RENDER & SECTION SWITCHING
      ========================================== */
+  function getDeadlineItems(enriched, todayKst) {
+    const events = enriched.map((event) => ({
+      title: event.title,
+      label: event.qaList?.length ? '비로그인 퀴즈' : '경품 이벤트',
+      deadline: event.deadline,
+      days: event.diffDays,
+      url: event.applyUrl,
+    }));
+    const deadlineSections = { trials: '무료 체험단', gov24: '지원금', attend: '출석체크' };
+    const hubItems = Object.entries(deadlineSections).flatMap(([section, label]) =>
+      getMergedHubList(section).map((item) => ({
+        title: item.title,
+        label,
+        deadline: item.deadline,
+        days: diffDaysFromKstToday(item.deadline, todayKst),
+        url: item.url,
+      }))
+    );
+    return [...events, ...hubItems]
+      .filter((item) => Number.isFinite(item.days) && item.days >= 0)
+      .sort((a, b) => a.days - b.days);
+  }
+
+  function renderDeadlineOverview(items) {
+    els.deadlineOverview.hidden = state.activeSection !== 'all' || !state.hasLoadedData;
+    if (els.deadlineOverview.hidden) return;
+
+    els.deadlineHeading.textContent = state.todayDeadlineOnly ? '오늘 마감 일정' : '다가오는 마감 일정';
+    const groups = new Map();
+    items
+      .filter((item) => !state.todayDeadlineOnly || item.days === 0)
+      .forEach((item) => {
+        if (!groups.has(item.deadline)) groups.set(item.deadline, []);
+        groups.get(item.deadline).push(item);
+      });
+
+    els.toggleDeadlinesBtn.hidden = groups.size <= OVERVIEW_DAY_LIMIT;
+    els.toggleDeadlinesBtn.setAttribute('aria-expanded', String(state.showAllDeadlineGroups));
+    els.toggleDeadlinesBtn.textContent = state.showAllDeadlineGroups ? '일정 접기' : '전체 일정 보기';
+
+    if (groups.size === 0) {
+      els.deadlineGroups.innerHTML = `<p class="deadline-empty">${state.todayDeadlineOnly ? '오늘 마감하는 일정이 없습니다.' : '예정된 마감 일정이 없습니다.'}</p>`;
+      return;
+    }
+
+    const visibleGroups = state.showAllDeadlineGroups ? [...groups] : [...groups].slice(0, OVERVIEW_DAY_LIMIT);
+    els.deadlineGroups.innerHTML = visibleGroups.map(([deadline, items]) => {
+      const badge = getDdayBadgeInfo(items[0].days);
+      const rows = items.map((item) => {
+        const title = escapeHtml(item.title);
+        const hasLink = /^https?:\/\//i.test(item.url || '');
+        return `
+          <li>
+            <span class="deadline-category">${escapeHtml(item.label)}</span>
+            ${hasLink ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${title} ↗</a>` : `<span>${title}</span>`}
+          </li>`;
+      }).join('');
+      return `
+        <div class="deadline-group">
+          <h3><time datetime="${deadline}">${formatKoreanShortDate(deadline)}</time>
+            <span class="dday-badge ${badge.className}">${badge.text}</span></h3>
+          <ul>${rows}</ul>
+        </div>`;
+    }).join('');
+  }
+
+  function renderSavedList(todayKst) {
+    if (state.activeSection !== 'saved') return;
+    const entries = Object.entries(state.bookmarks).map(([key, snapshot]) => {
+      const item = findBookmarkedItem(key) || snapshot;
+      return { ...item, key, days: diffDaysFromKstToday(item.deadline, todayKst) };
+    }).sort((a, b) => compareDeadlineDays(a.days, b.days));
+
+    els.savedList.innerHTML = entries.length ? entries.map((item) => {
+      const badge = getDdayBadgeInfo(item.days);
+      const [section, id] = item.key.split(':');
+      return `
+        <article class="event-card">
+          <div class="card-heading-row">
+            <h3 class="card-title">${escapeHtml(item.title)}</h3>
+            ${bookmarkButton(section, id)}
+          </div>
+          <div class="card-dates">
+            <span class="dday-badge ${badge.className}">${badge.text}</span>
+            <span class="date-item">${escapeHtml(formatKoreanShortDate(item.deadline))}</span>
+          </div>
+          ${/^https?:\/\//i.test(item.url || '') ? `<a class="source-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">공식 링크 ↗</a>` : ''}
+        </article>`;
+    }).join('') : '<p class="empty-state">관심 있는 항목에서 별을 눌러 여기에 저장하세요.</p>';
+  }
+
+  function findBookmarkedItem(key) {
+    const [section, id] = key.split(':');
+    if (section === 'events') {
+      const item = state.events.find((event) => event.id === id);
+      return item && { title: item.title, deadline: item.deadline, url: item.applyUrl };
+    }
+    const item = getMergedHubList(section).find((entry) => entry.id === id);
+    return item && { title: item.title, deadline: item.deadline, url: item.url };
+  }
+
   function renderAll() {
     const todayKst = getKstTodayString();
     els.kstDateBadge.textContent = formatKstHeaderDate();
@@ -1229,7 +1407,7 @@
     const showAll = state.activeSection === 'all';
     SECTION_IDS.forEach((sec) => {
       const view = document.getElementById(`view-${sec}`);
-      if (view) view.hidden = !(showAll || sec === state.activeSection);
+      if (view) view.hidden = sec !== state.activeSection && !(showAll && sec !== 'saved');
     });
 
     VALID_SECTIONS.forEach((sec) => {
@@ -1242,12 +1420,27 @@
     });
 
     const enriched = enrichEvents(state.events, todayKst);
+    const deadlineItems = getDeadlineItems(enriched, todayKst);
+    renderDeadlineOverview(deadlineItems);
+    renderSavedList(todayKst);
     const quizStats = renderVerifiedQuizzesSection(enriched);
     const trialsStats = renderTrialsView(todayKst);
     const govStats = renderGov24View(todayKst);
     const attendStats = renderAttendView(todayKst);
     const eventStats = renderEventsView(enriched);
     const moneyTotals = renderMoneyView();
+    els.todayOverview.hidden = !showAll || !state.hasLoadedData;
+    els.todayDeadlineCount.textContent = `${deadlineItems.filter((item) => item.days === 0).length}건`;
+    els.todayAttendCount.textContent = `${attendStats.pendingToday}건`;
+    els.todayUnappliedCount.textContent = `${eventStats.unapplied}건`;
+    document.querySelector('[data-today-action="deadline"]').setAttribute('aria-pressed', String(state.todayDeadlineOnly));
+    els.summaryBar.hidden = state.activeSection === 'saved';
+    document.querySelectorAll('.mobile-nav [data-navigate]').forEach((button) => {
+      const current = button.dataset.navigate === state.activeSection;
+      if (current) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    });
+    els.mobileMoreBtn.classList.toggle('is-current', !['all', 'quizzes', 'events'].includes(state.activeSection));
 
     document.getElementById('secCount-quizzes').textContent = String(quizStats.total);
     document.getElementById('secCount-trials').textContent = String(trialsStats.total);
@@ -1305,6 +1498,7 @@
 
   function switchSection(section, updateHash = true) {
     if (!VALID_SECTIONS.includes(section)) return;
+    if (section !== 'all') state.todayDeadlineOnly = false;
     state.activeSection = section;
     if (updateHash) {
       const targetHash = section === 'all' ? '' : `#${section}`;
@@ -1314,18 +1508,124 @@
   }
 
   function toggleApplied(eventId) {
-    const prev = Boolean(state.appliedMap[eventId]);
-    if (prev) delete state.appliedMap[eventId];
-    else state.appliedMap[eventId] = { appliedAt: new Date().toISOString() };
-    saveJson(STORAGE_APPLIED_KEY, state.appliedMap);
-    renderAll();
-    showToast(prev ? '응모 완료 체크를 해제했어요.' : '응모 완료로 저장했어요.', {
+    if (appliedRecords.busy) {
+      showToast('기기 연결이 끝난 뒤 다시 시도해 주세요.');
+      return;
+    }
+    const prev = appliedRecords.has(eventId);
+    appliedRecords.set(eventId, !prev);
+    showToast(prev ? '응모 완료 체크를 해제했어요.' : '응모 완료로 체크했어요.', {
       eventId,
       previousState: prev,
     });
   }
 
+  function renderSyncUi() {
+    const code = appliedRecords.code;
+    els.syncStatus.textContent = appliedRecords.status;
+    els.syncSetup.hidden = Boolean(code);
+    els.syncConnected.hidden = !code;
+    els.createSyncBtn.disabled = appliedRecords.busy;
+    els.joinSyncForm.querySelector('button').disabled = appliedRecords.busy;
+  }
+
+  function setEventTab(tab) {
+    state.activeTab = tab;
+    els.filterTabs.querySelectorAll('[data-tab]').forEach((el) => {
+      const active = el.dataset.tab === tab;
+      el.classList.toggle('is-active', active);
+      el.setAttribute('aria-selected', String(active));
+    });
+  }
+
   function bindEvents() {
+    els.refreshBtn.addEventListener('click', () => refreshBoard());
+    els.toggleDeadlinesBtn.addEventListener('click', () => {
+      state.showAllDeadlineGroups = !state.showAllDeadlineGroups;
+      renderAll();
+    });
+    els.todayOverview.addEventListener('click', (event) => {
+      const action = event.target.closest('[data-today-action]')?.dataset.todayAction;
+      if (action === 'deadline') {
+        state.todayDeadlineOnly = !state.todayDeadlineOnly;
+        renderAll();
+        els.deadlineOverview.scrollIntoView({ block: 'start' });
+      } else if (action === 'attend') {
+        state.hubFilters.attend = true;
+        els.attendOnlyPending.checked = true;
+        switchSection('attend');
+        window.scrollTo(0, 0);
+      } else if (action === 'unapplied') {
+        setEventTab('unapplied');
+        state.searchQuery = '';
+        els.searchInput.value = '';
+        els.searchClearBtn.hidden = true;
+        switchSection('events');
+        window.scrollTo(0, 0);
+      }
+    });
+    document.addEventListener('toggle', (event) => {
+      const key = event.target.dataset?.detailsKey;
+      if (!key) return;
+      if (event.target.open) state.openCardDetails.add(key);
+      else state.openCardDetails.delete(key);
+    }, true);
+    document.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.hasAttribute('data-close-dialog')) {
+        button.closest('dialog')?.close();
+      } else if (button.dataset.openDialog) {
+        button.closest('dialog')?.close();
+        document.getElementById(button.dataset.openDialog)?.showModal();
+        if (button.dataset.openDialog === 'syncDialog') appliedRecords.sync();
+      } else if (button.dataset.navigate) {
+        button.closest('dialog')?.close();
+        if (button.dataset.navigate === 'events' && state.activeSection !== 'events') setEventTab('all');
+        switchSection(button.dataset.navigate);
+        window.scrollTo(0, 0);
+      } else if (button.dataset.bookmark) {
+        const key = button.dataset.bookmark;
+        if (Object.hasOwn(state.bookmarks, key)) {
+          delete state.bookmarks[key];
+          showToast('저장 목록에서 삭제했습니다.');
+        } else {
+          const item = findBookmarkedItem(key);
+          if (!item) return;
+          state.bookmarks[key] = item;
+          showToast('저장한 항목에 추가했습니다.');
+        }
+        saveJson(STORAGE_BOOKMARKS_KEY, state.bookmarks);
+        renderAll();
+        const replacement = [...document.querySelectorAll('[data-bookmark]')]
+          .find((item) => item.dataset.bookmark === key && !item.closest('[hidden]'));
+        replacement?.focus({ preventScroll: true });
+      }
+    });
+    els.createSyncBtn.addEventListener('click', () => appliedRecords.connect());
+    els.joinSyncForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      await appliedRecords.connect(els.joinSyncCode.value.trim());
+      if (appliedRecords.code) els.joinSyncCode.value = '';
+    });
+    els.copySyncBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(appliedRecords.code);
+        els.syncStatus.textContent = '코드를 복사했습니다.';
+      } catch {
+        els.syncStatus.textContent = '복사할 코드: ' + appliedRecords.code;
+      }
+    });
+    els.disconnectSyncBtn.addEventListener('click', () => appliedRecords.disconnect());
+    document.getElementById('syncDialog').addEventListener('close', renderSyncUi);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) appliedRecords.sync();
+    });
+    window.addEventListener('online', () => appliedRecords.sync(true));
+    window.addEventListener('pageshow', () => appliedRecords.sync());
+    renderSyncUi();
+    bindPullToRefresh();
+
     els.sectionTabs.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-section]');
       if (!btn) return;
@@ -1360,12 +1660,7 @@
       if (!btn) return;
       const tab = btn.dataset.tab;
       if (tab === state.activeTab) return;
-      state.activeTab = tab;
-      els.filterTabs.querySelectorAll('[data-tab]').forEach((el) => {
-        const active = el.dataset.tab === tab;
-        el.classList.toggle('is-active', active);
-        el.setAttribute('aria-selected', String(active));
-      });
+      setEventTab(tab);
       renderAll();
     });
 
@@ -1384,15 +1679,14 @@
     });
 
     els.resetFiltersBtn.addEventListener('click', () => {
-      state.activeTab = 'all';
+      if (state.dataLoadFailed && !state.hasLoadedData) {
+        refreshBoard();
+        return;
+      }
+      setEventTab('all');
       state.searchQuery = '';
       els.searchInput.value = '';
       els.searchClearBtn.hidden = true;
-      els.filterTabs.querySelectorAll('[data-tab]').forEach((el) => {
-        const active = el.dataset.tab === 'all';
-        el.classList.toggle('is-active', active);
-        el.setAttribute('aria-selected', String(active));
-      });
       renderAll();
     });
 
@@ -1404,12 +1698,10 @@
     els.toastUndoBtn.addEventListener('click', () => {
       if (!state.lastAction) return;
       const { eventId, previousState } = state.lastAction;
-      if (previousState) state.appliedMap[eventId] = { appliedAt: new Date().toISOString() };
-      else delete state.appliedMap[eventId];
-      saveJson(STORAGE_APPLIED_KEY, state.appliedMap);
+      if (appliedRecords.busy) return;
+      appliedRecords.set(eventId, previousState);
       els.toast.hidden = true;
       state.lastAction = null;
-      renderAll();
     });
 
     els.quizzesOnlyPending.addEventListener('change', (e) => {
@@ -1680,39 +1972,112 @@
     });
   }
 
-  async function init() {
-    bindEvents();
-    els.kstDateBadge.textContent = formatKstHeaderDate();
+  function bindPullToRefresh() {
+    const touchScreen = window.matchMedia('(any-pointer: coarse)');
+    let start = null;
+    let distance = 0;
 
+    function resetPull() {
+      start = null;
+      distance = 0;
+      els.pullRefreshHint.hidden = true;
+    }
+
+    document.addEventListener('touchstart', (event) => {
+      resetPull();
+      if (!touchScreen.matches || window.scrollY > 0 || event.touches.length !== 1 || state.refreshing) return;
+      if (event.target.closest?.('a, button, input, select, textarea, label, [contenteditable]')) return;
+      const touch = event.touches[0];
+      start = { x: touch.clientX, y: touch.clientY, id: touch.identifier };
+    }, { passive: true });
+
+    document.addEventListener('touchmove', (event) => {
+      if (!start) return;
+      const touch = event.touches[0];
+      if (event.touches.length !== 1 || touch.identifier !== start.id || window.scrollY > 0 || state.refreshing) {
+        resetPull();
+        return;
+      }
+      const offsetY = touch.clientY - start.y;
+      const offsetX = Math.abs(touch.clientX - start.x);
+      if (distance === 0 && ((offsetX > 12 && offsetX >= offsetY) || offsetY < -8)) {
+        resetPull();
+        return;
+      }
+      if (distance === 0 && offsetY < 10) return;
+      if (!event.cancelable) {
+        resetPull();
+        return;
+      }
+
+      event.preventDefault();
+      distance = Math.max(0, offsetY);
+      els.pullRefreshHint.hidden = distance < 10;
+      els.pullRefreshHint.textContent = distance >= PULL_REFRESH_DISTANCE ? '놓으면 새로고침' : '아래로 당겨서 새로고침';
+    }, { passive: false });
+
+    document.addEventListener('touchend', () => {
+      const shouldRefresh = start && distance >= PULL_REFRESH_DISTANCE;
+      resetPull();
+      if (shouldRefresh) refreshBoard();
+    }, { passive: true });
+    document.addEventListener('touchcancel', resetPull, { passive: true });
+  }
+
+  let refreshStatusTimer;
+
+  async function refreshBoard(initialLoad = false) {
+    if (state.refreshing) return;
+    state.refreshing = true;
+    clearTimeout(refreshStatusTimer);
+    els.refreshBtn.setAttribute('aria-disabled', 'true');
+    els.refreshBtnLabel.textContent = '새로고침 중';
+    if (!initialLoad) els.refreshStatus.textContent = '최신 데이터를 확인 중입니다.';
+    const syncResult = appliedRecords.sync(!initialLoad);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
     try {
       const ts = Date.now();
-      const [evRes, hubRes] = await Promise.all([
-        fetch(`${EVENTS_URL}?t=${ts}`, { cache: 'no-store' }),
-        fetch(`${HUB_URL}?t=${ts}`, { cache: 'no-store' }),
-      ]);
-      if (!evRes.ok) throw new Error(`events.json HTTP ${evRes.status}`);
-      const evPayload = await evRes.json();
-      state.events = Array.isArray(evPayload.events) ? evPayload.events : [];
-      state.updatedAt = evPayload.updatedAt || null;
-
-      if (hubRes.ok) {
-        state.hubBase = await hubRes.json();
+      const options = { cache: 'no-store', signal: controller.signal };
+      const [evPayload, hubPayload] = await Promise.all([EVENTS_URL, HUB_URL].map(async (url) => {
+        const response = await fetch(`${url}?t=${ts}`, options);
+        if (!response.ok) throw new Error(`${url} HTTP ${response.status}`);
+        return response.json();
+      }));
+      if (!Array.isArray(evPayload?.events) || !hubPayload || typeof hubPayload !== 'object' || Array.isArray(hubPayload)) {
+        throw new Error('Unexpected board data format');
       }
+      state.events = evPayload.events;
+      state.updatedAt = evPayload.updatedAt || null;
+      state.hubBase = hubPayload;
+      state.hasLoadedData = true;
+      state.dataLoadFailed = false;
       mergeRefundSources();
 
       els.lastUpdatedText.textContent = `최근 업데이트: ${formatKstDateTime(state.updatedAt)}`;
       renderAll();
+      const synced = await syncResult;
+      if (!initialLoad) els.refreshStatus.textContent = synced ? '새로고침 완료' : '목록을 갱신했습니다. 응모 기록 동기화는 연결을 확인해 주세요.';
     } catch (err) {
-      els.eventList.innerHTML = '';
-      els.emptyState.hidden = false;
-      els.emptyTitle.textContent = '데이터를 불러오지 못했습니다';
-      els.emptyDesc.textContent = '잠시 후 페이지를 새로고침해 주세요.';
-      els.resetFiltersBtn.textContent = '새로고침';
-      els.resetFiltersBtn.onclick = () => window.location.reload();
-      els.resultMeta.textContent = '불러오기 오류';
+      state.dataLoadFailed = true;
+      if (!state.hasLoadedData) {
+        els.lastUpdatedText.textContent = '데이터 업데이트 확인 실패';
+        renderAll();
+      }
+      els.refreshStatus.textContent = '새로고침에 실패했습니다. 다시 시도해 주세요.';
       console.error('Failed to load board data:', err);
+    } finally {
+      clearTimeout(timeout);
+      state.refreshing = false;
+      els.refreshBtn.removeAttribute('aria-disabled');
+      els.refreshBtnLabel.textContent = '새로고침';
+      refreshStatusTimer = setTimeout(() => {
+        els.refreshStatus.textContent = '';
+      }, 4000);
     }
   }
 
-  init();
+  bindEvents();
+  els.kstDateBadge.textContent = formatKstHeaderDate();
+  refreshBoard(true);
 })();
