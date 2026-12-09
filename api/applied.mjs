@@ -2,6 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { BlobPreconditionFailedError, get, put } from '@vercel/blob';
 
 const HEADERS = { 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' };
+const MIRROR_ORIGIN = 'https://victhyuk-a.github.io';
 const CODE_PATTERN = /^[A-Za-z0-9_-]{43}$/;
 const EVENT_ID_PATTERN = /^[a-z0-9][a-z0-9_-]{0,127}$/i;
 const MAX_EVENTS = 5000;
@@ -103,4 +104,22 @@ async function handleRequest(request) {
   }
 }
 
-export default { fetch: handleRequest };
+async function fetch(request) {
+  const fromMirror = request.headers.get('origin') === MIRROR_ORIGIN;
+  if (request.method === 'OPTIONS' && !fromMirror) {
+    return new Response(null, { status: 403, headers: HEADERS });
+  }
+
+  const response = request.method === 'OPTIONS'
+    ? new Response(null, { status: 204, headers: HEADERS })
+    : await handleRequest(request);
+  response.headers.set('Vary', 'Origin');
+  if (fromMirror) {
+    response.headers.set('Access-Control-Allow-Origin', MIRROR_ORIGIN);
+    response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PATCH, OPTIONS');
+    response.headers.set('Access-Control-Allow-Headers', 'Authorization, Content-Type');
+  }
+  return response;
+}
+
+export default { fetch };
