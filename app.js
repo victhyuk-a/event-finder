@@ -7,6 +7,9 @@
   const EVENTS_URL = 'data/events.json';
   const HUB_URL = 'data/hub.json';
   const KST_TZ = 'Asia/Seoul';
+  const NO_DEADLINE = Infinity;
+  const OVERVIEW_DAY_LIMIT = 3;
+  const PULL_REFRESH_DISTANCE = 72;
   const VALID_SECTIONS = ['all', 'quizzes', 'trials', 'gov24', 'attend', 'events', 'money'];
   const SECTION_IDS = ['quizzes', 'trials', 'gov24', 'attend', 'events', 'money'];
 
@@ -20,6 +23,10 @@
     activeSection: getInitialSection(),
     events: [],
     updatedAt: null,
+    refreshing: false,
+    hasLoadedData: false,
+    dataLoadFailed: false,
+    showAllDeadlineGroups: false,
     activeTab: 'all',
     searchQuery: '',
     showExpired: false,
@@ -47,6 +54,13 @@
   const els = {
     kstDateBadge: document.getElementById('kstDateBadge'),
     sectionTabs: document.getElementById('sectionTabs'),
+    deadlineOverview: document.getElementById('deadlineOverview'),
+    deadlineGroups: document.getElementById('deadlineGroups'),
+    toggleDeadlinesBtn: document.getElementById('toggleDeadlinesBtn'),
+    refreshBtn: document.getElementById('refreshBtn'),
+    refreshBtnLabel: document.getElementById('refreshBtnLabel'),
+    refreshStatus: document.getElementById('refreshStatus'),
+    pullRefreshHint: document.getElementById('pullRefreshHint'),
     summaryBar: document.getElementById('summaryBar'),
     kpiLabel0: document.getElementById('kpiLabel0'),
     kpiLabel1: document.getElementById('kpiLabel1'),
@@ -191,26 +205,43 @@
   }
 
   function diffDaysFromKstToday(dateStr, todayKstStr) {
-    if (!dateStr) return 9999;
-    const [ty, tm, td] = todayKstStr.split('-').map(Number);
-    const [dy, dm, dd] = dateStr.split('-').map(Number);
-    const todayUtc = Date.UTC(ty, tm - 1, td);
-    const targetUtc = Date.UTC(dy, dm - 1, dd);
-    return Math.round((targetUtc - todayUtc) / 86400000);
+    const deadline = parseDeadline(dateStr);
+    if (deadline === null) return NO_DEADLINE;
+    return (deadline.getTime() - Date.parse(`${todayKstStr}T00:00:00Z`)) / 86400000;
+  }
+
+  function parseDeadline(dateStr) {
+    if (typeof dateStr !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+    const date = new Date(`${dateStr}T00:00:00Z`);
+    if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== dateStr) return null;
+    return date;
+  }
+
+  function compareDeadlineDays(a, b) {
+    if (a === b) return 0;
+    if ((a < 0) !== (b < 0)) return a < 0 ? 1 : -1;
+    return a < 0 ? b - a : a - b;
+  }
+
+  function getHubListByDeadline(section, todayKst) {
+    return getMergedHubList(section).sort((a, b) => compareDeadlineDays(
+      diffDaysFromKstToday(a.deadline, todayKst),
+      diffDaysFromKstToday(b.deadline, todayKst)
+    ));
   }
 
   function formatKoreanShortDate(dateStr) {
-    if (!dateStr) return '연중 상시';
-    const [y, m, d] = dateStr.split('-').map(Number);
+    const date = parseDeadline(dateStr);
+    if (date === null) return '연중 상시';
     const weekday = new Intl.DateTimeFormat('ko-KR', {
       timeZone: 'UTC',
       weekday: 'short',
-    }).format(new Date(Date.UTC(y, m - 1, d)));
-    return `${m}.${d}(${weekday})`;
+    }).format(date);
+    return `${date.getUTCMonth() + 1}.${date.getUTCDate()}(${weekday})`;
   }
 
   function getDdayBadgeInfo(diffDays) {
-    if (diffDays === 9999) return { text: '상시', className: 'is-normal', isExpired: false };
+    if (diffDays === NO_DEADLINE) return { text: '상시', className: 'is-normal', isExpired: false };
     if (diffDays < 0) return { text: '마감', className: 'is-expired', isExpired: true };
     if (diffDays === 0) return { text: 'D-Day', className: 'is-today', isExpired: false };
     if (diffDays <= 3) return { text: `D-${diffDays}`, className: 'is-soon', isExpired: false };
@@ -323,11 +354,7 @@
           isApplied: applied,
         };
       })
-      .sort((a, b) => {
-        if (a.isExpired !== b.isExpired) return a.isExpired ? 1 : -1;
-        if (a.diffDays !== b.diffDays) return a.diffDays - b.diffDays;
-        return a.title.localeCompare(b.title, 'ko');
-      });
+      .sort((a, b) => compareDeadlineDays(a.diffDays, b.diffDays) || a.title.localeCompare(b.title, 'ko'));
   }
 
   /* ==========================================
@@ -552,6 +579,15 @@
   }
 
   function renderEventsView(enriched) {
+    if (state.dataLoadFailed && !state.hasLoadedData) {
+      els.eventList.innerHTML = '';
+      els.emptyState.hidden = false;
+      els.emptyTitle.textContent = '데이터를 불러오지 못했습니다';
+      els.emptyDesc.textContent = '잠시 후 다시 시도해 주세요.';
+      els.resetFiltersBtn.textContent = '다시 불러오기';
+      els.resultMeta.textContent = '불러오기 오류';
+      return { active: 0, urgent: 0, unapplied: 0, applied: 0 };
+    }
     const active = enriched.filter((e) => !e.isExpired);
     const expired = enriched.filter((e) => e.isExpired);
     const urgent = active.filter((e) => e.diffDays <= 3);
@@ -681,7 +717,7 @@
   }
 
   function renderAttendView(todayKst) {
-    const all = getMergedHubList('attend');
+    const all = getHubListByDeadline('attend', todayKst);
     const doneToday = all.filter((i) => (i.checkedDates || []).includes(todayKst)).length;
     const totalMonthChecks = all.reduce((sum, i) => sum + getMonthAttendCount(i, todayKst), 0);
     const goalReached = all.filter((i) => getMonthAttendCount(i, todayKst) >= (i.targetDays || 10)).length;
@@ -772,9 +808,7 @@
       els.trialsNoticeText.textContent = state.hubBase.trialsNotice;
     }
 
-    const all = getMergedHubList('trials').sort(
-      (a, b) => diffDaysFromKstToday(a.deadline, todayKst) - diffDaysFromKstToday(b.deadline, todayKst)
-    );
+    const all = getHubListByDeadline('trials', todayKst);
     const unapplied = all.filter((i) => (i.status || 'unapplied') === 'unapplied').length;
     const waiting = all.filter((i) => i.status === 'applied' || i.status === 'won_review_due').length;
     const done = all.filter((i) => i.status === 'review_done').length;
@@ -912,11 +946,7 @@
       els.govGuideUpdate.textContent = state.hubBase.gov24Guide.dec2026Update || '';
     }
 
-    const all = getMergedHubList('gov24').sort((a, b) => {
-      if (a.id === 'gov-custom-portal') return -1;
-      if (b.id === 'gov-custom-portal') return 1;
-      return diffDaysFromKstToday(a.deadline, todayKst) - diffDaysFromKstToday(b.deadline, todayKst);
-    });
+    const all = getHubListByDeadline('gov24', todayKst);
     const unchecked = all.filter((i) => (i.status || 'unchecked') === 'unchecked').length;
     const eligible = all.filter((i) => i.status === 'eligible').length;
     const activeDone = all.filter((i) => i.status === 'applied' || i.status === 'received').length;
@@ -1222,6 +1252,66 @@
   /* ==========================================
      MASTER RENDER & SECTION SWITCHING
      ========================================== */
+  function renderDeadlineOverview(enriched, todayKst) {
+    els.deadlineOverview.hidden = state.activeSection !== 'all' || !state.hasLoadedData;
+    if (els.deadlineOverview.hidden) return;
+
+    const events = enriched.map((event) => ({
+      title: event.title,
+      label: event.qaList?.length ? '비로그인 퀴즈' : '경품 이벤트',
+      deadline: event.deadline,
+      days: event.diffDays,
+      url: event.applyUrl,
+    }));
+    const deadlineSections = { trials: '무료 체험단', gov24: '지원금', attend: '출석체크' };
+    const hubItems = Object.entries(deadlineSections).flatMap(([section, label]) =>
+      getMergedHubList(section).map((item) => ({
+        title: item.title,
+        label,
+        deadline: item.deadline,
+        days: diffDaysFromKstToday(item.deadline, todayKst),
+        url: item.url,
+      }))
+    );
+    const groups = new Map();
+    [...events, ...hubItems]
+      .filter((item) => Number.isFinite(item.days) && item.days >= 0)
+      .sort((a, b) => a.days - b.days)
+      .forEach((item) => {
+        if (!groups.has(item.deadline)) groups.set(item.deadline, []);
+        groups.get(item.deadline).push(item);
+      });
+
+    els.toggleDeadlinesBtn.hidden = groups.size <= OVERVIEW_DAY_LIMIT;
+    els.toggleDeadlinesBtn.setAttribute('aria-expanded', String(state.showAllDeadlineGroups));
+    els.toggleDeadlinesBtn.textContent = state.showAllDeadlineGroups ? '일정 접기' : '전체 일정 보기';
+
+    if (groups.size === 0) {
+      els.deadlineGroups.innerHTML = '<p class="deadline-empty">예정된 마감 일정이 없습니다.</p>';
+      return;
+    }
+
+    const visibleGroups = state.showAllDeadlineGroups ? [...groups] : [...groups].slice(0, OVERVIEW_DAY_LIMIT);
+    els.deadlineGroups.innerHTML = visibleGroups.map(([deadline, items]) => {
+      const badge = getDdayBadgeInfo(items[0].days);
+      const rows = items.map((item) => {
+        const title = escapeHtml(item.title);
+        const hasLink = /^https?:\/\//i.test(item.url || '');
+        return `
+          <li>
+            <span class="deadline-category">${escapeHtml(item.label)}</span>
+            ${hasLink ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${title} ↗</a>` : `<span>${title}</span>`}
+          </li>`;
+      }).join('');
+      return `
+        <div class="deadline-group">
+          <h3><time datetime="${deadline}">${formatKoreanShortDate(deadline)}</time>
+            <span class="dday-badge ${badge.className}">${badge.text}</span></h3>
+          <ul>${rows}</ul>
+        </div>`;
+    }).join('');
+  }
+
   function renderAll() {
     const todayKst = getKstTodayString();
     els.kstDateBadge.textContent = formatKstHeaderDate();
@@ -1242,6 +1332,7 @@
     });
 
     const enriched = enrichEvents(state.events, todayKst);
+    renderDeadlineOverview(enriched, todayKst);
     const quizStats = renderVerifiedQuizzesSection(enriched);
     const trialsStats = renderTrialsView(todayKst);
     const govStats = renderGov24View(todayKst);
@@ -1326,6 +1417,14 @@
   }
 
   function bindEvents() {
+    els.refreshBtn.addEventListener('click', () => refreshBoard());
+    els.toggleDeadlinesBtn.addEventListener('click', () => {
+      state.showAllDeadlineGroups = !state.showAllDeadlineGroups;
+      const todayKst = getKstTodayString();
+      renderDeadlineOverview(enrichEvents(state.events, todayKst), todayKst);
+    });
+    bindPullToRefresh();
+
     els.sectionTabs.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-section]');
       if (!btn) return;
@@ -1384,6 +1483,10 @@
     });
 
     els.resetFiltersBtn.addEventListener('click', () => {
+      if (state.dataLoadFailed && !state.hasLoadedData) {
+        refreshBoard();
+        return;
+      }
       state.activeTab = 'all';
       state.searchQuery = '';
       els.searchInput.value = '';
@@ -1680,39 +1783,110 @@
     });
   }
 
-  async function init() {
-    bindEvents();
-    els.kstDateBadge.textContent = formatKstHeaderDate();
+  function bindPullToRefresh() {
+    const touchScreen = window.matchMedia('(any-pointer: coarse)');
+    let start = null;
+    let distance = 0;
 
+    function resetPull() {
+      start = null;
+      distance = 0;
+      els.pullRefreshHint.hidden = true;
+    }
+
+    document.addEventListener('touchstart', (event) => {
+      resetPull();
+      if (!touchScreen.matches || window.scrollY > 0 || event.touches.length !== 1 || state.refreshing) return;
+      if (event.target.closest?.('a, button, input, select, textarea, label, [contenteditable]')) return;
+      const touch = event.touches[0];
+      start = { x: touch.clientX, y: touch.clientY, id: touch.identifier };
+    }, { passive: true });
+
+    document.addEventListener('touchmove', (event) => {
+      if (!start) return;
+      const touch = event.touches[0];
+      if (event.touches.length !== 1 || touch.identifier !== start.id || window.scrollY > 0 || state.refreshing) {
+        resetPull();
+        return;
+      }
+      const offsetY = touch.clientY - start.y;
+      const offsetX = Math.abs(touch.clientX - start.x);
+      if (distance === 0 && ((offsetX > 12 && offsetX >= offsetY) || offsetY < -8)) {
+        resetPull();
+        return;
+      }
+      if (distance === 0 && offsetY < 10) return;
+      if (!event.cancelable) {
+        resetPull();
+        return;
+      }
+
+      event.preventDefault();
+      distance = Math.max(0, offsetY);
+      els.pullRefreshHint.hidden = distance < 10;
+      els.pullRefreshHint.textContent = distance >= PULL_REFRESH_DISTANCE ? '놓으면 새로고침' : '아래로 당겨서 새로고침';
+    }, { passive: false });
+
+    document.addEventListener('touchend', () => {
+      const shouldRefresh = start && distance >= PULL_REFRESH_DISTANCE;
+      resetPull();
+      if (shouldRefresh) refreshBoard();
+    }, { passive: true });
+    document.addEventListener('touchcancel', resetPull, { passive: true });
+  }
+
+  let refreshStatusTimer;
+
+  async function refreshBoard(initialLoad = false) {
+    if (state.refreshing) return;
+    state.refreshing = true;
+    clearTimeout(refreshStatusTimer);
+    els.refreshBtn.setAttribute('aria-disabled', 'true');
+    els.refreshBtnLabel.textContent = '새로고침 중';
+    if (!initialLoad) els.refreshStatus.textContent = '최신 데이터를 확인 중입니다.';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
     try {
       const ts = Date.now();
-      const [evRes, hubRes] = await Promise.all([
-        fetch(`${EVENTS_URL}?t=${ts}`, { cache: 'no-store' }),
-        fetch(`${HUB_URL}?t=${ts}`, { cache: 'no-store' }),
-      ]);
-      if (!evRes.ok) throw new Error(`events.json HTTP ${evRes.status}`);
-      const evPayload = await evRes.json();
-      state.events = Array.isArray(evPayload.events) ? evPayload.events : [];
-      state.updatedAt = evPayload.updatedAt || null;
-
-      if (hubRes.ok) {
-        state.hubBase = await hubRes.json();
+      const options = { cache: 'no-store', signal: controller.signal };
+      const [evPayload, hubPayload] = await Promise.all([EVENTS_URL, HUB_URL].map(async (url) => {
+        const response = await fetch(`${url}?t=${ts}`, options);
+        if (!response.ok) throw new Error(`${url} HTTP ${response.status}`);
+        return response.json();
+      }));
+      if (!Array.isArray(evPayload?.events) || !hubPayload || typeof hubPayload !== 'object' || Array.isArray(hubPayload)) {
+        throw new Error('Unexpected board data format');
       }
+      state.events = evPayload.events;
+      state.updatedAt = evPayload.updatedAt || null;
+      state.hubBase = hubPayload;
+      state.hasLoadedData = true;
+      state.dataLoadFailed = false;
       mergeRefundSources();
 
       els.lastUpdatedText.textContent = `최근 업데이트: ${formatKstDateTime(state.updatedAt)}`;
       renderAll();
+      if (!initialLoad) els.refreshStatus.textContent = '새로고침 완료';
     } catch (err) {
-      els.eventList.innerHTML = '';
-      els.emptyState.hidden = false;
-      els.emptyTitle.textContent = '데이터를 불러오지 못했습니다';
-      els.emptyDesc.textContent = '잠시 후 페이지를 새로고침해 주세요.';
-      els.resetFiltersBtn.textContent = '새로고침';
-      els.resetFiltersBtn.onclick = () => window.location.reload();
-      els.resultMeta.textContent = '불러오기 오류';
+      state.dataLoadFailed = true;
+      if (!state.hasLoadedData) {
+        els.lastUpdatedText.textContent = '데이터 업데이트 확인 실패';
+        renderAll();
+      }
+      els.refreshStatus.textContent = '새로고침에 실패했습니다. 다시 시도해 주세요.';
       console.error('Failed to load board data:', err);
+    } finally {
+      clearTimeout(timeout);
+      state.refreshing = false;
+      els.refreshBtn.removeAttribute('aria-disabled');
+      els.refreshBtnLabel.textContent = '새로고침';
+      refreshStatusTimer = setTimeout(() => {
+        els.refreshStatus.textContent = '';
+      }, 4000);
     }
   }
 
-  init();
+  bindEvents();
+  els.kstDateBadge.textContent = formatKstHeaderDate();
+  refreshBoard(true);
 })();
