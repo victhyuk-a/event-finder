@@ -29,7 +29,7 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
     hasLoadedData: false,
     dataLoadFailed: false,
     showAllDeadlineGroups: false,
-    activeTab: 'all',
+    activeTab: 'unapplied',
     searchQuery: '',
     showExpired: false,
     openQuizGuides: {},
@@ -44,7 +44,7 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
       gov24: {},
       custom: { attend: [], trials: [], gov24: [] },
     }),
-    hubFilters: { quizzes: false, attend: false, trials: false, gov24: false },
+    hubFilters: { quizzes: true, attend: false, trials: false, gov24: false },
     openAddForm: { attend: false, trials: false, gov24: false },
     confirmDeleteId: null,
     moneySubTab: 'recurring',
@@ -1520,7 +1520,9 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
     state.activeSection = section;
     if (updateHash) {
       const targetHash = section === 'all' ? '' : `#${section}`;
-      history.replaceState(null, '', targetHash || window.location.pathname + window.location.search);
+      if (window.location.hash !== targetHash) {
+        history.pushState({ section }, '', targetHash || window.location.pathname + window.location.search);
+      }
     }
     renderAll();
   }
@@ -1645,7 +1647,7 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
         if (button.dataset.openDialog === 'syncDialog') appliedRecords.sync();
       } else if (button.dataset.navigate) {
         button.closest('dialog')?.close();
-        if (button.dataset.navigate === 'events' && state.activeSection !== 'events') setEventTab('all');
+        if (button.dataset.navigate === 'events' && state.activeSection !== 'events') setEventTab('unapplied');
         switchSection(button.dataset.navigate);
         window.scrollTo(0, 0);
       } else if (button.dataset.bookmark) {
@@ -1689,6 +1691,7 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
     window.addEventListener('pageshow', () => appliedRecords.sync());
     renderSyncUi();
     bindPullToRefresh();
+    bindSwipeHistoryNavigation();
 
     els.sectionTabs.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-section]');
@@ -1704,10 +1707,12 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
       document.getElementById(`view-${target}`)?.scrollIntoView({ block: 'start' });
     });
 
-    window.addEventListener('hashchange', () => {
+    const restoreSectionFromHistory = () => {
       const next = getInitialSection();
       if (next !== state.activeSection) switchSection(next, false);
-    });
+    };
+    window.addEventListener('popstate', restoreSectionFromHistory);
+    window.addEventListener('hashchange', restoreSectionFromHistory);
 
     els.toggleTrialsTableBtn.addEventListener('click', () => {
       state.showTrialsTable = !state.showTrialsTable;
@@ -2077,6 +2082,66 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
       if (shouldRefresh) refreshBoard();
     }, { passive: true });
     document.addEventListener('touchcancel', resetPull, { passive: true });
+  }
+
+  function bindSwipeHistoryNavigation() {
+    const touchScreen = window.matchMedia('(pointer: coarse)');
+    if (!touchScreen.matches) return;
+
+    const ignoredTargetSelector =
+      'a, button, input, select, textarea, label, summary, dialog, [role="tab"], [contenteditable], [data-no-history-swipe], .tabs-scroll';
+    const edgeGuard = 24;
+    const minSwipeDistance = 80;
+    const maxSwipeDuration = 1000;
+    let start = null;
+
+    document.addEventListener('touchstart', (event) => {
+      if (!touchScreen.matches || event.touches.length !== 1) {
+        start = null;
+        return;
+      }
+
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target || target.closest(ignoredTargetSelector)) {
+        start = null;
+        return;
+      }
+
+      const touch = event.touches[0];
+      if (touch.clientX <= edgeGuard || touch.clientX >= window.innerWidth - edgeGuard) {
+        start = null;
+        return;
+      }
+
+      start = {
+        x: touch.clientX,
+        y: touch.clientY,
+        time: performance.now(),
+        identifier: touch.identifier,
+      };
+    }, { passive: true });
+
+    document.addEventListener('touchend', (event) => {
+      const origin = start;
+      start = null;
+      if (!origin) return;
+
+      const touch = Array.from(event.changedTouches).find((item) => item.identifier === origin.identifier);
+      if (!touch) return;
+
+      const deltaX = touch.clientX - origin.x;
+      const deltaY = touch.clientY - origin.y;
+      if (
+        Math.abs(deltaX) < minSwipeDistance ||
+        Math.abs(deltaX) < Math.abs(deltaY) * 1.3 ||
+        performance.now() - origin.time > maxSwipeDuration
+      ) return;
+
+      if (deltaX > 0) window.history.back();
+      else window.history.forward();
+    }, { passive: true });
+
+    document.addEventListener('touchcancel', () => { start = null; }, { passive: true });
   }
 
   let refreshStatusTimer;
