@@ -164,11 +164,12 @@ body {
 }
 
 .summary-value {
-  font-size: 1.125rem;
+  font-size: 1.1rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   color: var(--text-primary);
+  white-space: nowrap;
 }
 
 .summary-value.is-urgent {

@@ -1260,10 +1260,10 @@
 
     if (state.activeSection === 'all' || state.activeSection === 'quizzes') {
       setKpiBar([
-        { label: '비로그인 퀴즈·정답', value: `${quizStats.total}건`, tone: 'is-done', jump: 'quizzes' },
-        { label: '무료 체험단 검증', value: `${trialsStats.total}건`, tone: 'is-accent', jump: 'trials' },
+        { label: '비로그인 퀴즈', value: `${quizStats.total}건`, tone: 'is-done', jump: 'quizzes' },
+        { label: '무료 체험단', value: `${trialsStats.total}건`, tone: 'is-accent', jump: 'trials' },
         { label: '정부24 지원금', value: `${govStats.total}건`, jump: 'gov24' },
-        { label: '오늘 출석 · 경품', value: `${attendStats.doneToday}/${attendStats.total} · ${eventStats.active}건`, tone: 'is-urgent', jump: 'events' },
+        { label: '진행 중 경품', value: `${eventStats.active}건`, tone: 'is-urgent', jump: 'events' },
       ]);
     } else if (state.activeSection === 'trials') {
       setKpiBar([
