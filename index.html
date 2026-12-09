@@ -15,27 +15,23 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141923'/%3E%3Cpath d='M18 32.5L27.5 42L46 22' stroke='%23FFFFFF' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261209v6" />
+  <link rel="stylesheet" href="styles.css?v=20261209v8" />
 </head>
 <body>
   <div class="app-shell">
     <header class="site-header">
       <div class="header-top">
         <div class="brand">
-          <h1 id="pageTitle">생활 혜택 · 경품 통합 현황판</h1>
-          <p class="subtitle" id="pageSubtitle">정부24 지원금 · 비로그인 공공 퀴즈 정답 · 무료 체험단 · 출석 · 경품</p>
+          <h1 id="pageTitle">생활 혜택 · 경품</h1>
+          <p class="subtitle" id="pageSubtitle">이벤트와 신청 일정을 한눈에</p>
         </div>
         <div class="kst-clock" id="kstDateBadge" aria-label="한국 시간 기준 날짜">
           KST 기준 로딩 중…
         </div>
       </div>
 
-      <div class="safety-strip" role="note">
-        <strong>승인 전 자동 제출 중지 원칙 적용:</strong> 모든 퀴즈·체험단·지원금은 공식 공고 검증과 예상 정답·제출 항목 안내까지만 제공하며, 공식 링크에서 직접 확인 후 참여하실 수 있습니다.
-      </div>
-
       <!-- Dynamic KPI / Quick Jump Strip -->
-      <section class="summary-bar summary-bar-clickable" id="summaryBar" aria-label="통합 현황 요약">
+      <section class="summary-bar summary-bar-clickable" id="summaryBar" aria-label="메뉴별 현황 요약" hidden>
         <button type="button" class="summary-item summary-btn" data-jump-section="quizzes" id="kpiBtn0">
           <span class="summary-label" id="kpiLabel0">비로그인 퀴즈</span>
           <strong class="summary-value is-done" id="kpiVal0">-</strong>
@@ -67,10 +63,10 @@
       <nav class="section-nav-scroll" aria-label="통합 현황판 영역 선택">
         <div class="section-nav" role="tablist" id="sectionTabs">
           <button type="button" role="tab" class="section-tab is-active" id="sec-all" data-section="all" aria-selected="true">
-            <span>전체 한눈에</span>
+            <span>홈</span>
           </button>
           <button type="button" role="tab" class="section-tab" id="sec-quizzes" data-section="quizzes" aria-selected="false">
-            <span>비로그인 퀴즈·정답</span>
+            <span>퀴즈</span>
             <span class="sec-count" id="secCount-quizzes">-</span>
           </button>
           <button type="button" role="tab" class="section-tab" id="sec-trials" data-section="trials" aria-selected="false">
@@ -86,7 +82,7 @@
             <span class="sec-count" id="secCount-attend">-</span>
           </button>
           <button type="button" role="tab" class="section-tab" id="sec-events" data-section="events" aria-selected="false">
-            <span>경품·설문·댓글</span>
+            <span>경품</span>
             <span class="sec-count" id="secCount-events">-</span>
           </button>
           <button type="button" role="tab" class="section-tab" id="sec-money" data-section="money" aria-selected="false">
@@ -97,29 +93,48 @@
       </nav>
     </div>
 
-    <section id="todayOverview" class="main-content today-overview" aria-labelledby="todayHeading" hidden>
-      <div class="deadline-panel">
+    <main id="mainContent">
+    <div id="homeDashboard" class="main-content dashboard">
+      <section id="todayOverview" class="dashboard-today deadline-panel" aria-labelledby="todayHeading">
         <h2 class="section-heading" id="todayHeading">오늘 할 일</h2>
         <div class="today-actions">
-          <button type="button" data-today-action="deadline"><span>오늘 마감</span><strong id="todayDeadlineCount">0건</strong></button>
-          <button type="button" data-today-action="attend"><span>오늘 미출석</span><strong id="todayAttendCount">0건</strong></button>
-          <button type="button" data-today-action="unapplied"><span>미응모</span><strong id="todayUnappliedCount">0건</strong></button>
+          <button type="button" data-today-action="deadline" aria-controls="deadlineOverview"><span>오늘 마감</span><strong id="todayDeadlineCount">–</strong><span class="today-action-label">마감 일정</span></button>
+          <button type="button" data-today-action="attend"><span>오늘 미출석</span><strong id="todayAttendCount">–</strong><span class="today-action-label">출석체크</span></button>
+          <button type="button" data-today-action="unapplied"><span>미응모 경품</span><strong id="todayUnappliedCount">–</strong><span class="today-action-label">경품 보기</span></button>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="deadlineOverview" class="main-content deadline-overview" aria-labelledby="deadlineHeading" hidden>
-      <div class="deadline-panel">
-        <h2 class="section-heading" id="deadlineHeading">다가오는 마감 일정</h2>
+      <section id="deadlineOverview" class="dashboard-deadlines deadline-panel" aria-labelledby="deadlineHeading">
+        <div class="dashboard-section-head">
+          <h2 class="section-heading" id="deadlineHeading" tabindex="-1">다가오는 마감 일정</h2>
+          <button type="button" id="clearTodayDeadlineBtn" class="dashboard-text-button" hidden>다가오는 일정으로</button>
+        </div>
+        <p id="deadlineLoadStatus" class="deadline-empty" role="status">일정을 불러오는 중입니다.</p>
         <div id="deadlineGroups"></div>
-        <button type="button" id="toggleDeadlinesBtn" class="btn-secondary-sm" aria-controls="deadlineGroups" aria-expanded="false" hidden>전체 일정 보기</button>
-      </div>
-    </section>
+        <button type="button" id="retryDashboardBtn" class="btn-secondary-sm" hidden>다시 불러오기</button>
+        <button type="button" id="toggleDeadlinesBtn" class="btn-secondary-sm dashboard-all-deadlines" aria-controls="deadlineGroups" aria-expanded="false" hidden>전체 일정 보기</button>
+      </section>
+
+      <section class="dashboard-menu deadline-panel" aria-labelledby="dashboardMenuHeading">
+        <div class="dashboard-section-head">
+          <h2 class="section-heading" id="dashboardMenuHeading">바로가기</h2>
+          <button type="button" class="dashboard-text-button" data-navigate="saved">저장한 항목</button>
+        </div>
+        <div class="dashboard-links">
+          <button type="button" data-navigate="quizzes"><strong>퀴즈·정답</strong><span id="homeQuizzesCount">로그인 없이 참여</span></button>
+          <button type="button" data-navigate="events"><strong>경품 이벤트</strong><span id="homeEventsCount">설문·댓글·퀴즈</span></button>
+          <button type="button" data-navigate="trials"><strong>무료 체험단</strong><span id="homeTrialsCount">모집 공고 보기</span></button>
+          <button type="button" data-navigate="gov24"><strong>정부24 지원금</strong><span id="homeGovCount">공고·신청 확인</span></button>
+          <button type="button" data-navigate="attend"><strong>출석체크</strong><span id="homeAttendCount">오늘 출석 기록</span></button>
+          <button type="button" data-navigate="money"><strong>놓친 돈 찾기</strong><span>환급금·정기결제</span></button>
+        </div>
+      </section>
+    </div>
 
     <!-- ==========================================================
          SECTION 1: 로그인 없이 응모 가능한 공공기관 퀴즈 검증 & 예상 정답
          ========================================================== -->
-    <section id="view-quizzes" class="section-view hub-block" aria-labelledby="heading-quizzes">
+    <section id="view-quizzes" class="section-view hub-block" aria-labelledby="heading-quizzes" hidden>
       <div class="main-content">
         <div class="section-heading-box">
           <div>
@@ -139,7 +154,7 @@
     <!-- ==========================================================
          SECTION 2: 지금 신청 가능한 무료 체험단 공식 공고 검증
          ========================================================== -->
-    <section id="view-trials" class="section-view hub-block" aria-labelledby="heading-trials">
+    <section id="view-trials" class="section-view hub-block" aria-labelledby="heading-trials" hidden>
       <div class="main-content">
         <div class="section-heading-box">
           <div>
@@ -183,7 +198,7 @@
     <!-- ==========================================================
          SECTION 3: 정부24 지원금 리스트화 & 맞춤 조회 안내
          ========================================================== -->
-    <section id="view-gov24" class="section-view hub-block" aria-labelledby="heading-gov24">
+    <section id="view-gov24" class="section-view hub-block" aria-labelledby="heading-gov24" hidden>
       <div class="main-content">
         <div class="section-heading-box">
           <div>
@@ -223,7 +238,7 @@
     <!-- ==========================================================
          SECTION 4: 매일 출석체크 현황판
          ========================================================== -->
-    <section id="view-attend" class="section-view hub-block" aria-labelledby="heading-attend">
+    <section id="view-attend" class="section-view hub-block" aria-labelledby="heading-attend" hidden>
       <div class="main-content">
         <div class="section-heading-box">
           <div>
@@ -247,7 +262,7 @@
     <!-- ==========================================================
          SECTION 5: 공공기관·지자체·대기업 경품 이벤트 전체 보드 (18건)
          ========================================================== -->
-    <section id="view-events" class="section-view hub-block" aria-labelledby="heading-events">
+    <section id="view-events" class="section-view hub-block" aria-labelledby="heading-events" hidden>
       <div class="main-content">
         <div class="section-heading-box">
           <div>
@@ -347,7 +362,7 @@
     <!-- ==========================================================
          SECTION 6: 놓친 돈 찾기 점검 보드
          ========================================================== -->
-    <section id="view-money" class="section-view hub-block" aria-labelledby="heading-money">
+    <section id="view-money" class="section-view hub-block" aria-labelledby="heading-money" hidden>
       <div class="main-content">
         <div class="section-heading-box">
           <div>
@@ -467,11 +482,13 @@
       </div>
     </section>
 
+    </main>
+
     <footer class="site-footer">
       <p class="footer-updated" id="lastUpdatedText">데이터 업데이트: 확인 중…</p>
       <p class="footer-note">
         응모 완료 기록은 동기화를 연결하면 다른 기기와 공유됩니다. 출석·체험단·지원금·메모·저장 목록은 현재 브라우저에 보관됩니다.<br />
-        정확한 일정·자격·경품은 주최 측 공식 링크 안내를 우선 확인해 주세요.
+        일정과 참여 조건을 확인하고 공식 페이지에서 직접 신청하세요.
       </p>
     </footer>
   </div>
@@ -528,6 +545,6 @@
     <button type="button" class="toast-undo" id="toastUndoBtn" hidden>되돌리기</button>
   </div>
 
-  <script src="app.js?v=20261209v7" type="module"></script>
+  <script src="app.js?v=20261209v8" type="module"></script>
 </body>
 </html>
