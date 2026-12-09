@@ -15,7 +15,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141923'/%3E%3Cpath d='M18 32.5L27.5 42L46 22' stroke='%23FFFFFF' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261209v5" />
+  <link rel="stylesheet" href="styles.css?v=20261209v6" />
 </head>
 <body>
   <div class="app-shell">
@@ -56,6 +56,10 @@
           <strong class="summary-value is-urgent" id="kpiVal3">-</strong>
         </button>
       </section>
+      <div class="personal-menu">
+        <button type="button" class="btn-secondary-sm" data-navigate="saved">저장한 항목</button>
+        <button type="button" class="btn-secondary-sm" data-open-dialog="syncDialog">응모 기록 동기화</button>
+      </div>
     </header>
 
     <!-- Sticky Global Section Switcher -->
@@ -93,6 +97,17 @@
       </nav>
     </div>
 
+    <section id="todayOverview" class="main-content today-overview" aria-labelledby="todayHeading" hidden>
+      <div class="deadline-panel">
+        <h2 class="section-heading" id="todayHeading">오늘 할 일</h2>
+        <div class="today-actions">
+          <button type="button" data-today-action="deadline"><span>오늘 마감</span><strong id="todayDeadlineCount">0건</strong></button>
+          <button type="button" data-today-action="attend"><span>오늘 미출석</span><strong id="todayAttendCount">0건</strong></button>
+          <button type="button" data-today-action="unapplied"><span>미응모</span><strong id="todayUnappliedCount">0건</strong></button>
+        </div>
+      </div>
+    </section>
+
     <section id="deadlineOverview" class="main-content deadline-overview" aria-labelledby="deadlineHeading" hidden>
       <div class="deadline-panel">
         <h2 class="section-heading" id="deadlineHeading">다가오는 마감 일정</h2>
@@ -110,7 +125,7 @@
           <div>
             <span class="section-step-tag">검증 완료 · 비로그인 0원</span>
             <h2 class="section-heading" id="heading-quizzes">로그인 없이 응모 가능한 공공기관 퀴즈 검증 및 예상 정답</h2>
-            <p class="section-subdesc">공식 공고에서 참가비(0원)·비로그인 자격·마감일·제출 항목을 확인하고, 문항별 예상 정답과 공식 출처 원문 근거를 모두 펼쳐 두었습니다.</p>
+            <p class="section-subdesc">공식 공고에서 참가비·로그인 조건·마감일을 확인했습니다. 카드에서 문항별 예상 정답과 공식 근거를 펼쳐 볼 수 있습니다.</p>
           </div>
           <label class="inline-check">
             <input type="checkbox" id="quizzesOnlyPending" />
@@ -445,14 +460,59 @@
       </div>
     </section>
 
+    <section id="view-saved" class="section-view hub-block" aria-labelledby="savedHeading" hidden>
+      <div class="main-content">
+        <h2 class="section-heading" id="savedHeading">저장한 항목</h2>
+        <div id="savedList" class="event-list"></div>
+      </div>
+    </section>
+
     <footer class="site-footer">
       <p class="footer-updated" id="lastUpdatedText">데이터 업데이트: 확인 중…</p>
       <p class="footer-note">
-        모든 응모·출석·체험단·지원금·절감 기록은 현재 브라우저(localStorage)에만 저장되며 자동 제출되지 않습니다.<br />
+        응모 완료 기록은 동기화를 연결하면 다른 기기와 공유됩니다. 출석·체험단·지원금·메모·저장 목록은 현재 브라우저에 보관됩니다.<br />
         정확한 일정·자격·경품은 주최 측 공식 링크 안내를 우선 확인해 주세요.
       </p>
     </footer>
   </div>
+
+  <nav class="mobile-nav" aria-label="주요 메뉴">
+    <button type="button" data-navigate="all">홈</button>
+    <button type="button" data-navigate="quizzes">퀴즈</button>
+    <button type="button" data-navigate="events">경품</button>
+    <button type="button" id="mobileMoreBtn" data-open-dialog="moreDialog" aria-haspopup="dialog">더보기</button>
+  </nav>
+
+  <dialog id="moreDialog" class="menu-dialog" aria-labelledby="moreHeading">
+    <div class="menu-dialog-heading"><h2 id="moreHeading">더보기</h2><button type="button" class="btn-secondary-sm" data-close-dialog>닫기</button></div>
+    <div class="more-links">
+      <button type="button" data-navigate="trials">무료 체험단</button>
+      <button type="button" data-navigate="gov24">정부24 지원금</button>
+      <button type="button" data-navigate="attend">출석체크</button>
+      <button type="button" data-navigate="money">놓친 돈 찾기</button>
+      <button type="button" data-navigate="saved">저장한 항목</button>
+      <button type="button" data-open-dialog="syncDialog">응모 기록 동기화</button>
+    </div>
+  </dialog>
+
+  <dialog id="syncDialog" class="menu-dialog" aria-labelledby="syncHeading">
+    <div class="menu-dialog-heading"><h2 id="syncHeading">응모 기록 동기화</h2><button type="button" class="btn-secondary-sm" data-close-dialog>닫기</button></div>
+    <p id="syncStatus" role="status"></p>
+    <div id="syncSetup">
+      <p>처음 연결할 때는 기존 응모 체크가 있는 기기에서 코드를 만들어 주세요.</p>
+      <button type="button" class="btn-secondary-sm" id="createSyncBtn">내 코드 만들기</button>
+      <form id="joinSyncForm" class="sync-form">
+        <label for="joinSyncCode">다른 기기의 코드</label>
+        <input type="password" id="joinSyncCode" class="form-control" autocomplete="off" autocapitalize="off" spellcheck="false" required />
+        <button type="submit" class="btn-secondary-sm">코드로 연결</button>
+      </form>
+    </div>
+    <div id="syncConnected" hidden>
+      <p>다른 기기에서도 같은 코드를 입력하세요. 이 코드는 응모 기록의 비밀번호처럼 보관해 주세요.</p>
+      <button type="button" class="btn-secondary-sm" id="copySyncBtn">내 코드 복사</button>
+      <button type="button" class="btn-secondary-sm" id="disconnectSyncBtn">이 기기 연결 해제</button>
+    </div>
+  </dialog>
 
   <div class="pull-refresh-hint" id="pullRefreshHint" aria-hidden="true" hidden></div>
   <div class="refresh-controls">
@@ -468,6 +528,6 @@
     <button type="button" class="toast-undo" id="toastUndoBtn" hidden>되돌리기</button>
   </div>
 
-  <script src="app.js?v=20261209v5" defer></script>
+  <script src="app.js?v=20261209v6" type="module"></script>
 </body>
 </html>
