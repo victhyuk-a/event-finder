@@ -1571,3 +1571,214 @@ body {
   white-space: normal;
 }
 
+/* ==========================================
+   All-in-One Overview & Section Blocks (v3)
+   ========================================== */
+.safety-strip {
+  margin-bottom: 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
+  word-break: keep-all;
+}
+
+.safety-strip strong {
+  color: var(--text-primary);
+}
+
+.summary-btn {
+  border: none;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  padding: 4px 6px;
+  transition: background-color var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.summary-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.global-nav-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(244, 245, 247, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 8px 16px 8px;
+  border-bottom: 1px solid rgba(229, 232, 235, 0.9);
+}
+
+.global-nav-sticky .section-nav-scroll {
+  margin-bottom: 0;
+}
+
+@media (min-width: 600px) {
+  .global-nav-sticky {
+    padding: 10px 24px;
+  }
+}
+
+.hub-block {
+  padding-top: 6px;
+}
+
+.hub-block + .hub-block:not([hidden]) {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-light);
+}
+
+.section-heading-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.section-step-tag {
+  display: inline-block;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+  background: var(--accent-blue-soft);
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 5px;
+}
+
+.section-heading {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  color: var(--text-primary);
+  word-break: keep-all;
+}
+
+.section-subdesc {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  word-break: keep-all;
+  max-width: 560px;
+}
+
+.events-filter-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.events-filter-card .tabs-scroll {
+  margin: 0;
+  padding: 0;
+}
+
+/* Gov24 Structured Scope Guide Card */
+.gov24-guide-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 14px 15px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gov24-guide-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+@media (min-width: 560px) {
+  .gov24-guide-row {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+  }
+}
+
+.gov24-guide-badge {
+  flex-shrink: 0;
+  font-size: 0.73rem;
+  font-weight: 750;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.gov24-guide-badge.is-public {
+  color: var(--done-text);
+  background: var(--done-bg);
+  border: 1px solid var(--done-border);
+}
+
+.gov24-guide-badge.is-auth {
+  color: var(--cat-survey-text);
+  background: var(--cat-survey-bg);
+}
+
+.gov24-guide-badge.is-new {
+  color: var(--soon-text);
+  background: var(--soon-bg);
+  border: 1px solid var(--soon-border);
+}
+
+.gov24-guide-row p {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+/* Free Trials Comparison Table */
+.comparison-card {
+  margin-bottom: 12px;
+}
+
+.comparison-card[hidden] {
+  display: none;
+}
+
+.comparison-title {
+  margin: 0 0 10px;
+  font-size: 0.94rem;
+  font-weight: 750;
+  color: var(--text-primary);
+}
+
+.comparison-table th,
+.comparison-table td {
+  white-space: normal;
+  vertical-align: top;
+  min-width: 130px;
+  line-height: 1.45;
+}
+
+.comparison-table td:nth-child(3) {
+  min-width: 96px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+

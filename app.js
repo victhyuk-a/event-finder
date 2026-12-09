@@ -7,7 +7,8 @@
   const EVENTS_URL = 'data/events.json';
   const HUB_URL = 'data/hub.json';
   const KST_TZ = 'Asia/Seoul';
-  const VALID_SECTIONS = ['events', 'attend', 'trials', 'gov24', 'money'];
+  const VALID_SECTIONS = ['all', 'quizzes', 'trials', 'gov24', 'attend', 'events', 'money'];
+  const SECTION_IDS = ['quizzes', 'trials', 'gov24', 'attend', 'events', 'money'];
 
   const CATEGORY_META = {
     survey: { label: '웹 설문', className: 'cat-survey' },
@@ -23,15 +24,16 @@
     searchQuery: '',
     showExpired: false,
     openQuizGuides: {},
+    showTrialsTable: false,
     appliedMap: loadJson(STORAGE_APPLIED_KEY, {}),
-    hubBase: { attend: [], trials: [], gov24: [], refundSources: [] },
+    hubBase: { gov24Guide: null, trialsNotice: '', attend: [], trials: [], gov24: [], refundSources: [] },
     hubUser: loadJson(STORAGE_HUB_KEY, {
       attend: {},
       trials: {},
       gov24: {},
       custom: { attend: [], trials: [], gov24: [] },
     }),
-    hubFilters: { attend: false, trials: false, gov24: false },
+    hubFilters: { quizzes: false, attend: false, trials: false, gov24: false },
     openAddForm: { attend: false, trials: false, gov24: false },
     confirmDeleteId: null,
     moneySubTab: 'recurring',
@@ -45,6 +47,7 @@
   const els = {
     kstDateBadge: document.getElementById('kstDateBadge'),
     sectionTabs: document.getElementById('sectionTabs'),
+    summaryBar: document.getElementById('summaryBar'),
     kpiLabel0: document.getElementById('kpiLabel0'),
     kpiLabel1: document.getElementById('kpiLabel1'),
     kpiLabel2: document.getElementById('kpiLabel2'),
@@ -53,6 +56,15 @@
     kpiVal1: document.getElementById('kpiVal1'),
     kpiVal2: document.getElementById('kpiVal2'),
     kpiVal3: document.getElementById('kpiVal3'),
+    verifiedQuizList: document.getElementById('verifiedQuizList'),
+    quizzesOnlyPending: document.getElementById('quizzesOnlyPending'),
+    trialsNoticeText: document.getElementById('trialsNoticeText'),
+    toggleTrialsTableBtn: document.getElementById('toggleTrialsTableBtn'),
+    trialsTableWrap: document.getElementById('trialsTableWrap'),
+    trialsComparisonBody: document.getElementById('trialsComparisonBody'),
+    govGuidePublic: document.getElementById('govGuidePublic'),
+    govGuideAuth: document.getElementById('govGuideAuth'),
+    govGuideUpdate: document.getElementById('govGuideUpdate'),
     searchInput: document.getElementById('searchInput'),
     searchClearBtn: document.getElementById('searchClearBtn'),
     filterTabs: document.getElementById('filterTabs'),
@@ -64,7 +76,6 @@
     resetFiltersBtn: document.getElementById('resetFiltersBtn'),
     expiredToggleWrap: document.getElementById('expiredToggleWrap'),
     toggleExpiredBtn: document.getElementById('toggleExpiredBtn'),
-    expiredCount: document.getElementById('expiredCount'),
     attendList: document.getElementById('attendList'),
     trialsList: document.getElementById('trialsList'),
     gov24List: document.getElementById('gov24List'),
@@ -98,7 +109,7 @@
 
   function getInitialSection() {
     const hash = window.location.hash.replace(/^#/, '').trim();
-    return VALID_SECTIONS.includes(hash) ? hash : 'events';
+    return VALID_SECTIONS.includes(hash) ? hash : 'all';
   }
 
   function loadJson(key, fallback) {
@@ -116,7 +127,7 @@
     try {
       window.localStorage.setItem(key, JSON.stringify(value));
     } catch {
-      // Ignore quota / private browsing errors
+      // Ignore storage quota / private mode errors
     }
   }
 
@@ -189,7 +200,7 @@
   }
 
   function formatKoreanShortDate(dateStr) {
-    if (!dateStr) return '상시';
+    if (!dateStr) return '연중 상시';
     const [y, m, d] = dateStr.split('-').map(Number);
     const weekday = new Intl.DateTimeFormat('ko-KR', {
       timeZone: 'UTC',
@@ -246,6 +257,10 @@
       els[`kpiLabel${idx}`].textContent = it.label;
       els[`kpiVal${idx}`].textContent = it.value;
       els[`kpiVal${idx}`].className = `summary-value ${it.tone || ''}`.trim();
+      const btn = document.getElementById(`kpiBtn${idx}`);
+      if (btn && it.jump) {
+        btn.setAttribute('data-jump-section', it.jump);
+      }
     });
   }
 
@@ -253,7 +268,7 @@
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard
         .writeText(text)
-        .then(() => showToast(`정답 "${text}" 복사 완료 — 공식 폼에 붙여넣으세요.`))
+        .then(() => showToast(`정답 입력값 "${text}" 복사 완료 — 공식 페이지에 붙여넣으세요.`))
         .catch(() => showToast(`복사할 정답: ${text}`));
     } else {
       showToast(`복사할 정답: ${text}`);
@@ -293,9 +308,6 @@
     return { monthlySaved, yearlySaved: monthlySaved * 12, onetimeTotal, checkedCount };
   }
 
-  /* ==========================================
-     EVENTS & QUIZ VIEW
-     ========================================== */
   function enrichEvents(rawEvents, todayKst) {
     return rawEvents
       .map((ev) => {
@@ -318,6 +330,194 @@
       });
   }
 
+  /* ==========================================
+     SECTION 1: VERIFIED NO-LOGIN QUIZZES
+     ========================================== */
+  function createQuizGuideHtml(ev, defaultOpen = false) {
+    if (!Array.isArray(ev.qaList) || ev.qaList.length === 0) return '';
+    const stateKey = `${defaultOpen ? 'sec1' : 'sec5'}-${ev.id}`;
+    const isOpen =
+      state.openQuizGuides[stateKey] !== undefined ? Boolean(state.openQuizGuides[stateKey]) : defaultOpen;
+
+    return `
+      <div class="quiz-guide">
+        <button
+          type="button"
+          class="quiz-guide-toggle"
+          data-action="toggle-quiz-guide"
+          data-key="${escapeHtml(stateKey)}"
+          aria-expanded="${isOpen ? 'true' : 'false'}"
+        >
+          <span>
+            예상 정답 · 공식 근거 (${ev.qaList.length}문항)
+            <span class="quiz-guide-pill">비로그인 검증 완료</span>
+          </span>
+          <span class="quiz-guide-chevron">${isOpen ? '접기 ▲' : '보기 ▼'}</span>
+        </button>
+        <div class="quiz-guide-body" ${isOpen ? '' : 'hidden'}>
+          ${
+            ev.cost || ev.eligibility || ev.submission
+              ? `<div class="quiz-meta-box">
+                  ${ev.cost ? `<div><strong>비용:</strong> ${escapeHtml(ev.cost)}</div>` : ''}
+                  ${ev.eligibility ? `<div><strong>신청 자격:</strong> ${escapeHtml(ev.eligibility)}</div>` : ''}
+                  ${ev.submission ? `<div><strong>제출 항목:</strong> ${escapeHtml(ev.submission)}</div>` : ''}
+                </div>`
+              : ''
+          }
+          ${ev.qaList
+            .map(
+              (qa) => `
+                <div class="qa-item">
+                  <p class="qa-question">${escapeHtml(qa.q)}</p>
+                  <div class="qa-answer-row">
+                    <span class="qa-answer-badge">${escapeHtml(qa.answerLabel)}</span>
+                    <button
+                      type="button"
+                      class="btn-copy-ans"
+                      data-action="copy-answer"
+                      data-copy="${escapeHtml(qa.copyText)}"
+                    >
+                      입력값 복사 (${escapeHtml(qa.copyText)})
+                    </button>
+                  </div>
+                  <p class="qa-basis"><strong>공식 근거:</strong> ${escapeHtml(qa.basis)}</p>
+                  ${
+                    qa.basisUrl
+                      ? `<a href="${escapeHtml(qa.basisUrl)}" target="_blank" rel="noopener noreferrer" class="source-link">
+                          근거 원문 확인: ${escapeHtml(qa.basisTitle || '공식 페이지')} ↗
+                        </a>`
+                      : ''
+                  }
+                </div>
+              `
+            )
+            .join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function createEventCardHtml(ev, defaultOpenQuiz = false) {
+    const cat = CATEGORY_META[ev.category] || { label: ev.category, className: 'cat-survey' };
+    const cardClasses = [
+      'event-card',
+      ev.isApplied ? 'is-applied' : '',
+      ev.isExpired ? 'is-expired' : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    const showSourceRow = ev.sourceUrl && ev.sourceUrl !== ev.applyUrl;
+    const announceInfo = ev.announceNote || (ev.announceDate ? `${ev.announceDate} 예정` : '');
+
+    return `
+      <article class="${cardClasses}" data-event-id="${escapeHtml(ev.id)}">
+        <div class="card-badges">
+          <div class="badge-group">
+            <span class="dday-badge ${ev.ddayClass}">${escapeHtml(ev.ddayText)}</span>
+            <span class="cat-badge ${cat.className}">${escapeHtml(cat.label)}</span>
+            <span class="org-type-tag">${escapeHtml(ev.organizerType)}</span>
+          </div>
+          ${
+            ev.isApplied
+              ? `<span class="applied-pill">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  응모 완료
+                </span>`
+              : ''
+          }
+        </div>
+
+        <p class="card-organizer">${escapeHtml(ev.organizer)}</p>
+        <h3 class="card-title">${escapeHtml(ev.title)}</h3>
+
+        <div class="card-prize">
+          <span class="prize-label">경품</span>
+          <span class="prize-text">${escapeHtml(ev.prize)}</span>
+        </div>
+
+        <p class="card-summary">${escapeHtml(ev.summary)}</p>
+
+        ${createQuizGuideHtml(ev, defaultOpenQuiz)}
+
+        <div class="card-dates">
+          <span class="date-item">마감 <strong>${escapeHtml(formatKoreanShortDate(ev.deadline))}</strong></span>
+          ${announceInfo ? `<span class="date-item">발표 <strong>${escapeHtml(announceInfo)}</strong></span>` : ''}
+        </div>
+
+        <div class="card-actions">
+          <a
+            href="${escapeHtml(ev.applyUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-apply"
+          >
+            <span>${ev.isExpired ? '링크 확인' : '공식 응모 바로가기'}</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            class="btn-check ${ev.isApplied ? 'is-checked' : ''}"
+            data-action="toggle-apply"
+            data-id="${escapeHtml(ev.id)}"
+            aria-pressed="${ev.isApplied ? 'true' : 'false'}"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              ${
+                ev.isApplied
+                  ? '<path d="M20 6 9 17l-5-5"/>'
+                  : '<rect x="3" y="3" width="18" height="18" rx="4"/>'
+              }
+            </svg>
+            <span>${ev.isApplied ? '완료됨' : '응모 체크'}</span>
+          </button>
+        </div>
+
+        ${
+          showSourceRow
+            ? `<div class="card-source-row">
+                <span>공식 공지 원문에서 세부 안내 확인</span>
+                <a href="${escapeHtml(ev.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="source-link">
+                  공식 공지 ↗
+                </a>
+              </div>`
+            : ''
+        }
+      </article>
+    `;
+  }
+
+  function renderVerifiedQuizzesSection(enriched) {
+    const verifiedQuizzes = enriched.filter(
+      (ev) => !ev.isExpired && Array.isArray(ev.qaList) && ev.qaList.length > 0
+    );
+    const list = state.hubFilters.quizzes
+      ? verifiedQuizzes.filter((ev) => !ev.isApplied)
+      : verifiedQuizzes;
+
+    if (list.length === 0) {
+      els.verifiedQuizList.innerHTML = `
+        <div class="empty-state">
+          <h3 class="empty-title">검증된 비로그인 공공기관 퀴즈에 모두 응모 완료했어요!</h3>
+          <p class="empty-desc">‘미응모만’ 필터를 해제하면 전체 예상 정답과 공식 근거를 다시 볼 수 있습니다.</p>
+        </div>`;
+    } else {
+      els.verifiedQuizList.innerHTML = list.map((ev) => createEventCardHtml(ev, true)).join('');
+    }
+
+    return {
+      total: verifiedQuizzes.length,
+      unapplied: verifiedQuizzes.filter((q) => !q.isApplied).length,
+      done: verifiedQuizzes.filter((q) => q.isApplied).length,
+    };
+  }
+
+  /* ==========================================
+     SECTION 5: FULL GIVEAWAY EVENTS BOARD
+     ========================================== */
   function matchesSearch(ev, query) {
     if (!query) return true;
     const catLabel = CATEGORY_META[ev.category]?.label || '';
@@ -351,178 +551,12 @@
     return ev.category === tab;
   }
 
-  function createQuizGuideHtml(ev) {
-    if (!Array.isArray(ev.qaList) || ev.qaList.length === 0) return '';
-    const isOpen = Boolean(state.openQuizGuides[ev.id]);
-    return `
-      <div class="quiz-guide">
-        <button
-          type="button"
-          class="quiz-guide-toggle"
-          data-action="toggle-quiz-guide"
-          data-id="${escapeHtml(ev.id)}"
-          aria-expanded="${isOpen ? 'true' : 'false'}"
-        >
-          <span>
-            예상 정답 · 공식 근거 (${ev.qaList.length}문항)
-            <span class="quiz-guide-pill">비로그인 검증</span>
-          </span>
-          <span class="quiz-guide-chevron">${isOpen ? '접기 ▲' : '보기 ▼'}</span>
-        </button>
-        <div class="quiz-guide-body" ${isOpen ? '' : 'hidden'}>
-          ${
-            ev.cost || ev.eligibility || ev.submission
-              ? `<div class="quiz-meta-box">
-                  ${ev.cost ? `<div><strong>비용:</strong> ${escapeHtml(ev.cost)}</div>` : ''}
-                  ${ev.eligibility ? `<div><strong>자격:</strong> ${escapeHtml(ev.eligibility)}</div>` : ''}
-                  ${ev.submission ? `<div><strong>제출 항목:</strong> ${escapeHtml(ev.submission)}</div>` : ''}
-                </div>`
-              : ''
-          }
-          ${ev.qaList
-            .map(
-              (qa) => `
-                <div class="qa-item">
-                  <p class="qa-question">${escapeHtml(qa.q)}</p>
-                  <div class="qa-answer-row">
-                    <span class="qa-answer-badge">${escapeHtml(qa.answerLabel)}</span>
-                    <button
-                      type="button"
-                      class="btn-copy-ans"
-                      data-action="copy-answer"
-                      data-copy="${escapeHtml(qa.copyText)}"
-                    >
-                      입력값 복사 (${escapeHtml(qa.copyText)})
-                    </button>
-                  </div>
-                  <p class="qa-basis"><strong>공식 근거:</strong> ${escapeHtml(qa.basis)}</p>
-                  ${
-                    qa.basisUrl
-                      ? `<a href="${escapeHtml(qa.basisUrl)}" target="_blank" rel="noopener noreferrer" class="source-link">
-                          근거 원문: ${escapeHtml(qa.basisTitle || '공식 페이지')} ↗
-                        </a>`
-                      : ''
-                  }
-                </div>
-              `
-            )
-            .join('')}
-        </div>
-      </div>
-    `;
-  }
-
-  function createEventCardHtml(ev) {
-    const cat = CATEGORY_META[ev.category] || { label: ev.category, className: 'cat-survey' };
-    const cardClasses = [
-      'event-card',
-      ev.isApplied ? 'is-applied' : '',
-      ev.isExpired ? 'is-expired' : '',
-    ]
-      .filter(Boolean)
-      .join(' ');
-    const showSourceRow = ev.sourceUrl && ev.sourceUrl !== ev.applyUrl;
-    const announceInfo = ev.announceNote || (ev.announceDate ? `${ev.announceDate} 예정` : '');
-
-    return `
-      <article class="${cardClasses}" data-event-id="${escapeHtml(ev.id)}">
-        <div class="card-badges">
-          <div class="badge-group">
-            <span class="dday-badge ${ev.ddayClass}">${escapeHtml(ev.ddayText)}</span>
-            <span class="cat-badge ${cat.className}">${escapeHtml(cat.label)}</span>
-            <span class="org-type-tag">${escapeHtml(ev.organizerType)}</span>
-          </div>
-          ${
-            ev.isApplied
-              ? `<span class="applied-pill">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                  응모 완료
-                </span>`
-              : ''
-          }
-        </div>
-
-        <p class="card-organizer">${escapeHtml(ev.organizer)}</p>
-        <h2 class="card-title">${escapeHtml(ev.title)}</h2>
-
-        <div class="card-prize">
-          <span class="prize-label">경품</span>
-          <span class="prize-text">${escapeHtml(ev.prize)}</span>
-        </div>
-
-        <p class="card-summary">${escapeHtml(ev.summary)}</p>
-
-        ${createQuizGuideHtml(ev)}
-
-        <div class="card-dates">
-          <span class="date-item">마감 <strong>${escapeHtml(formatKoreanShortDate(ev.deadline))}</strong></span>
-          ${announceInfo ? `<span class="date-item">발표 <strong>${escapeHtml(announceInfo)}</strong></span>` : ''}
-        </div>
-
-        <div class="card-actions">
-          <a
-            href="${escapeHtml(ev.applyUrl)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-apply"
-            id="apply-${escapeHtml(ev.id)}"
-          >
-            <span>${ev.isExpired ? '링크 확인' : '응모 바로가기'}</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7"></path>
-              <path d="M7 7h10v10"></path>
-            </svg>
-          </a>
-
-          <button
-            type="button"
-            class="btn-check ${ev.isApplied ? 'is-checked' : ''}"
-            data-action="toggle-apply"
-            data-id="${escapeHtml(ev.id)}"
-            id="check-${escapeHtml(ev.id)}"
-            aria-pressed="${ev.isApplied ? 'true' : 'false'}"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              ${
-                ev.isApplied
-                  ? '<path d="M20 6 9 17l-5-5"/>'
-                  : '<rect x="3" y="3" width="18" height="18" rx="4"/>'
-              }
-            </svg>
-            <span>${ev.isApplied ? '완료됨' : '응모 체크'}</span>
-          </button>
-        </div>
-
-        ${
-          showSourceRow
-            ? `<div class="card-source-row">
-                <span>공식 공지 페이지에서 세부 유의사항 확인</span>
-                <a href="${escapeHtml(ev.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="source-link">
-                  공식 공지 ↗
-                </a>
-              </div>`
-            : ''
-        }
-      </article>
-    `;
-  }
-
-  function renderEventsView(todayKst) {
-    const enriched = enrichEvents(state.events, todayKst);
+  function renderEventsView(enriched) {
     const active = enriched.filter((e) => !e.isExpired);
     const expired = enriched.filter((e) => e.isExpired);
     const urgent = active.filter((e) => e.diffDays <= 3);
     const unapplied = active.filter((e) => !e.isApplied);
     const appliedAll = enriched.filter((e) => e.isApplied);
-
-    if (state.activeSection === 'events') {
-      setKpiBar([
-        { label: '진행 중', value: String(active.length) },
-        { label: '마감 임박 (D-3)', value: String(urgent.length), tone: 'is-urgent' },
-        { label: '미응모', value: String(unapplied.length), tone: 'is-accent' },
-        { label: '응모 완료', value: String(appliedAll.length), tone: 'is-done' },
-      ]);
-    }
 
     const counts = {
       all: active.length,
@@ -583,12 +617,18 @@
         els.emptyDesc.textContent = '검색어를 지우거나 다른 탭을 선택해 보세요.';
         els.resetFiltersBtn.textContent = '필터 초기화';
       }
-      return active.length;
+    } else {
+      els.emptyState.hidden = true;
+      const openQuizzesInBoard = state.activeTab === 'quiz';
+      els.eventList.innerHTML = filtered.map((ev) => createEventCardHtml(ev, openQuizzesInBoard)).join('');
     }
 
-    els.emptyState.hidden = true;
-    els.eventList.innerHTML = filtered.map(createEventCardHtml).join('');
-    return active.length;
+    return {
+      active: active.length,
+      urgent: urgent.length,
+      unapplied: unapplied.length,
+      applied: appliedAll.length,
+    };
   }
 
   /* ==========================================
@@ -646,15 +686,6 @@
     const totalMonthChecks = all.reduce((sum, i) => sum + getMonthAttendCount(i, todayKst), 0);
     const goalReached = all.filter((i) => getMonthAttendCount(i, todayKst) >= (i.targetDays || 10)).length;
 
-    if (state.activeSection === 'attend') {
-      setKpiBar([
-        { label: '오늘 출석', value: `${doneToday}/${all.length}`, tone: 'is-done' },
-        { label: '오늘 미출석', value: String(all.length - doneToday), tone: all.length - doneToday > 0 ? 'is-urgent' : '' },
-        { label: '12월 누적', value: `${totalMonthChecks}일`, tone: 'is-accent' },
-        { label: '목표 달성', value: `${goalReached}건`, tone: 'is-done' },
-      ]);
-    }
-
     els.attendAddWrap.hidden = !state.openAddForm.attend;
     if (state.openAddForm.attend && !els.attendAddWrap.innerHTML) {
       els.attendAddWrap.innerHTML = renderAddFormHtml('attend');
@@ -667,77 +698,80 @@
     if (list.length === 0) {
       els.attendList.innerHTML = `
         <div class="empty-state">
-          <h2 class="empty-title">오늘 예정된 출석체크를 모두 마쳤어요!</h2>
+          <h3 class="empty-title">오늘 예정된 출석체크를 모두 마쳤어요!</h3>
           <p class="empty-desc">내일 00:00(KST)에 ‘오늘 출석 체크’ 버튼이 자동으로 다시 열립니다.</p>
         </div>`;
-      return { doneToday, total: all.length };
-    }
+    } else {
+      els.attendList.innerHTML = list
+        .map((item) => {
+          const checkedToday = (item.checkedDates || []).includes(todayKst);
+          const totalDays = getMonthAttendCount(item, todayKst);
+          const target = item.targetDays || 10;
+          const pct = Math.min(100, Math.round((totalDays / target) * 100));
+          const dday = getDdayBadgeInfo(diffDaysFromKstToday(item.deadline, todayKst));
 
-    els.attendList.innerHTML = list
-      .map((item) => {
-        const checkedToday = (item.checkedDates || []).includes(todayKst);
-        const totalDays = getMonthAttendCount(item, todayKst);
-        const target = item.targetDays || 10;
-        const pct = Math.min(100, Math.round((totalDays / target) * 100));
-        const dday = getDdayBadgeInfo(diffDaysFromKstToday(item.deadline, todayKst));
-
-        return `
-          <article class="event-card ${checkedToday ? 'is-applied' : ''}">
-            <div class="card-badges">
-              <div class="badge-group">
-                <span class="dday-badge ${dday.className}">${escapeHtml(dday.text)}</span>
-                <span class="cat-badge ${checkedToday ? 'cat-quiz' : 'cat-survey'}">${checkedToday ? '오늘 출석 완료' : '오늘 미출석'}</span>
+          return `
+            <article class="event-card ${checkedToday ? 'is-applied' : ''}">
+              <div class="card-badges">
+                <div class="badge-group">
+                  <span class="dday-badge ${dday.className}">${escapeHtml(dday.text)}</span>
+                  <span class="cat-badge ${checkedToday ? 'cat-quiz' : 'cat-survey'}">${checkedToday ? '오늘 출석 완료' : '오늘 미출석'}</span>
+                </div>
+                <span class="org-type-tag">${escapeHtml(item.org)}</span>
               </div>
-              <span class="org-type-tag">${escapeHtml(item.org)}</span>
-            </div>
 
-            <h2 class="card-title">${escapeHtml(item.title)}</h2>
+              <h3 class="card-title">${escapeHtml(item.title)}</h3>
 
-            <div class="attend-progress-box">
-              <div class="attend-progress-top">
-                <span>이번 달 누적 <strong>${totalDays}일</strong> / 목표 ${target}일 (${pct}%)</span>
-                <div class="attend-adjust">
-                  <span>기존 일수 보정</span>
-                  <button type="button" class="btn-step" data-action="adjust-attend" data-id="${escapeHtml(item.id)}" data-delta="-1">-</button>
-                  <button type="button" class="btn-step" data-action="adjust-attend" data-id="${escapeHtml(item.id)}" data-delta="1">+</button>
+              <div class="attend-progress-box">
+                <div class="attend-progress-top">
+                  <span>이번 달 누적 <strong>${totalDays}일</strong> / 목표 ${target}일 (${pct}%)</span>
+                  <div class="attend-adjust">
+                    <span>기존 일수 보정</span>
+                    <button type="button" class="btn-step" data-action="adjust-attend" data-id="${escapeHtml(item.id)}" data-delta="-1">-</button>
+                    <button type="button" class="btn-step" data-action="adjust-attend" data-id="${escapeHtml(item.id)}" data-delta="1">+</button>
+                  </div>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${pct}%"></div>
                 </div>
               </div>
-              <div class="progress-track">
-                <div class="progress-fill" style="width:${pct}%"></div>
+
+              <div class="detail-dl">
+                <div class="detail-row"><span class="detail-key">비용</span><span class="detail-val"><strong>${escapeHtml(item.cost || '0원 (무료)')}</strong></span></div>
+                <div class="detail-row"><span class="detail-key">자격</span><span class="detail-val">${escapeHtml(item.eligibility || '공식 링크 참조')}</span></div>
+                <div class="detail-row"><span class="detail-key">제출·방식</span><span class="detail-val">${escapeHtml(item.submission || '매일 출석 클릭')}</span></div>
+                <div class="detail-row"><span class="detail-key">혜택</span><span class="detail-val">${escapeHtml(item.benefit || '-')}</span></div>
               </div>
-            </div>
 
-            <div class="detail-dl">
-              <div class="detail-row"><span class="detail-key">비용</span><span class="detail-val"><strong>${escapeHtml(item.cost || '0원 (무료)')}</strong></span></div>
-              <div class="detail-row"><span class="detail-key">자격</span><span class="detail-val">${escapeHtml(item.eligibility || '공식 링크 참조')}</span></div>
-              <div class="detail-row"><span class="detail-key">방식</span><span class="detail-val">${escapeHtml(item.submission || '매일 출석 클릭')}</span></div>
-              <div class="detail-row"><span class="detail-key">혜택</span><span class="detail-val">${escapeHtml(item.benefit || '-')}</span></div>
-            </div>
+              <div class="card-dates">
+                <span class="date-item">마감 <strong>${escapeHtml(formatKoreanShortDate(item.deadline))}</strong></span>
+                ${item.announceDate ? `<span class="date-item">발표 <strong>${escapeHtml(item.announceDate)}</strong></span>` : ''}
+              </div>
 
-            <div class="card-dates">
-              <span class="date-item">마감 <strong>${escapeHtml(formatKoreanShortDate(item.deadline))}</strong></span>
-              ${item.announceDate ? `<span class="date-item">발표 <strong>${escapeHtml(item.announceDate)}</strong></span>` : ''}
-            </div>
+              <div class="card-actions">
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-apply">
+                  <span>공식 출석 페이지</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <button type="button" class="btn-check ${checkedToday ? 'is-checked' : ''}" data-action="toggle-attend" data-id="${escapeHtml(item.id)}">
+                  <span>${checkedToday ? '✓ 오늘 완료' : '오늘 출석 체크'}</span>
+                </button>
+              </div>
+              ${item.isCustom ? renderCustomDeleteHtml('attend', item.id) : ''}
+            </article>
+          `;
+        })
+        .join('');
+    }
 
-            <div class="card-actions">
-              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-apply">
-                <span>출석하러 가기</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-              </a>
-              <button type="button" class="btn-check ${checkedToday ? 'is-checked' : ''}" data-action="toggle-attend" data-id="${escapeHtml(item.id)}">
-                <span>${checkedToday ? '✓ 오늘 완료' : '오늘 출석 체크'}</span>
-              </button>
-            </div>
-            ${item.isCustom ? renderCustomDeleteHtml('attend', item.id) : ''}
-          </article>
-        `;
-      })
-      .join('');
-
-    return { doneToday, total: all.length };
+    return { doneToday, total: all.length, totalMonthChecks, goalReached };
   }
 
   function renderTrialsView(todayKst) {
+    if (state.hubBase.trialsNotice) {
+      els.trialsNoticeText.textContent = state.hubBase.trialsNotice;
+    }
+
     const all = getMergedHubList('trials').sort(
       (a, b) => diffDaysFromKstToday(a.deadline, todayKst) - diffDaysFromKstToday(b.deadline, todayKst)
     );
@@ -745,13 +779,29 @@
     const waiting = all.filter((i) => i.status === 'applied' || i.status === 'won_review_due').length;
     const done = all.filter((i) => i.status === 'review_done').length;
 
-    if (state.activeSection === 'trials') {
-      setKpiBar([
-        { label: '전체 체험단', value: String(all.length) },
-        { label: '미신청', value: String(unapplied), tone: 'is-accent' },
-        { label: '발표·후기 대기', value: String(waiting), tone: waiting > 0 ? 'is-urgent' : '' },
-        { label: '후기 완료', value: String(done), tone: 'is-done' },
-      ]);
+    els.trialsTableWrap.hidden = !state.showTrialsTable;
+    els.toggleTrialsTableBtn.textContent = state.showTrialsTable ? '비교표 접기' : '한눈에 비교표 보기';
+
+    if (state.showTrialsTable) {
+      els.trialsComparisonBody.innerHTML = all
+        .map(
+          (t) => `
+            <tr>
+              <td>
+                <strong>${escapeHtml(t.title)}</strong><br/>
+                <span style="color:var(--text-muted);font-size:0.75rem;">${escapeHtml(t.org)}</span>
+              </td>
+              <td>${escapeHtml(t.cost || '0원')}</td>
+              <td><strong>${escapeHtml(t.deadline || '상시')}</strong></td>
+              <td>${escapeHtml(t.eligibility || '-')}</td>
+              <td>
+                <strong>[신청]</strong> ${escapeHtml(t.applyFields || '-')}<br/>
+                <strong>[선정 후]</strong> ${escapeHtml(t.reviewFields || '-')}
+              </td>
+            </tr>
+          `
+        )
+        .join('');
     }
 
     els.trialsAddWrap.hidden = !state.openAddForm.trials;
@@ -766,97 +816,102 @@
     if (list.length === 0) {
       els.trialsList.innerHTML = `
         <div class="empty-state">
-          <h2 class="empty-title">표시할 무료 체험단이 없습니다</h2>
+          <h3 class="empty-title">표시할 무료 체험단이 없습니다</h3>
           <p class="empty-desc">필터를 해제하거나 [+ 체험단 추가]로 관심 공고를 직접 등록해 보세요.</p>
         </div>`;
-      return all.length;
+    } else {
+      const statusBadge = {
+        unapplied: { label: '미신청', cls: 'cat-survey' },
+        applied: { label: '신청 완료 (발표 대기)', cls: 'cat-survey' },
+        won_review_due: { label: '선정됨 · 후기 대기', cls: 'cat-youtube' },
+        review_done: { label: '후기·미션 완료', cls: 'cat-quiz' },
+        closed: { label: '미선정·종료', cls: 'is-expired' },
+      };
+
+      els.trialsList.innerHTML = list
+        .map((item) => {
+          const st = item.status || 'unapplied';
+          const sb = statusBadge[st] || statusBadge.unapplied;
+          const dday = getDdayBadgeInfo(diffDaysFromKstToday(item.deadline, todayKst));
+          const isDone = st === 'review_done';
+
+          return `
+            <article class="event-card ${isDone ? 'is-applied' : ''} ${dday.isExpired ? 'is-expired' : ''}">
+              <div class="card-badges">
+                <div class="badge-group">
+                  <span class="dday-badge ${dday.className}">${escapeHtml(dday.text)}</span>
+                  <span class="cat-badge ${sb.cls}">${sb.label}</span>
+                </div>
+                <span class="org-type-tag">${escapeHtml(item.org)}</span>
+              </div>
+
+              <h3 class="card-title">${escapeHtml(item.title)}</h3>
+
+              <div class="card-prize">
+                <span class="prize-label">비용</span>
+                <span class="prize-text">${escapeHtml(item.cost || '0원 (무료)')}</span>
+              </div>
+
+              <div class="detail-dl">
+                <div class="detail-row"><span class="detail-key">신청 자격</span><span class="detail-val">${escapeHtml(item.eligibility || '공고 참조')}</span></div>
+                <div class="detail-row"><span class="detail-key">신청 제출</span><span class="detail-val">${escapeHtml(item.applyFields || '공고 참조')}</span></div>
+                <div class="detail-row"><span class="detail-key">선정 후기</span><span class="detail-val">${escapeHtml(item.reviewFields || '선정 안내 참조')}</span></div>
+              </div>
+
+              <div class="card-dates">
+                <span class="date-item">마감 <strong>${escapeHtml(formatKoreanShortDate(item.deadline))}</strong></span>
+                ${item.announceDate ? `<span class="date-item">발표 <strong>${escapeHtml(item.announceDate)}</strong></span>` : ''}
+              </div>
+
+              <div class="card-actions">
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-apply">
+                  <span>공식 공고 바로가기</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <select class="status-select" aria-label="체험단 참여 상태" data-action="hub-status" data-section="trials" data-id="${escapeHtml(item.id)}">
+                  <option value="unapplied" ${st === 'unapplied' ? 'selected' : ''}>미신청</option>
+                  <option value="applied" ${st === 'applied' ? 'selected' : ''}>신청 완료</option>
+                  <option value="won_review_due" ${st === 'won_review_due' ? 'selected' : ''}>선정(후기대기)</option>
+                  <option value="review_done" ${st === 'review_done' ? 'selected' : ''}>후기 완료</option>
+                  <option value="closed" ${st === 'closed' ? 'selected' : ''}>미선정·종료</option>
+                </select>
+              </div>
+
+              ${
+                item.subUrl
+                  ? `<div class="card-source-row">
+                      <span>상세 모집 안내 보조 링크</span>
+                      <a href="${escapeHtml(item.subUrl)}" target="_blank" rel="noopener noreferrer" class="source-link">보조 공고 ↗</a>
+                    </div>`
+                  : ''
+              }
+
+              <input
+                type="text"
+                class="memo-input"
+                data-action="hub-memo"
+                data-section="trials"
+                data-id="${escapeHtml(item.id)}"
+                value="${escapeHtml(item.memo || '')}"
+                placeholder="개인 메모 (신청일, 배송 조회, 후기 마감일 등 입력 시 자동 저장)"
+              />
+              ${item.isCustom ? renderCustomDeleteHtml('trials', item.id) : ''}
+            </article>
+          `;
+        })
+        .join('');
     }
 
-    const statusBadge = {
-      unapplied: { label: '미신청', cls: 'cat-survey' },
-      applied: { label: '신청 완료 (발표 대기)', cls: 'cat-survey' },
-      won_review_due: { label: '선정됨 · 후기 대기', cls: 'cat-youtube' },
-      review_done: { label: '후기·미션 완료', cls: 'cat-quiz' },
-      closed: { label: '미선정·종료', cls: 'is-expired' },
-    };
-
-    els.trialsList.innerHTML = list
-      .map((item) => {
-        const st = item.status || 'unapplied';
-        const sb = statusBadge[st] || statusBadge.unapplied;
-        const dday = getDdayBadgeInfo(diffDaysFromKstToday(item.deadline, todayKst));
-        const isDone = st === 'review_done';
-
-        return `
-          <article class="event-card ${isDone ? 'is-applied' : ''} ${dday.isExpired ? 'is-expired' : ''}">
-            <div class="card-badges">
-              <div class="badge-group">
-                <span class="dday-badge ${dday.className}">${escapeHtml(dday.text)}</span>
-                <span class="cat-badge ${sb.cls}">${sb.label}</span>
-              </div>
-              <span class="org-type-tag">${escapeHtml(item.org)}</span>
-            </div>
-
-            <h2 class="card-title">${escapeHtml(item.title)}</h2>
-
-            <div class="card-prize">
-              <span class="prize-label">비용</span>
-              <span class="prize-text">${escapeHtml(item.cost || '0원 (무료)')}</span>
-            </div>
-
-            <div class="detail-dl">
-              <div class="detail-row"><span class="detail-key">자격</span><span class="detail-val">${escapeHtml(item.eligibility || '공고 참조')}</span></div>
-              <div class="detail-row"><span class="detail-key">신청 제출</span><span class="detail-val">${escapeHtml(item.applyFields || '공고 참조')}</span></div>
-              <div class="detail-row"><span class="detail-key">후기·미션</span><span class="detail-val">${escapeHtml(item.reviewFields || '선정 안내 참조')}</span></div>
-            </div>
-
-            <div class="card-dates">
-              <span class="date-item">마감 <strong>${escapeHtml(formatKoreanShortDate(item.deadline))}</strong></span>
-              ${item.announceDate ? `<span class="date-item">발표 <strong>${escapeHtml(item.announceDate)}</strong></span>` : ''}
-            </div>
-
-            <div class="card-actions">
-              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-apply">
-                <span>공식 공고 보기</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-              </a>
-              <select class="status-select" aria-label="체험단 참여 상태" data-action="hub-status" data-section="trials" data-id="${escapeHtml(item.id)}">
-                <option value="unapplied" ${st === 'unapplied' ? 'selected' : ''}>미신청</option>
-                <option value="applied" ${st === 'applied' ? 'selected' : ''}>신청 완료</option>
-                <option value="won_review_due" ${st === 'won_review_due' ? 'selected' : ''}>선정(후기대기)</option>
-                <option value="review_done" ${st === 'review_done' ? 'selected' : ''}>후기 완료</option>
-                <option value="closed" ${st === 'closed' ? 'selected' : ''}>미선정·종료</option>
-              </select>
-            </div>
-
-            ${
-              item.subUrl
-                ? `<div class="card-source-row">
-                    <span>관련 보조 공고/안내 페이지</span>
-                    <a href="${escapeHtml(item.subUrl)}" target="_blank" rel="noopener noreferrer" class="source-link">보조 안내 ↗</a>
-                  </div>`
-                : ''
-            }
-
-            <input
-              type="text"
-              class="memo-input"
-              data-action="hub-memo"
-              data-section="trials"
-              data-id="${escapeHtml(item.id)}"
-              value="${escapeHtml(item.memo || '')}"
-              placeholder="개인 메모 (신청일, 배송 조회, 후기 마감일 등 자동 저장)"
-            />
-            ${item.isCustom ? renderCustomDeleteHtml('trials', item.id) : ''}
-          </article>
-        `;
-      })
-      .join('');
-
-    return all.length;
+    return { total: all.length, unapplied, waiting, done };
   }
 
   function renderGov24View(todayKst) {
+    if (state.hubBase.gov24Guide) {
+      els.govGuidePublic.textContent = state.hubBase.gov24Guide.publicScope || '';
+      els.govGuideAuth.textContent = state.hubBase.gov24Guide.authScope || '';
+      els.govGuideUpdate.textContent = state.hubBase.gov24Guide.dec2026Update || '';
+    }
+
     const all = getMergedHubList('gov24').sort((a, b) => {
       if (a.id === 'gov-custom-portal') return -1;
       if (b.id === 'gov-custom-portal') return 1;
@@ -865,15 +920,6 @@
     const unchecked = all.filter((i) => (i.status || 'unchecked') === 'unchecked').length;
     const eligible = all.filter((i) => i.status === 'eligible').length;
     const activeDone = all.filter((i) => i.status === 'applied' || i.status === 'received').length;
-
-    if (state.activeSection === 'gov24') {
-      setKpiBar([
-        { label: '등록 지원금', value: String(all.length) },
-        { label: '미확인', value: String(unchecked) },
-        { label: '대상 해당', value: String(eligible), tone: 'is-accent' },
-        { label: '신청·수급', value: String(activeDone), tone: 'is-done' },
-      ]);
-    }
 
     els.gov24AddWrap.hidden = !state.openAddForm.gov24;
     if (state.openAddForm.gov24 && !els.gov24AddWrap.innerHTML) {
@@ -887,69 +933,68 @@
     if (list.length === 0) {
       els.gov24List.innerHTML = `
         <div class="empty-state">
-          <h2 class="empty-title">표시할 정부24 지원금 항목이 없습니다</h2>
+          <h3 class="empty-title">표시할 정부24 지원금 항목이 없습니다</h3>
           <p class="empty-desc">필터를 해제하거나 [+ 지원금 추가]로 관심 지자체 지원금을 기록해 보세요.</p>
         </div>`;
-      return all.length;
+    } else {
+      const stMeta = {
+        unchecked: { label: '미확인', cls: 'is-normal' },
+        eligible: { label: '대상 해당 (신청 예정)', cls: 'cat-survey' },
+        applied: { label: '신청 완료', cls: 'cat-quiz' },
+        received: { label: '수급·이용 중', cls: 'cat-quiz' },
+        ineligible: { label: '비대상', cls: 'is-expired' },
+      };
+
+      els.gov24List.innerHTML = list
+        .map((item) => {
+          const st = item.status || 'unchecked';
+          const sm = stMeta[st] || stMeta.unchecked;
+          const dday = getDdayBadgeInfo(diffDaysFromKstToday(item.deadline, todayKst));
+          const isDone = st === 'applied' || st === 'received';
+
+          return `
+            <article class="event-card ${isDone ? 'is-applied' : ''} ${st === 'ineligible' ? 'is-expired' : ''}">
+              <div class="card-badges">
+                <div class="badge-group">
+                  <span class="dday-badge ${dday.className}">${escapeHtml(dday.text)}</span>
+                  <span class="cat-badge ${sm.cls}">${sm.label}</span>
+                </div>
+                <span class="org-type-tag">${escapeHtml(item.org)}</span>
+              </div>
+
+              <h3 class="card-title">${escapeHtml(item.title)}</h3>
+
+              <div class="card-prize">
+                <span class="prize-label">지원</span>
+                <span class="prize-text">${escapeHtml(item.benefit || '-')}</span>
+              </div>
+
+              <div class="detail-dl">
+                <div class="detail-row"><span class="detail-key">신청 자격</span><span class="detail-val">${escapeHtml(item.eligibility || '공고 참조')}</span></div>
+                <div class="detail-row"><span class="detail-key">신청 기한</span><span class="detail-val"><strong>${escapeHtml(item.deadline || '연중 상시')}</strong></span></div>
+              </div>
+
+              <div class="card-actions">
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-apply">
+                  <span>공식 조회·신청 페이지</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <select class="status-select" aria-label="지원금 상태" data-action="hub-status" data-section="gov24" data-id="${escapeHtml(item.id)}">
+                  <option value="unchecked" ${st === 'unchecked' ? 'selected' : ''}>미확인</option>
+                  <option value="eligible" ${st === 'eligible' ? 'selected' : ''}>대상 해당</option>
+                  <option value="applied" ${st === 'applied' ? 'selected' : ''}>신청 완료</option>
+                  <option value="received" ${st === 'received' ? 'selected' : ''}>수급·이용 중</option>
+                  <option value="ineligible" ${st === 'ineligible' ? 'selected' : ''}>비대상</option>
+                </select>
+              </div>
+              ${item.isCustom ? renderCustomDeleteHtml('gov24', item.id) : ''}
+            </article>
+          `;
+        })
+        .join('');
     }
 
-    const stMeta = {
-      unchecked: { label: '미확인', cls: 'is-normal' },
-      eligible: { label: '대상 해당 (신청 예정)', cls: 'cat-survey' },
-      applied: { label: '신청 완료', cls: 'cat-quiz' },
-      received: { label: '수급·이용 중', cls: 'cat-quiz' },
-      ineligible: { label: '비대상', cls: 'is-expired' },
-    };
-
-    els.gov24List.innerHTML = list
-      .map((item) => {
-        const st = item.status || 'unchecked';
-        const sm = stMeta[st] || stMeta.unchecked;
-        const dday = getDdayBadgeInfo(diffDaysFromKstToday(item.deadline, todayKst));
-        const isDone = st === 'applied' || st === 'received';
-
-        return `
-          <article class="event-card ${isDone ? 'is-applied' : ''} ${st === 'ineligible' ? 'is-expired' : ''}">
-            <div class="card-badges">
-              <div class="badge-group">
-                <span class="dday-badge ${dday.className}">${escapeHtml(dday.text)}</span>
-                <span class="cat-badge ${sm.cls}">${sm.label}</span>
-              </div>
-              <span class="org-type-tag">${escapeHtml(item.org)}</span>
-            </div>
-
-            <h2 class="card-title">${escapeHtml(item.title)}</h2>
-
-            <div class="card-prize">
-              <span class="prize-label">지원</span>
-              <span class="prize-text">${escapeHtml(item.benefit || '-')}</span>
-            </div>
-
-            <div class="detail-dl">
-              <div class="detail-row"><span class="detail-key">자격</span><span class="detail-val">${escapeHtml(item.eligibility || '공고 참조')}</span></div>
-              <div class="detail-row"><span class="detail-key">기한</span><span class="detail-val"><strong>${escapeHtml(item.deadline || '연중 상시')}</strong></span></div>
-            </div>
-
-            <div class="card-actions">
-              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-apply">
-                <span>공식 조회·신청</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-              </a>
-              <select class="status-select" aria-label="지원금 상태" data-action="hub-status" data-section="gov24" data-id="${escapeHtml(item.id)}">
-                <option value="unchecked" ${st === 'unchecked' ? 'selected' : ''}>미확인</option>
-                <option value="eligible" ${st === 'eligible' ? 'selected' : ''}>대상 해당</option>
-                <option value="applied" ${st === 'applied' ? 'selected' : ''}>신청 완료</option>
-                <option value="received" ${st === 'received' ? 'selected' : ''}>수급·이용 중</option>
-                <option value="ineligible" ${st === 'ineligible' ? 'selected' : ''}>비대상</option>
-              </select>
-            </div>
-            ${item.isCustom ? renderCustomDeleteHtml('gov24', item.id) : ''}
-          </article>
-        `;
-      })
-      .join('');
-
-    return all.length;
+    return { total: all.length, unchecked, eligible, activeDone };
   }
 
   /* ==========================================
@@ -976,14 +1021,6 @@
 
   function renderMoneyView() {
     const totals = computeMoneyTotals();
-    if (state.activeSection === 'money') {
-      setKpiBar([
-        { label: '월 절감 예상', value: fmtShortWon(totals.monthlySaved), tone: 'is-done' },
-        { label: '연간 절감', value: fmtShortWon(totals.yearlySaved) },
-        { label: '1회 회수', value: fmtShortWon(totals.onetimeTotal), tone: 'is-accent' },
-        { label: '완료 항목', value: `${totals.checkedCount}건`, tone: 'is-done' },
-      ]);
-    }
 
     ['recurring', 'refunds', 'insurance', 'summary'].forEach((sub) => {
       const panel = document.getElementById(`money-panel-${sub}`);
@@ -995,7 +1032,6 @@
       btn.setAttribute('aria-selected', String(active));
     });
 
-    // Recurring list
     els.recCountText.textContent = `${state.money.recurring.length}건`;
     if (state.money.recurring.length === 0) {
       els.recurringList.innerHTML =
@@ -1030,7 +1066,6 @@
         .join('');
     }
 
-    // Refunds list
     els.refundList.innerHTML = state.money.refunds
       .map(
         (r) => `
@@ -1063,7 +1098,6 @@
       )
       .join('');
 
-    // Summary Table
     const nextDate = getThreeMonthsLaterStr();
     els.nextReviewBadge.textContent = `3개월 뒤 재점검: ${nextDate}`;
     const rows = [];
@@ -1192,9 +1226,13 @@
     const todayKst = getKstTodayString();
     els.kstDateBadge.textContent = formatKstHeaderDate();
 
-    VALID_SECTIONS.forEach((sec) => {
+    const showAll = state.activeSection === 'all';
+    SECTION_IDS.forEach((sec) => {
       const view = document.getElementById(`view-${sec}`);
-      if (view) view.hidden = sec !== state.activeSection;
+      if (view) view.hidden = !(showAll || sec === state.activeSection);
+    });
+
+    VALID_SECTIONS.forEach((sec) => {
       const tab = document.getElementById(`sec-${sec}`);
       if (tab) {
         const active = sec === state.activeSection;
@@ -1203,26 +1241,74 @@
       }
     });
 
-    const activeEventsCount = renderEventsView(todayKst);
+    const enriched = enrichEvents(state.events, todayKst);
+    const quizStats = renderVerifiedQuizzesSection(enriched);
+    const trialsStats = renderTrialsView(todayKst);
+    const govStats = renderGov24View(todayKst);
     const attendStats = renderAttendView(todayKst);
-    const trialsCount = renderTrialsView(todayKst);
-    const govCount = renderGov24View(todayKst);
+    const eventStats = renderEventsView(enriched);
     const moneyTotals = renderMoneyView();
 
-    document.getElementById('secCount-events').textContent = String(activeEventsCount);
+    document.getElementById('secCount-quizzes').textContent = String(quizStats.total);
+    document.getElementById('secCount-trials').textContent = String(trialsStats.total);
+    document.getElementById('secCount-gov24').textContent = String(govStats.total);
     document.getElementById('secCount-attend').textContent = `${attendStats.doneToday}/${attendStats.total}`;
-    document.getElementById('secCount-trials').textContent = String(trialsCount);
-    document.getElementById('secCount-gov24').textContent = String(govCount);
+    document.getElementById('secCount-events').textContent = String(eventStats.active);
     document.getElementById('secCount-money').textContent = fmtShortWon(
       moneyTotals.yearlySaved + moneyTotals.onetimeTotal
     );
+
+    if (state.activeSection === 'all' || state.activeSection === 'quizzes') {
+      setKpiBar([
+        { label: '비로그인 퀴즈·정답', value: `${quizStats.total}건`, tone: 'is-done', jump: 'quizzes' },
+        { label: '무료 체험단 검증', value: `${trialsStats.total}건`, tone: 'is-accent', jump: 'trials' },
+        { label: '정부24 지원금', value: `${govStats.total}건`, jump: 'gov24' },
+        { label: '오늘 출석 · 경품', value: `${attendStats.doneToday}/${attendStats.total} · ${eventStats.active}건`, tone: 'is-urgent', jump: 'events' },
+      ]);
+    } else if (state.activeSection === 'trials') {
+      setKpiBar([
+        { label: '전체 체험단', value: `${trialsStats.total}건`, jump: 'trials' },
+        { label: '미신청', value: `${trialsStats.unapplied}건`, tone: 'is-accent', jump: 'trials' },
+        { label: '발표·후기 대기', value: `${trialsStats.waiting}건`, tone: trialsStats.waiting > 0 ? 'is-urgent' : '', jump: 'trials' },
+        { label: '후기 완료', value: `${trialsStats.done}건`, tone: 'is-done', jump: 'trials' },
+      ]);
+    } else if (state.activeSection === 'gov24') {
+      setKpiBar([
+        { label: '등록 지원금', value: `${govStats.total}건`, jump: 'gov24' },
+        { label: '미확인', value: `${govStats.unchecked}건`, jump: 'gov24' },
+        { label: '대상 해당', value: `${govStats.eligible}건`, tone: 'is-accent', jump: 'gov24' },
+        { label: '신청·수급', value: `${govStats.activeDone}건`, tone: 'is-done', jump: 'gov24' },
+      ]);
+    } else if (state.activeSection === 'attend') {
+      setKpiBar([
+        { label: '오늘 출석', value: `${attendStats.doneToday}/${attendStats.total}`, tone: 'is-done', jump: 'attend' },
+        { label: '오늘 미출석', value: `${attendStats.total - attendStats.doneToday}건`, tone: attendStats.total - attendStats.doneToday > 0 ? 'is-urgent' : '', jump: 'attend' },
+        { label: '12월 누적', value: `${attendStats.totalMonthChecks}일`, tone: 'is-accent', jump: 'attend' },
+        { label: '목표 달성', value: `${attendStats.goalReached}건`, tone: 'is-done', jump: 'attend' },
+      ]);
+    } else if (state.activeSection === 'events') {
+      setKpiBar([
+        { label: '진행 중', value: `${eventStats.active}건`, jump: 'events' },
+        { label: '마감 임박 (D-3)', value: `${eventStats.urgent}건`, tone: 'is-urgent', jump: 'events' },
+        { label: '미응모', value: `${eventStats.unapplied}건`, tone: 'is-accent', jump: 'events' },
+        { label: '응모 완료', value: `${eventStats.applied}건`, tone: 'is-done', jump: 'events' },
+      ]);
+    } else if (state.activeSection === 'money') {
+      setKpiBar([
+        { label: '월 절감 예상', value: fmtShortWon(moneyTotals.monthlySaved), tone: 'is-done', jump: 'money' },
+        { label: '연간 절감', value: fmtShortWon(moneyTotals.yearlySaved), jump: 'money' },
+        { label: '1회 회수', value: fmtShortWon(moneyTotals.onetimeTotal), tone: 'is-accent', jump: 'money' },
+        { label: '완료 항목', value: `${moneyTotals.checkedCount}건`, tone: 'is-done', jump: 'money' },
+      ]);
+    }
   }
 
   function switchSection(section, updateHash = true) {
     if (!VALID_SECTIONS.includes(section)) return;
     state.activeSection = section;
-    if (updateHash && window.location.hash !== `#${section}`) {
-      history.replaceState(null, '', `#${section}`);
+    if (updateHash) {
+      const targetHash = section === 'all' ? '' : `#${section}`;
+      history.replaceState(null, '', targetHash || window.location.pathname + window.location.search);
     }
     renderAll();
   }
@@ -1240,11 +1326,23 @@
   }
 
   function bindEvents() {
-    // Top-level section tabs
     els.sectionTabs.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-section]');
       if (!btn) return;
       switchSection(btn.dataset.section);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    els.summaryBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-jump-section]');
+      if (!btn) return;
+      const target = btn.getAttribute('data-jump-section');
+      if (state.activeSection === 'all') {
+        const el = document.getElementById(`view-${target}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        switchSection(target);
+      }
     });
 
     window.addEventListener('hashchange', () => {
@@ -1252,7 +1350,11 @@
       if (next !== state.activeSection) switchSection(next, false);
     });
 
-    // Event Finder filters & actions
+    els.toggleTrialsTableBtn.addEventListener('click', () => {
+      state.showTrialsTable = !state.showTrialsTable;
+      renderAll();
+    });
+
     els.filterTabs.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-tab]');
       if (!btn) return;
@@ -1279,25 +1381,6 @@
       els.searchClearBtn.hidden = true;
       els.searchInput.focus();
       renderAll();
-    });
-
-    els.eventList.addEventListener('click', (e) => {
-      const applyBtn = e.target.closest('[data-action="toggle-apply"]');
-      if (applyBtn) {
-        toggleApplied(applyBtn.dataset.id);
-        return;
-      }
-      const guideBtn = e.target.closest('[data-action="toggle-quiz-guide"]');
-      if (guideBtn) {
-        const id = guideBtn.dataset.id;
-        state.openQuizGuides[id] = !state.openQuizGuides[id];
-        renderAll();
-        return;
-      }
-      const copyBtn = e.target.closest('[data-action="copy-answer"]');
-      if (copyBtn) {
-        copyToClipboard(copyBtn.dataset.copy || '');
-      }
     });
 
     els.resetFiltersBtn.addEventListener('click', () => {
@@ -1329,7 +1412,10 @@
       renderAll();
     });
 
-    // Hub checkboxes
+    els.quizzesOnlyPending.addEventListener('change', (e) => {
+      state.hubFilters.quizzes = e.target.checked;
+      renderAll();
+    });
     els.attendOnlyPending.addEventListener('change', (e) => {
       state.hubFilters.attend = e.target.checked;
       renderAll();
@@ -1343,7 +1429,7 @@
       renderAll();
     });
 
-    // Global delegated handlers for Attend / Trials / Gov24
+    // Global delegated clicks for Event Cards, Quiz Guides, Attend, Trials, Gov24
     document.addEventListener('click', (e) => {
       const openAdd = e.target.closest('[data-open-add]');
       if (openAdd) {
@@ -1365,7 +1451,16 @@
       const id = act.dataset.id;
       const todayKst = getKstTodayString();
 
-      if (action === 'toggle-attend') {
+      if (action === 'toggle-apply') {
+        toggleApplied(id);
+      } else if (action === 'toggle-quiz-guide') {
+        const key = act.dataset.key;
+        const currentlyExpanded = act.getAttribute('aria-expanded') === 'true';
+        state.openQuizGuides[key] = !currentlyExpanded;
+        renderAll();
+      } else if (action === 'copy-answer') {
+        copyToClipboard(act.dataset.copy || '');
+      } else if (action === 'toggle-attend') {
         state.hubUser.attend = state.hubUser.attend || {};
         const cur = state.hubUser.attend[id] || {};
         const dates = Array.isArray(cur.checkedDates) ? [...cur.checkedDates] : [];
@@ -1605,7 +1700,6 @@
       }
       mergeRefundSources();
 
-      // Open verified quiz proofs by default when browsing quiz tab or on first load? Keep collapsed for compact cards, or open on quiz tab.
       els.lastUpdatedText.textContent = `최근 업데이트: ${formatKstDateTime(state.updatedAt)}`;
       renderAll();
     } catch (err) {

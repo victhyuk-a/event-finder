@@ -3,40 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>생활 혜택 · 이벤트 통합 보드 | 경품·퀴즈·출석·체험단·정부24·놓친 돈</title>
-  <meta name="description" content="공공기관·지자체·대기업 경품 이벤트와 비로그인 공공 퀴즈 정답·근거, 매일 출석체크, 무료 체험단, 정부24 지원금, 놓친 돈 찾기 점검을 한곳에서 관리하는 모바일 맞춤 통합 보드입니다." />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>생활 혜택 · 경품 통합 현황판 | 정부24 지원금 · 비로그인 공공 퀴즈 정답 · 무료 체험단 · 출석 · 경품</title>
+  <meta name="description" content="정부24 지원금 리스트화, 로그인 없이 응모 가능한 공공기관 퀴즈 검증 및 예상 정답·공식 근거, 무료 체험단 공식 공고 검증, 매일 출석체크, 경품 이벤트 보드, 놓친 돈 찾기를 한곳에서 확인하고 관리하세요." />
   <meta name="theme-color" content="#F4F5F7" />
-  <meta property="og:title" content="생활 혜택 · 이벤트 통합 보드 — Event Finder" />
-  <meta property="og:description" content="경품·퀴즈 정답근거, 출석체크, 무료 체험단, 정부24 지원금, 놓친 돈 찾기까지 한곳에서 확인하고 관리하세요." />
+  <meta property="og:title" content="생활 혜택 · 경품 통합 현황판 — Event Finder" />
+  <meta property="og:description" content="정부24 지원금, 비로그인 공공기관 퀴즈 예상 정답·공식 근거, 무료 체험단 공식 공고 검증, 출석체크, 경품 이벤트를 한곳에서 확인하세요." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141923'/%3E%3Cpath d='M18 32.5L27.5 42L46 22' stroke='%23FFFFFF' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261209v3" />
 </head>
 <body>
   <div class="app-shell">
     <header class="site-header">
       <div class="header-top">
         <div class="brand">
-          <h1 id="pageTitle">생활 혜택 · 이벤트 보드</h1>
-          <p class="subtitle" id="pageSubtitle">경품·퀴즈 정답근거 · 출석 · 체험단 · 정부24 · 놓친 돈</p>
+          <h1 id="pageTitle">생활 혜택 · 경품 통합 현황판</h1>
+          <p class="subtitle" id="pageSubtitle">정부24 지원금 · 비로그인 공공 퀴즈 정답 · 무료 체험단 · 출석 · 경품</p>
         </div>
         <div class="kst-clock" id="kstDateBadge" aria-label="한국 시간 기준 날짜">
           KST 기준 로딩 중…
         </div>
       </div>
 
-      <!-- Top-Level Unified Section Switcher -->
-      <nav class="section-nav-scroll" aria-label="통합 보드 영역 전환">
+      <div class="safety-strip" role="note">
+        <strong>승인 전 자동 제출 중지 원칙 적용:</strong> 모든 퀴즈·체험단·지원금은 공식 공고 검증과 예상 정답·제출 항목 안내까지만 제공하며, 공식 링크에서 직접 확인 후 참여하실 수 있습니다.
+      </div>
+
+      <!-- Dynamic KPI / Quick Jump Strip -->
+      <section class="summary-bar summary-bar-clickable" id="summaryBar" aria-label="통합 현황 요약">
+        <button type="button" class="summary-item summary-btn" data-jump-section="quizzes" id="kpiBtn0">
+          <span class="summary-label" id="kpiLabel0">비로그인 퀴즈</span>
+          <strong class="summary-value is-done" id="kpiVal0">-</strong>
+        </button>
+        <div class="summary-divider" aria-hidden="true"></div>
+        <button type="button" class="summary-item summary-btn" data-jump-section="trials" id="kpiBtn1">
+          <span class="summary-label" id="kpiLabel1">무료 체험단</span>
+          <strong class="summary-value is-accent" id="kpiVal1">-</strong>
+        </button>
+        <div class="summary-divider" aria-hidden="true"></div>
+        <button type="button" class="summary-item summary-btn" data-jump-section="gov24" id="kpiBtn2">
+          <span class="summary-label" id="kpiLabel2">정부24 지원금</span>
+          <strong class="summary-value" id="kpiVal2">-</strong>
+        </button>
+        <div class="summary-divider" aria-hidden="true"></div>
+        <button type="button" class="summary-item summary-btn" data-jump-section="attend" id="kpiBtn3">
+          <span class="summary-label" id="kpiLabel3">오늘 출석</span>
+          <strong class="summary-value is-urgent" id="kpiVal3">-</strong>
+        </button>
+      </section>
+    </header>
+
+    <!-- Sticky Global Section Switcher -->
+    <div class="global-nav-sticky" id="globalNavBar">
+      <nav class="section-nav-scroll" aria-label="통합 현황판 영역 선택">
         <div class="section-nav" role="tablist" id="sectionTabs">
-          <button type="button" role="tab" class="section-tab is-active" id="sec-events" data-section="events" aria-selected="true">
-            <span>경품·퀴즈</span>
-            <span class="sec-count" id="secCount-events">-</span>
+          <button type="button" role="tab" class="section-tab is-active" id="sec-all" data-section="all" aria-selected="true">
+            <span>전체 한눈에</span>
           </button>
-          <button type="button" role="tab" class="section-tab" id="sec-attend" data-section="attend" aria-selected="false">
-            <span>출석체크</span>
-            <span class="sec-count" id="secCount-attend">-</span>
+          <button type="button" role="tab" class="section-tab" id="sec-quizzes" data-section="quizzes" aria-selected="false">
+            <span>비로그인 퀴즈·정답</span>
+            <span class="sec-count" id="secCount-quizzes">-</span>
           </button>
           <button type="button" role="tab" class="section-tab" id="sec-trials" data-section="trials" aria-selected="false">
             <span>무료 체험단</span>
@@ -46,95 +77,216 @@
             <span>정부24 지원금</span>
             <span class="sec-count" id="secCount-gov24">-</span>
           </button>
+          <button type="button" role="tab" class="section-tab" id="sec-attend" data-section="attend" aria-selected="false">
+            <span>출석체크</span>
+            <span class="sec-count" id="secCount-attend">-</span>
+          </button>
+          <button type="button" role="tab" class="section-tab" id="sec-events" data-section="events" aria-selected="false">
+            <span>경품·설문·댓글</span>
+            <span class="sec-count" id="secCount-events">-</span>
+          </button>
           <button type="button" role="tab" class="section-tab" id="sec-money" data-section="money" aria-selected="false">
             <span>놓친 돈 찾기</span>
             <span class="sec-count" id="secCount-money">0원</span>
           </button>
         </div>
       </nav>
+    </div>
 
-      <!-- Dynamic KPI Strip -->
-      <section class="summary-bar" id="summaryBar" aria-label="현재 영역 요약">
-        <div class="summary-item">
-          <span class="summary-label" id="kpiLabel0">진행 중</span>
-          <strong class="summary-value" id="kpiVal0">-</strong>
+    <!-- ==========================================================
+         SECTION 1: 로그인 없이 응모 가능한 공공기관 퀴즈 검증 & 예상 정답
+         ========================================================== -->
+    <section id="view-quizzes" class="section-view hub-block" aria-labelledby="heading-quizzes">
+      <div class="main-content">
+        <div class="section-heading-box">
+          <div>
+            <span class="section-step-tag">검증 완료 · 비로그인 0원</span>
+            <h2 class="section-heading" id="heading-quizzes">로그인 없이 응모 가능한 공공기관 퀴즈 검증 및 예상 정답</h2>
+            <p class="section-subdesc">공식 공고에서 참가비(0원)·비로그인 자격·마감일·제출 항목을 확인하고, 문항별 예상 정답과 공식 출처 원문 근거를 모두 펼쳐 두었습니다.</p>
+          </div>
+          <label class="inline-check">
+            <input type="checkbox" id="quizzesOnlyPending" />
+            <span>미응모만</span>
+          </label>
         </div>
-        <div class="summary-divider" aria-hidden="true"></div>
-        <div class="summary-item">
-          <span class="summary-label" id="kpiLabel1">마감 임박 (D-3)</span>
-          <strong class="summary-value is-urgent" id="kpiVal1">-</strong>
-        </div>
-        <div class="summary-divider" aria-hidden="true"></div>
-        <div class="summary-item">
-          <span class="summary-label" id="kpiLabel2">미응모</span>
-          <strong class="summary-value is-accent" id="kpiVal2">-</strong>
-        </div>
-        <div class="summary-divider" aria-hidden="true"></div>
-        <div class="summary-item">
-          <span class="summary-label" id="kpiLabel3">응모 완료</span>
-          <strong class="summary-value is-done" id="kpiVal3">-</strong>
-        </div>
-      </section>
-    </header>
+        <div id="verifiedQuizList" class="event-list" aria-label="비로그인 공공기관 퀴즈 검증 목록"></div>
+      </div>
+    </section>
 
-    <!-- ==========================================
-         VIEW 1: 경품 이벤트 & 비로그인 퀴즈 보드
-         ========================================== -->
-    <div id="view-events" class="section-view">
-      <div class="controls-sticky" id="controlsBar">
-        <div class="search-wrap">
-          <label for="searchInput" class="sr-only">이벤트 검색</label>
-          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.3-4.3"></path>
-          </svg>
-          <input
-            type="search"
-            id="searchInput"
-            class="search-input"
-            placeholder="기관명, 이벤트명, 경품, 퀴즈 검색"
-            autocomplete="off"
-            enterkeyhint="search"
-          />
-          <button type="button" id="searchClearBtn" class="search-clear" aria-label="검색어 지우기" hidden>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 6 6 18"></path>
-              <path d="m6 6 12 12"></path>
+    <!-- ==========================================================
+         SECTION 2: 지금 신청 가능한 무료 체험단 공식 공고 검증
+         ========================================================== -->
+    <section id="view-trials" class="section-view hub-block" aria-labelledby="heading-trials">
+      <div class="main-content">
+        <div class="section-heading-box">
+          <div>
+            <span class="section-step-tag">공식 공고 검증 · 참가·배송 0원</span>
+            <h2 class="section-heading" id="heading-trials">지금 신청 가능한 무료 체험단 공식 공고 검증</h2>
+            <p class="section-subdesc" id="trialsNoticeText">사전 기부·선결제 조건부 체험단은 제외하고, 참가·배송 비용 0원이 확인된 공식 공고의 자격·마감·신청/후기 제출 항목을 정리했습니다.</p>
+          </div>
+          <div class="hub-banner-actions">
+            <button type="button" class="btn-secondary-sm" id="toggleTrialsTableBtn">한눈에 비교표 보기</button>
+            <label class="inline-check">
+              <input type="checkbox" id="trialsOnlyPending" />
+              <span>미신청·후기대기만</span>
+            </label>
+            <button type="button" class="btn-secondary-sm" data-open-add="trials">+ 체험단 추가</button>
+          </div>
+        </div>
+
+        <div id="trialsTableWrap" class="event-card comparison-card" hidden>
+          <h3 class="comparison-title">무료 체험단 6종 핵심 검증 비교표</h3>
+          <div class="table-scroll">
+            <table class="summary-table comparison-table">
+              <thead>
+                <tr>
+                  <th>체험단명</th>
+                  <th>비용 · 유의 조건</th>
+                  <th>마감일</th>
+                  <th>신청 자격</th>
+                  <th>신청 / 선정 후 제출 항목</th>
+                </tr>
+              </thead>
+              <tbody id="trialsComparisonBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="trialsAddWrap" class="add-card" hidden></div>
+        <div id="trialsList" class="event-list" aria-label="무료 체험단 목록"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 3: 정부24 지원금 리스트화 & 맞춤 조회 안내
+         ========================================================== -->
+    <section id="view-gov24" class="section-view hub-block" aria-labelledby="heading-gov24">
+      <div class="main-content">
+        <div class="section-heading-box">
+          <div>
+            <span class="section-step-tag">보조금24 · 혜택알리미 검증</span>
+            <h2 class="section-heading" id="heading-gov24">정부24 지원금 리스트화 및 현재 신청 가능 지원금</h2>
+            <p class="section-subdesc">공개 공고로 바로 확인·신청할 수 있는 범정부 핵심 지원금 리스트와 본인 간편인증 맞춤 조회 경로를 함께 제공합니다.</p>
+          </div>
+          <div class="hub-banner-actions">
+            <label class="inline-check">
+              <input type="checkbox" id="govOnlyPending" />
+              <span>미확인·신청예정만</span>
+            </label>
+            <button type="button" class="btn-secondary-sm" data-open-add="gov24">+ 지원금 추가</button>
+          </div>
+        </div>
+
+        <div class="gov24-guide-card" id="gov24GuideBox">
+          <div class="gov24-guide-row">
+            <span class="gov24-guide-badge is-public">바로 리스트화 가능</span>
+            <p id="govGuidePublic">현재(2026년 12월) 전국 공통으로 신청 중이거나 상시 접수 중인 핵심 지원금 8종을 아래 카드로 정리했습니다.</p>
+          </div>
+          <div class="gov24-guide-row">
+            <span class="gov24-guide-badge is-auth">본인 간편인증 필요</span>
+            <p id="govGuideAuth">소득·재산·거주지 조례별 1만여 개 개인 맞춤 혜택은 정부24(보조금24·혜택알리미) 또는 공식 제휴 앱(기업·신한·하나·우리·농협, 삼성카드, 삼쩜삼, 웰로)에서 본인 인증 후 일괄 조회됩니다.</p>
+          </div>
+          <div class="gov24-guide-row">
+            <span class="gov24-guide-badge is-new">2026.12 최신 변경</span>
+            <p id="govGuideUpdate">2026.12.01부터 지자체 수당 19종 ‘혜택알리미 자동 신청’ 시범 운영이 시작되었고, 2026.12.07부터 프리랜서·노무제공자 맞춤 안내가 확대되었습니다.</p>
+          </div>
+        </div>
+
+        <div id="gov24AddWrap" class="add-card" hidden></div>
+        <div id="gov24List" class="event-list" aria-label="정부24 지원금 목록"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 4: 매일 출석체크 현황판
+         ========================================================== -->
+    <section id="view-attend" class="section-view hub-block" aria-labelledby="heading-attend">
+      <div class="main-content">
+        <div class="section-heading-box">
+          <div>
+            <span class="section-step-tag">KST 자정 자동 갱신</span>
+            <h2 class="section-heading" id="heading-attend">출석체크 현황판</h2>
+            <p class="section-subdesc">매일 한국 시간 00:00 기준으로 ‘오늘 출석 체크’ 버튼이 새로 열리며, 이번 달 누적 출석일과 목표 달성률이 유지됩니다.</p>
+          </div>
+          <div class="hub-banner-actions">
+            <label class="inline-check">
+              <input type="checkbox" id="attendOnlyPending" />
+              <span>오늘 미출석만</span>
+            </label>
+            <button type="button" class="btn-secondary-sm" data-open-add="attend">+ 출석 추가</button>
+          </div>
+        </div>
+        <div id="attendAddWrap" class="add-card" hidden></div>
+        <div id="attendList" class="event-list" aria-label="출석체크 목록"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 5: 공공기관·지자체·대기업 경품 이벤트 전체 보드 (18건)
+         ========================================================== -->
+    <section id="view-events" class="section-view hub-block" aria-labelledby="heading-events">
+      <div class="main-content">
+        <div class="section-heading-box">
+          <div>
+            <span class="section-step-tag">평일 오전 10시 자동 탐색·업데이트</span>
+            <h2 class="section-heading" id="heading-events">공공기관 · 지자체 · 대기업 경품 이벤트 전체 보드</h2>
+            <p class="section-subdesc">웹 설문 · 공식 유튜브 댓글 · 온라인 퀴즈 전체 이벤트를 한국 시간 마감 임박 순으로 검색하고 응모 완료 여부를 체크하세요.</p>
+          </div>
+        </div>
+
+        <div class="events-filter-card" id="controlsBar">
+          <div class="search-wrap">
+            <label for="searchInput" class="sr-only">이벤트 검색</label>
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
             </svg>
-          </button>
-        </div>
-
-        <nav class="tabs-scroll" aria-label="이벤트 분류 탭">
-          <div class="tabs-list" role="tablist" id="filterTabs">
-            <button type="button" role="tab" class="tab-btn is-active" id="tab-all" data-tab="all" aria-selected="true">
-              <span>전체</span>
-              <span class="tab-count" id="count-all">0</span>
-            </button>
-            <button type="button" role="tab" class="tab-btn" id="tab-unapplied" data-tab="unapplied" aria-selected="false">
-              <span>미응모만</span>
-              <span class="tab-count" id="count-unapplied">0</span>
-            </button>
-            <button type="button" role="tab" class="tab-btn" id="tab-survey" data-tab="survey" aria-selected="false">
-              <span>웹 설문</span>
-              <span class="tab-count" id="count-survey">0</span>
-            </button>
-            <button type="button" role="tab" class="tab-btn" id="tab-youtube" data-tab="youtube" aria-selected="false">
-              <span>유튜브 댓글</span>
-              <span class="tab-count" id="count-youtube">0</span>
-            </button>
-            <button type="button" role="tab" class="tab-btn" id="tab-quiz" data-tab="quiz" aria-selected="false">
-              <span>온라인 퀴즈</span>
-              <span class="tab-count" id="count-quiz">0</span>
-            </button>
-            <button type="button" role="tab" class="tab-btn" id="tab-applied" data-tab="applied" aria-selected="false">
-              <span>응모 완료</span>
-              <span class="tab-count" id="count-applied">0</span>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="기관명, 이벤트명, 경품, 퀴즈 정답 검색"
+              autocomplete="off"
+              enterkeyhint="search"
+            />
+            <button type="button" id="searchClearBtn" class="search-clear" aria-label="검색어 지우기" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
             </button>
           </div>
-        </nav>
-      </div>
 
-      <main class="main-content">
+          <nav class="tabs-scroll" aria-label="이벤트 분류 탭">
+            <div class="tabs-list" role="tablist" id="filterTabs">
+              <button type="button" role="tab" class="tab-btn is-active" id="tab-all" data-tab="all" aria-selected="true">
+                <span>전체</span>
+                <span class="tab-count" id="count-all">0</span>
+              </button>
+              <button type="button" role="tab" class="tab-btn" id="tab-unapplied" data-tab="unapplied" aria-selected="false">
+                <span>미응모만</span>
+                <span class="tab-count" id="count-unapplied">0</span>
+              </button>
+              <button type="button" role="tab" class="tab-btn" id="tab-survey" data-tab="survey" aria-selected="false">
+                <span>웹 설문</span>
+                <span class="tab-count" id="count-survey">0</span>
+              </button>
+              <button type="button" role="tab" class="tab-btn" id="tab-youtube" data-tab="youtube" aria-selected="false">
+                <span>유튜브 댓글</span>
+                <span class="tab-count" id="count-youtube">0</span>
+              </button>
+              <button type="button" role="tab" class="tab-btn" id="tab-quiz" data-tab="quiz" aria-selected="false">
+                <span>온라인 퀴즈</span>
+                <span class="tab-count" id="count-quiz">0</span>
+              </button>
+              <button type="button" role="tab" class="tab-btn" id="tab-applied" data-tab="applied" aria-selected="false">
+                <span>응모 완료</span>
+                <span class="tab-count" id="count-applied">0</span>
+              </button>
+            </div>
+          </nav>
+        </div>
+
         <div class="list-toolbar">
           <p class="result-meta" id="resultMeta" aria-live="polite">불러오는 중…</p>
           <div class="toolbar-right">
@@ -142,13 +294,12 @@
           </div>
         </div>
 
-        <section id="eventList" class="event-list" aria-label="경품 이벤트 목록">
+        <div id="eventList" class="event-list" aria-label="경품 이벤트 목록">
           <div class="skeleton-card" aria-hidden="true"></div>
           <div class="skeleton-card" aria-hidden="true"></div>
-          <div class="skeleton-card" aria-hidden="true"></div>
-        </section>
+        </div>
 
-        <section id="emptyState" class="empty-state" hidden>
+        <div id="emptyState" class="empty-state" hidden>
           <div class="empty-icon" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <rect width="18" height="18" x="3" y="4" rx="2"></rect>
@@ -160,86 +311,28 @@
           <h2 class="empty-title" id="emptyTitle">조건에 맞는 이벤트가 없습니다</h2>
           <p class="empty-desc" id="emptyDesc">검색어를 지우거나 다른 탭을 선택해 보세요.</p>
           <button type="button" class="btn-reset" id="resetFiltersBtn">필터 초기화</button>
-        </section>
+        </div>
 
         <div id="expiredToggleWrap" class="expired-toggle-wrap" hidden>
           <button type="button" id="toggleExpiredBtn" class="expired-toggle-btn" aria-expanded="false">
             마감된 이벤트 보기 (<span id="expiredCount">0</span>)
           </button>
         </div>
-      </main>
-    </div>
+      </div>
+    </section>
 
-    <!-- ==========================================
-         VIEW 2: 출석체크 현황판
-         ========================================== -->
-    <div id="view-attend" class="section-view" hidden>
-      <main class="main-content">
-        <div class="hub-banner">
-          <p>한국 시간(KST) 자정마다 <strong>오늘 출석</strong> 버튼이 새로 열리며, 이번 달 누적 출석일과 목표 달성률이 브라우저에 자동 저장됩니다.</p>
-          <div class="hub-banner-actions">
-            <label class="inline-check">
-              <input type="checkbox" id="attendOnlyPending" />
-              <span>오늘 미출석만</span>
-            </label>
-            <button type="button" class="btn-secondary-sm" data-open-add="attend">+ 출석 추가</button>
+    <!-- ==========================================================
+         SECTION 6: 놓친 돈 찾기 점검 보드
+         ========================================================== -->
+    <section id="view-money" class="section-view hub-block" aria-labelledby="heading-money">
+      <div class="main-content">
+        <div class="section-heading-box">
+          <div>
+            <span class="section-step-tag">고정지출 · 미환급금 · 3년 시효 보험</span>
+            <h2 class="section-heading" id="heading-money">놓친 돈 찾기 점검 보드</h2>
+            <p class="section-subdesc">정기결제 · 통신 부가서비스 · 5대 미환급금 공식 조회처 · 3년 시효 보험 청구 점검 보드입니다. 카드번호·비밀번호는 절대 입력하지 마세요.</p>
           </div>
-        </div>
-        <section id="attendAddWrap" class="add-card" hidden></section>
-        <section id="attendList" class="event-list" aria-label="출석체크 목록"></section>
-      </main>
-    </div>
-
-    <!-- ==========================================
-         VIEW 3: 무료 체험단 현황판
-         ========================================== -->
-    <div id="view-trials" class="section-view" hidden>
-      <main class="main-content">
-        <div class="hub-banner">
-          <p>공식 공고에서 <strong>비용(0원 여부·미작성 조항)·자격·마감·제출 항목</strong>을 확인한 무료 체험단입니다. 승인 전 자동 신청하지 않으니 확인 후 직접 신청하세요.</p>
-          <div class="hub-banner-actions">
-            <label class="inline-check">
-              <input type="checkbox" id="trialsOnlyPending" />
-              <span>미신청·후기대기만</span>
-            </label>
-            <button type="button" class="btn-secondary-sm" data-open-add="trials">+ 체험단 추가</button>
-          </div>
-        </div>
-        <section id="trialsAddWrap" class="add-card" hidden></section>
-        <section id="trialsList" class="event-list" aria-label="무료 체험단 목록"></section>
-      </main>
-    </div>
-
-    <!-- ==========================================
-         VIEW 4: 정부24 지원금 리스트
-         ========================================== -->
-    <div id="view-gov24" class="section-view" hidden>
-      <main class="main-content">
-        <div class="hub-banner">
-          <p><strong>2026년 12월 현재</strong> 신청 가능한 대표 정부 지원금 목록입니다. 개인 소득·가구 맞춤 1만여 개 혜택 조회는 정부24에서 본인 간편인증으로 확인하세요.</p>
-          <div class="hub-banner-actions">
-            <label class="inline-check">
-              <input type="checkbox" id="govOnlyPending" />
-              <span>미확인·신청예정만</span>
-            </label>
-            <button type="button" class="btn-secondary-sm" data-open-add="gov24">+ 지원금 추가</button>
-          </div>
-        </div>
-        <section id="gov24AddWrap" class="add-card" hidden></section>
-        <section id="gov24List" class="event-list" aria-label="정부24 지원금 목록"></section>
-      </main>
-    </div>
-
-    <!-- ==========================================
-         VIEW 5: 놓친 돈 찾기 점검 보드
-         ========================================== -->
-    <div id="view-money" class="section-view" hidden>
-      <main class="main-content">
-        <div class="hub-banner">
-          <p>정기결제 · 통신 부가서비스 · 3년 시효 보험 · 5대 미환급금 점검 보드입니다. 카드번호·비밀번호는 절대 입력하지 마세요.</p>
-          <div class="hub-banner-actions">
-            <button type="button" id="moneyExportCsvBtn" class="btn-secondary-sm">CSV 내보내기</button>
-          </div>
+          <button type="button" id="moneyExportCsvBtn" class="btn-secondary-sm">CSV 내보내기</button>
         </div>
 
         <nav class="tabs-scroll money-tabs-wrap" aria-label="놓친 돈 찾기 단계 탭">
@@ -251,10 +344,9 @@
           </div>
         </nav>
 
-        <!-- Subpanel 1: Recurring -->
-        <section id="money-panel-recurring" class="money-panel">
+        <div id="money-panel-recurring" class="money-panel">
           <div class="event-card">
-            <h2 class="card-title" style="margin-bottom: 4px;">고정지출 · 통신 부가서비스 추가</h2>
+            <h3 class="card-title" style="margin-bottom: 4px;">고정지출 · 통신 부가서비스 추가</h3>
             <p class="card-summary" style="margin-bottom: 12px;">해지 전 약정 위약금·결합할인 조건을 먼저 확인하고 해지 예정/완료를 선택하면 절감액에 반영됩니다.</p>
             <form id="addRecurringForm" class="money-form-grid">
               <select id="recKind" class="form-control">
@@ -274,21 +366,19 @@
             </div>
             <div id="recurringList" class="money-stack"></div>
           </div>
-        </section>
+        </div>
 
-        <!-- Subpanel 2: Refunds -->
-        <section id="money-panel-refunds" class="money-panel" hidden>
+        <div id="money-panel-refunds" class="money-panel" hidden>
           <div class="event-card">
-            <h2 class="card-title" style="margin-bottom: 4px;">포인트 · 미환급금 · 인앱 구독 공식 조회처</h2>
+            <h3 class="card-title" style="margin-bottom: 4px;">포인트 · 미환급금 · 인앱 구독 공식 조회처</h3>
             <p class="card-summary" style="margin-bottom: 12px;">본인인증은 각 공식 사이트에서 직접 진행하세요. 발견한 회수 금액을 적으면 1회 회수 합계에 자동 반영됩니다.</p>
             <div id="refundList" class="money-stack"></div>
           </div>
-        </section>
+        </div>
 
-        <!-- Subpanel 3: Insurance 3-Year Calc -->
-        <section id="money-panel-insurance" class="money-panel" hidden>
+        <div id="money-panel-insurance" class="money-panel" hidden>
           <div class="event-card">
-            <h2 class="card-title" style="margin-bottom: 4px;">단말보험 · 실손의료보험 청구권 시효(3년) 계산기</h2>
+            <h3 class="card-title" style="margin-bottom: 4px;">단말보험 · 실손의료보험 청구권 시효(3년) 계산기</h3>
             <p class="card-summary" style="margin-bottom: 12px;">보험금 청구권 소멸시효는 사고일·진료일 기준 보통 3년(상법 제662조)입니다. 실제 사고·진료 건만 확인하세요.</p>
             <div class="ins-grid">
               <label class="field-group">
@@ -317,14 +407,13 @@
               <button id="saveInsToSummaryBtn" type="button" class="btn-secondary-sm">예상 회수액을 요약표에 반영</button>
             </div>
           </div>
-        </section>
+        </div>
 
-        <!-- Subpanel 4: Summary Table -->
-        <section id="money-panel-summary" class="money-panel" hidden>
+        <div id="money-panel-summary" class="money-panel" hidden>
           <div class="event-card">
             <div class="list-toolbar" style="margin-bottom: 10px;">
               <div>
-                <h2 class="card-title" style="margin: 0 0 2px;">결과 요약 표</h2>
+                <h3 class="card-title" style="margin: 0 0 2px;">결과 요약 표</h3>
                 <p class="card-summary" style="margin: 0;">해지 완료 후 다음 달 명세서에서 실제 청구가 멈췄는지 꼭 대조하세요.</p>
               </div>
               <span id="nextReviewBadge" class="sort-pill">재점검: -</span>
@@ -344,9 +433,9 @@
               </table>
             </div>
           </div>
-        </section>
-      </main>
-    </div>
+        </div>
+      </div>
+    </section>
 
     <footer class="site-footer">
       <p class="footer-updated" id="lastUpdatedText">데이터 업데이트: 확인 중…</p>
@@ -362,6 +451,6 @@
     <button type="button" class="toast-undo" id="toastUndoBtn" hidden>되돌리기</button>
   </div>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=20261209v3" defer></script>
 </body>
 </html>
