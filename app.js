@@ -12,6 +12,7 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
   const NO_DEADLINE = Infinity;
   const OVERVIEW_ITEM_LIMIT = 4;
   const PULL_REFRESH_DISTANCE = 72;
+  const DEFAULT_EVENT_TAB = 'unapplied';
   const SECTION_IDS = ['quizzes', 'trials', 'gov24', 'attend', 'events', 'money', 'saved'];
   const VALID_SECTIONS = ['all', ...SECTION_IDS];
 
@@ -29,7 +30,7 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
     hasLoadedData: false,
     dataLoadFailed: false,
     showAllDeadlineGroups: false,
-    activeTab: 'unapplied',
+    activeTab: DEFAULT_EVENT_TAB,
     searchQuery: '',
     showExpired: false,
     openQuizGuides: {},
@@ -93,7 +94,6 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
     emptyTitle: document.getElementById('emptyTitle'),
     emptyDesc: document.getElementById('emptyDesc'),
     resetFiltersBtn: document.getElementById('resetFiltersBtn'),
-    expiredToggleWrap: document.getElementById('expiredToggleWrap'),
     toggleExpiredBtn: document.getElementById('toggleExpiredBtn'),
     attendList: document.getElementById('attendList'),
     trialsList: document.getElementById('trialsList'),
@@ -328,7 +328,7 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
     state.toastTimer = setTimeout(() => {
       els.toast.hidden = true;
       state.lastAction = null;
-    }, 3200);
+    }, undoPayload ? 9000 : 3200);
   }
 
   function setKpiBar(items) {
@@ -570,15 +570,21 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
     const verifiedQuizzes = enriched.filter(
       (ev) => !ev.isExpired && Array.isArray(ev.qaList) && ev.qaList.length > 0
     );
-    const list = state.hubFilters.quizzes
-      ? verifiedQuizzes.filter((ev) => !ev.isApplied)
-      : verifiedQuizzes;
+    const unapplied = verifiedQuizzes.filter((ev) => !ev.isApplied);
+    const list = state.hubFilters.quizzes ? unapplied : verifiedQuizzes;
 
     if (list.length === 0) {
+      const allApplied = verifiedQuizzes.length > 0;
+      let message = '진행 중인 검증 퀴즈가 없습니다.';
+      if (!state.hasLoadedData) {
+        message = state.dataLoadFailed ? '퀴즈를 불러오지 못했습니다. 새로고침해 주세요.' : '퀴즈를 불러오는 중입니다.';
+      } else if (allApplied) {
+        message = '진행 중인 검증 퀴즈에 모두 응모했어요.';
+      }
       els.verifiedQuizList.innerHTML = `
         <div class="empty-state">
-          <h3 class="empty-title">검증된 비로그인 공공기관 퀴즈에 모두 응모 완료했어요!</h3>
-          <p class="empty-desc">‘미응모만’ 필터를 해제하면 전체 예상 정답과 공식 근거를 다시 볼 수 있습니다.</p>
+          <h3 class="empty-title">${message}</h3>
+          ${allApplied ? '<p class="empty-desc">‘미응모만’을 해제하면 응모한 퀴즈도 볼 수 있습니다.</p>' : ''}
         </div>`;
     } else {
       els.verifiedQuizList.innerHTML = list.map((ev) => createEventCardHtml(ev, true)).join('');
@@ -586,8 +592,8 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
 
     return {
       total: verifiedQuizzes.length,
-      unapplied: verifiedQuizzes.filter((q) => !q.isApplied).length,
-      done: verifiedQuizzes.filter((q) => q.isApplied).length,
+      unapplied: unapplied.length,
+      done: verifiedQuizzes.length - unapplied.length,
     };
   }
 
@@ -619,26 +625,26 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
       .every((term) => haystack.includes(term));
   }
 
-  function matchesTab(ev, tab, includeExpired) {
+  function matchesTab(ev, tab) {
     if (tab === 'applied') return ev.isApplied;
-    if (!includeExpired && ev.isExpired) return false;
     if (tab === 'all') return true;
     if (tab === 'unapplied') return !ev.isApplied;
     return ev.category === tab;
   }
 
   function renderEventsView(enriched) {
-    if (state.dataLoadFailed && !state.hasLoadedData) {
-      els.eventList.innerHTML = '';
-      els.emptyState.hidden = false;
-      els.emptyTitle.textContent = '데이터를 불러오지 못했습니다';
-      els.emptyDesc.textContent = '잠시 후 다시 시도해 주세요.';
-      els.resetFiltersBtn.textContent = '다시 불러오기';
-      els.resultMeta.textContent = '불러오기 오류';
+    if (!state.hasLoadedData) {
+      if (state.dataLoadFailed) {
+        els.eventList.innerHTML = '';
+        els.emptyState.hidden = false;
+        els.emptyTitle.textContent = '데이터를 불러오지 못했습니다';
+        els.emptyDesc.textContent = '잠시 후 다시 시도해 주세요.';
+        els.resetFiltersBtn.textContent = '다시 불러오기';
+        els.resultMeta.textContent = '불러오기 오류';
+      }
       return { active: 0, urgent: 0, unapplied: 0, applied: 0 };
     }
     const active = enriched.filter((e) => !e.isExpired);
-    const expired = enriched.filter((e) => e.isExpired);
     const urgent = active.filter((e) => e.diffDays <= 3);
     const unapplied = active.filter((e) => !e.isApplied);
     const appliedAll = enriched.filter((e) => e.isApplied);
@@ -657,20 +663,17 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
       if (badge) badge.textContent = String(val);
     });
 
-    if (expired.length > 0 && state.activeTab !== 'applied') {
-      els.expiredToggleWrap.hidden = false;
-      els.toggleExpiredBtn.setAttribute('aria-expanded', String(state.showExpired));
-      els.toggleExpiredBtn.innerHTML = state.showExpired
-        ? `마감된 이벤트 숨기기 (${expired.length})`
-        : `마감된 이벤트 보기 (<span id="expiredCount">${expired.length}</span>)`;
-    } else {
-      els.expiredToggleWrap.hidden = true;
-    }
-
     const query = state.searchQuery.trim().toLowerCase();
-    const filtered = enriched.filter(
-      (ev) => matchesTab(ev, state.activeTab, state.showExpired) && matchesSearch(ev, query)
-    );
+    const matching = enriched.filter((ev) => matchesTab(ev, state.activeTab) && matchesSearch(ev, query));
+    const expiredCount = matching.filter((ev) => ev.isExpired).length;
+    const includeExpired = state.showExpired || state.activeTab === 'applied';
+    const filtered = includeExpired ? matching : matching.filter((ev) => !ev.isExpired);
+
+    els.toggleExpiredBtn.hidden = expiredCount === 0 || state.activeTab === 'applied';
+    els.toggleExpiredBtn.setAttribute('aria-pressed', String(state.showExpired));
+    els.toggleExpiredBtn.textContent = state.showExpired
+      ? `마감 항목 숨기기 (${expiredCount})`
+      : `마감 항목 포함 (${expiredCount})`;
 
     const tabLabels = {
       all: '전체',
@@ -689,17 +692,21 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
     if (filtered.length === 0) {
       els.eventList.innerHTML = '';
       els.emptyState.hidden = false;
+      els.resetFiltersBtn.dataset.tab = DEFAULT_EVENT_TAB;
+      els.resetFiltersBtn.hidden = false;
       if (state.activeTab === 'applied' && !query) {
         els.emptyTitle.textContent = '아직 응모 완료로 체크한 이벤트가 없어요';
-        els.emptyDesc.textContent = '이벤트 카드의 [응모 체크] 버튼을 누르면 이 브라우저에 자동 저장됩니다.';
-        els.resetFiltersBtn.textContent = '전체 이벤트 보기';
-      } else if (state.activeTab === 'unapplied' && !query && active.length > 0) {
-        els.emptyTitle.textContent = '진행 중인 모든 이벤트에 응모 완료했어요!';
-        els.emptyDesc.textContent = '새로운 경품 이벤트가 등록되면 자동으로 표시됩니다.';
-        els.resetFiltersBtn.textContent = '전체 이벤트 보기';
+        els.emptyDesc.textContent = '이벤트 카드에서 ‘응모 체크’를 누르면 여기에 표시됩니다.';
+        els.resetFiltersBtn.textContent = '미응모 이벤트 보기';
+      } else if (state.activeTab === DEFAULT_EVENT_TAB && !query) {
+        els.emptyTitle.textContent = active.length ? '진행 중인 이벤트에 모두 응모했어요.' : '진행 중인 이벤트가 없습니다.';
+        els.emptyDesc.textContent = expiredCount ? '위에서 마감 항목을 포함해 지난 이벤트를 볼 수 있습니다.' : '새 이벤트가 등록되면 여기에 표시됩니다.';
+        els.resetFiltersBtn.textContent = '응모 완료 보기';
+        els.resetFiltersBtn.dataset.tab = 'applied';
+        els.resetFiltersBtn.hidden = appliedAll.length === 0;
       } else {
         els.emptyTitle.textContent = '조건에 맞는 이벤트가 없습니다';
-        els.emptyDesc.textContent = '검색어를 지우거나 다른 탭을 선택해 보세요.';
+        els.emptyDesc.textContent = expiredCount ? '검색 조건에 맞는 마감 항목이 있습니다.' : '검색어를 지우거나 다른 탭을 선택해 보세요.';
         els.resetFiltersBtn.textContent = '필터 초기화';
       }
     } else {
@@ -1309,7 +1316,7 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
      MASTER RENDER & SECTION SWITCHING
      ========================================== */
   function getDeadlineItems(enriched, todayKst) {
-    const events = enriched.map((event) => ({
+    const events = enriched.filter((event) => !event.isApplied).map((event) => ({
       id: event.id,
       section: event.qaList?.length ? 'quizzes' : 'events',
       title: event.title,
@@ -1452,8 +1459,8 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
       els.todayDeadlineCount.textContent = `${deadlineItems.filter((item) => item.days === 0).length}건`;
       els.todayAttendCount.textContent = `${attendStats.pendingToday}건`;
       els.todayUnappliedCount.textContent = `${eventStats.unapplied}건`;
-      els.homeQuizzesCount.textContent = `비로그인 ${quizStats.total}건`;
-      els.homeEventsCount.textContent = `진행 중 ${eventStats.active}건`;
+      els.homeQuizzesCount.textContent = `미응모 ${quizStats.unapplied}건`;
+      els.homeEventsCount.textContent = `미응모 ${eventStats.unapplied}건`;
       els.homeTrialsCount.textContent = `등록 ${trialsStats.total}건`;
       els.homeGovCount.textContent = `등록 ${govStats.total}건`;
       els.homeAttendCount.textContent = `오늘 ${attendStats.doneToday} / ${attendStats.total} 완료`;
@@ -1494,7 +1501,7 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
       setKpiBar([
         { label: '오늘 출석', value: `${attendStats.doneToday}/${attendStats.total}`, tone: 'is-done', jump: 'attend' },
         { label: '오늘 미출석', value: `${attendStats.total - attendStats.doneToday}건`, tone: attendStats.total - attendStats.doneToday > 0 ? 'is-urgent' : '', jump: 'attend' },
-        { label: '12월 누적', value: `${attendStats.totalMonthChecks}일`, tone: 'is-accent', jump: 'attend' },
+        { label: `${Number(todayKst.slice(5, 7))}월 누적`, value: `${attendStats.totalMonthChecks}일`, tone: 'is-accent', jump: 'attend' },
         { label: '목표 달성', value: `${attendStats.goalReached}건`, tone: 'is-done', jump: 'attend' },
       ]);
     } else if (state.activeSection === 'events') {
@@ -1514,14 +1521,28 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
     }
   }
 
+  function getMenuHistoryIndex() {
+    return history.state?.eventFinderMenuIndex ?? 0;
+  }
+
+  let latestMenuHistoryIndex = getMenuHistoryIndex();
+
   function switchSection(section, updateHash = true) {
     if (!VALID_SECTIONS.includes(section)) return;
+    if (section !== state.activeSection) {
+      if (section === 'events') resetEventFilters();
+      if (section === 'quizzes') {
+        state.hubFilters.quizzes = true;
+        els.quizzesOnlyPending.checked = true;
+      }
+    }
     if (section !== 'all') state.todayDeadlineOnly = false;
     state.activeSection = section;
     if (updateHash) {
       const targetHash = section === 'all' ? '' : `#${section}`;
       if (window.location.hash !== targetHash) {
-        history.pushState({ section }, '', targetHash || window.location.pathname + window.location.search);
+        latestMenuHistoryIndex = getMenuHistoryIndex() + 1;
+        history.pushState({ eventFinderMenuIndex: latestMenuHistoryIndex }, '', targetHash || window.location.pathname + window.location.search);
       }
     }
     renderAll();
@@ -1564,13 +1585,15 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
     els.searchClearBtn.hidden = true;
   }
 
+  function resetEventFilters(tab = DEFAULT_EVENT_TAB) {
+    setEventTab(tab);
+    clearEventSearch();
+    state.showExpired = false;
+  }
+
   function openDeadlineItem(section, id) {
-    if (section === 'events') {
-      setEventTab('all');
-      clearEventSearch();
-    } else {
+    if (section !== 'events' && section !== 'quizzes') {
       const filters = {
-        quizzes: els.quizzesOnlyPending,
         trials: els.trialsOnlyPending,
         gov24: els.govOnlyPending,
         attend: els.attendOnlyPending,
@@ -1624,8 +1647,6 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
         switchSection('attend');
         window.scrollTo(0, 0);
       } else if (action === 'unapplied') {
-        setEventTab('unapplied');
-        clearEventSearch();
         switchSection('events');
         window.scrollTo(0, 0);
       }
@@ -1647,7 +1668,6 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
         if (button.dataset.openDialog === 'syncDialog') appliedRecords.sync();
       } else if (button.dataset.navigate) {
         button.closest('dialog')?.close();
-        if (button.dataset.navigate === 'events' && state.activeSection !== 'events') setEventTab('unapplied');
         switchSection(button.dataset.navigate);
         window.scrollTo(0, 0);
       } else if (button.dataset.bookmark) {
@@ -1708,6 +1728,7 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
     });
 
     const restoreSectionFromHistory = () => {
+      latestMenuHistoryIndex = Math.max(latestMenuHistoryIndex, getMenuHistoryIndex());
       const next = getInitialSection();
       if (next !== state.activeSection) switchSection(next, false);
     };
@@ -1745,8 +1766,7 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
         refreshBoard();
         return;
       }
-      setEventTab('all');
-      clearEventSearch();
+      resetEventFilters(els.resetFiltersBtn.dataset.tab);
       renderAll();
     });
 
@@ -2085,40 +2105,44 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
   }
 
   function bindSwipeHistoryNavigation() {
-    const touchScreen = window.matchMedia('(pointer: coarse)');
-    if (!touchScreen.matches) return;
+    const touchScreen = window.matchMedia('(any-pointer: coarse)');
 
     const ignoredTargetSelector =
-      'a, button, input, select, textarea, label, summary, dialog, [role="tab"], [contenteditable], [data-no-history-swipe], .tabs-scroll';
+      'a, button, input, select, textarea, label, summary, dialog, [contenteditable], .tabs-scroll, .section-nav-scroll, .table-scroll';
     const edgeGuard = 24;
     const minSwipeDistance = 80;
     const maxSwipeDuration = 1000;
     let start = null;
 
     document.addEventListener('touchstart', (event) => {
-      if (!touchScreen.matches || event.touches.length !== 1) {
-        start = null;
-        return;
-      }
+      start = null;
+      if (!touchScreen.matches || event.touches.length !== 1) return;
 
       const target = event.target instanceof Element ? event.target : null;
-      if (!target || target.closest(ignoredTargetSelector)) {
-        start = null;
-        return;
-      }
+      if (!target || target.closest(ignoredTargetSelector)) return;
 
       const touch = event.touches[0];
-      if (touch.clientX <= edgeGuard || touch.clientX >= window.innerWidth - edgeGuard) {
-        start = null;
-        return;
-      }
+      if (touch.clientX <= edgeGuard || touch.clientX >= window.innerWidth - edgeGuard) return;
 
       start = {
         x: touch.clientX,
         y: touch.clientY,
         time: performance.now(),
         identifier: touch.identifier,
+        scrollY: window.scrollY,
       };
+    }, { passive: true });
+
+    document.addEventListener('touchmove', (event) => {
+      if (!start) return;
+      const touch = event.touches[0];
+      if (event.touches.length !== 1 || touch.identifier !== start.identifier) {
+        start = null;
+        return;
+      }
+      const dx = Math.abs(touch.clientX - start.x);
+      const dy = Math.abs(touch.clientY - start.y);
+      if (Math.abs(window.scrollY - start.scrollY) > 4 || (dy > 16 && dy >= dx)) start = null;
     }, { passive: true });
 
     document.addEventListener('touchend', (event) => {
@@ -2137,8 +2161,9 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
         performance.now() - origin.time > maxSwipeDuration
       ) return;
 
-      if (deltaX > 0) window.history.back();
-      else window.history.forward();
+      const index = getMenuHistoryIndex();
+      if (deltaX > 0 && index > 0) history.back();
+      if (deltaX < 0 && index < latestMenuHistoryIndex) history.forward();
     }, { passive: true });
 
     document.addEventListener('touchcancel', () => { start = null; }, { passive: true });

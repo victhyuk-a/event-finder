@@ -356,6 +356,7 @@ body {
 
 .result-meta {
   margin: 0;
+  overflow-wrap: anywhere;
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-muted);
@@ -733,14 +734,10 @@ body {
 }
 
 /* Expired toggle */
-.expired-toggle-wrap {
-  margin-top: 16px;
-  text-align: center;
-}
-
 .expired-toggle-btn {
+  flex: none;
   height: 40px;
-  padding: 0 16px;
+  padding: 0 12px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-light);
   background: var(--bg-surface);
