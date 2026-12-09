@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T00:45:00+09:00",
+  "updatedAt": "2026-12-09T10:02:00+09:00",
   "timezone": "Asia/Seoul",
   "events": [
     {
@@ -45,9 +45,38 @@
       "announceDate": "2026-12-16",
       "announceNote": "2026년 12월 16일(수)",
       "prize": "메가MGC커피 5천원 모바일 쿠폰 (100명 추첨)",
-      "summary": "인권 상식 OX퀴즈 4문제 풀이 후 응모 폼에 인권메시지 작성·제출",
+      "summary": "인권 상식 OX퀴즈 4문제 풀이 후 응모 폼에 인권메시지 작성·제출 (비로그인)",
+      "cost": "0원 (무료 · 비로그인)",
+      "eligibility": "전 국민 누구나 (회원가입·로그인 없음)",
+      "submission": "OX퀴즈 4문항 풀이 후 이름, 휴대전화번호, 인권메시지, 개인정보 수집 동의 제출",
+      "qaList": [
+        {
+          "q": "문제 1. 세계인권선언은 1948년에 채택되었다. (총 4문항 즉시 해설형)",
+          "copyText": "O",
+          "answerLabel": "예상 정답: O (맞음)",
+          "basis": "유엔(UN) 제3차 총회는 1948년 12월 10일 「세계인권선언」을 채택했으며, 경상남도 공식 행사 안내문에도 '12월 10일 세계인권선언일이 포함된 열흘간 진행되는 인권 문화행사'로 명시되어 있습니다. O/X 선택 즉시 1~4번 문항 해설이 표시된 뒤 응모 폼이 열립니다.",
+          "basisUrl": "https://www.gyeongnam.go.kr/index.gyeong?contentsSid=13808",
+          "basisTitle": "경상남도 온라인 인권 문화주간 공식 페이지"
+        }
+      ],
       "applyUrl": "https://www.gyeongnam.go.kr/index.gyeong?contentsSid=13808",
       "sourceUrl": "https://www.gyeongnam.go.kr/index.gyeong?contentsSid=13808",
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "scienceall-2026-survey",
+      "title": "2026 사이언스올 이용 만족도 조사 EVENT (성인용)",
+      "organizer": "한국과학창의재단 (사이언스올)",
+      "organizerType": "공공기관",
+      "category": "survey",
+      "startDate": "2026-11-30",
+      "deadline": "2026-12-13",
+      "announceDate": "2026-12-16",
+      "announceNote": "2026년 12월 16일(수)",
+      "prize": "네이버페이 2만원권(성실응답 10명), 네이버페이 5천원권(일반응답 200명)",
+      "summary": "대한민국 과학문화포털 사이언스올 이용 경험과 개선 의견을 구글폼으로 제출 (아동·청소년용 별도 링크 공지 참조)",
+      "applyUrl": "https://forms.gle/MjfimA1bMiU9Dvgo7",
+      "sourceUrl": "https://www.scienceall.com/cmn/mcs/page/2026year-end/menu/716",
       "addedAt": "2026-12-09"
     },
     {
@@ -80,6 +109,35 @@
       "summary": "공식 유튜브 영상 시청 후 MobED 활용 아이디어와 응원 메시지 댓글 작성",
       "applyUrl": "https://www.youtube.com/watch?v=JBah6ikzLH8",
       "sourceUrl": "https://www.youtube.com/watch?v=JBah6ikzLH8",
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "tfood-2026-12-quiz",
+      "title": "식품이력퀴즈 이벤트 「이력제품 찾아보자!」",
+      "organizer": "식품안전정보원 (식약처 위탁)",
+      "organizerType": "공공기관",
+      "category": "quiz",
+      "startDate": "2026-12-01",
+      "deadline": "2026-12-14",
+      "announceDate": "2026-12-18",
+      "announceNote": "2026년 12월 18일(금) 개별 연락",
+      "prize": "아이스 아메리카노 모바일 쿠폰 (100명 추첨)",
+      "summary": "식품이력관리번호 4개 중 체중조절용조제식 제품을 찾아 네이버폼으로 제출 (비로그인)",
+      "cost": "0원 (무료 · 비로그인)",
+      "eligibility": "누구나 (로그인 불필요, 공개 네이버폼)",
+      "submission": "객관식 정답 선택(1문항) + 이름·연락처(경품 수령 정보) + 개인정보 동의",
+      "qaList": [
+        {
+          "q": "다음 중 체중조절용조제식 제품은? (① 948012220271031 / ② 8806012470280261092 / ③ 933712220261202 / ④ 1091362420261205)",
+          "copyText": "948012220271031",
+          "answerLabel": "예상 정답: ① 948012220271031 (꼬박꼬밥초코600g)",
+          "basis": "식품이력관리시스템(tfood.go.kr) 공식 이력번호 조회 결과 ① 948012220271031은 (주)리빙라이프의 「꼬박꼬밥초코600g」(체중조절용 조제식품)입니다. (② 고려은단비타민C1000, ③ 풀무원헬스케어 눈&루테인과 블루베리, ④ 베베쿡 오트이유식 닭오트고구마 140g)",
+          "basisUrl": "https://www.tfood.go.kr/tfweb/M_nhq/M_nhq201Detail.do?foodHistraceNum=948012220271031&radio=foodHistraceNum&searchTxt=948012220271031",
+          "basisTitle": "식품이력관리시스템 공식 이력조회 (948012220271031)"
+        }
+      ],
+      "applyUrl": "https://naver.me/F93CBfZg",
+      "sourceUrl": "https://tfood.go.kr/tfweb/ncs/ncs104View.do?menuCd=0001&boardSeq=29966",
       "addedAt": "2026-12-09"
     },
     {
@@ -131,6 +189,21 @@
       "addedAt": "2026-12-09"
     },
     {
+      "id": "korad-2026-2nd-survey",
+      "title": "2026년 2차 한국원자력환경공단 누리집 만족도 조사",
+      "organizer": "한국원자력환경공단 (KORAD)",
+      "organizerType": "공공기관",
+      "category": "survey",
+      "startDate": "2026-12-07",
+      "deadline": "2026-12-18",
+      "announceNote": "설문 종료 후 공지 및 개별 발송 예정",
+      "prize": "투썸플레이스 아메리카노 기프티콘 (100명 추첨)",
+      "summary": "한국원자력환경공단 홈페이지 서비스·콘텐츠 이용 만족도 및 개선 의견을 네이버폼으로 제출",
+      "applyUrl": "https://naver.me/58qKhGaL",
+      "sourceUrl": "https://www.korad.or.kr/korad/board/view.do?menu_idx=54&manage_idx=22&board_idx=1332752&rowCount=10&",
+      "addedAt": "2026-12-09"
+    },
+    {
       "id": "komir-2026-mining-quiz",
       "title": "광업인의 날 제정기념 광업 퀴즈 이벤트 (도전! 광업 골든벨)",
       "organizer": "한국광해광업공단",
@@ -157,7 +230,44 @@
       "announceDate": "2027-01-01",
       "announceNote": "2027년 1월 1일 이후 웹진 발표 및 발송",
       "prize": "모바일 상품권 등 경품 (20명 추첨)",
-      "summary": "강남라이프 12월호 기사를 참고해 가로세로 낱말퀴즈 정답 4개를 작성·제출",
+      "summary": "강남라이프 12월호 기사를 참고해 가로세로 낱말퀴즈 정답 4개를 작성·제출 (비로그인)",
+      "cost": "0원 (무료 · 비로그인)",
+      "eligibility": "누구나 (웹진 자체 폼, 회원가입·로그인 없음)",
+      "submission": "퍼즐 빈칸 정답 4개 + 성함(*) + 휴대폰 번호(*, '-' 제외) + 주소(*) + 개인정보 동의(*)",
+      "qaList": [
+        {
+          "q": "가로 1 (Hint 그린○○○○○): 삼성역·포스코사거리·역삼역 인근 산타 풍선이 매달린 쉼터 (※ '그린' 인쇄됨 → 5칸 입력)",
+          "copyText": "스마트쉼터",
+          "answerLabel": "예상 정답: 그린스마트쉼터 (5칸 입력값: 스마트쉼터)",
+          "basis": "강남라이프 Vol.376 「강남, 여기어때」 본문: '삼성역 5번 출구와 포스코사거리, 역삼역 3번 출구 인근 그린스마트쉼터 세 곳에서 2027년 1월까지 만날 수 있다.'",
+          "basisUrl": "https://www.gangnam.go.kr/gangnamlife/2026/html/vol376/sub01_07.html",
+          "basisTitle": "강남라이프 Vol.376 「강남, 여기어때」"
+        },
+        {
+          "q": "가로 2 (Hint 영동○○○○): 논현동 소재, SBS 〈런닝맨〉에 등장한 전통시장 (※ '영동' 인쇄됨 → 4칸 입력)",
+          "copyText": "전통시장",
+          "answerLabel": "예상 정답: 영동전통시장 (4칸 입력값: 전통시장)",
+          "basis": "강남라이프 Vol.376 「K-컬처 인 강남」 본문: '논현동에 자리한 영동전통시장은... SBS 예능 프로그램 〈런닝맨〉에도 나왔다.'",
+          "basisUrl": "https://www.gangnam.go.kr/gangnamlife/2026/html/vol376/sub01_05.html",
+          "basisTitle": "강남라이프 Vol.376 「K-컬처 인 강남」"
+        },
+        {
+          "q": "세로 1 (Hint 강남○○○○○○○○): 김나영 셰프가 한국어·음식 강좌·봉사에 참여하는 센터 (※ '강남' 인쇄됨 → 8칸 입력)",
+          "copyText": "글로벌빌리지센터",
+          "answerLabel": "예상 정답: 강남글로벌빌리지센터 (8칸 입력값: 글로벌빌리지센터)",
+          "basis": "강남라이프 Vol.376 「휴먼 강남」 본문: '외국인생활불편상담, 한국어강좌 등 다양한 서비스를 제공하고 있는 강남글로벌빌리지센터.' (끝 글자 '터' 교차)",
+          "basisUrl": "https://www.gangnam.go.kr/gangnamlife/2026/html/vol376/sub01_06.html",
+          "basisTitle": "강남라이프 Vol.376 「휴먼 강남」"
+        },
+        {
+          "q": "세로 2 (전체 7칸 빈칸): 행복서포터즈 후원회가 2023년 시작한 청소년 장학회 이름",
+          "copyText": "어깨동무장학회",
+          "answerLabel": "예상 정답: 어깨동무장학회 (7칸 입력값: 어깨동무장학회)",
+          "basis": "강남라이프 Vol.376 「강남에 살아요」 본문: '2023년에는 미래세대의 꿈을 응원하기 위한 어깨동무장학회가 시작됐다.' (5번째 글자 '장' 교차)",
+          "basisUrl": "https://www.gangnam.go.kr/gangnamlife/2026/html/vol376/sub01_04.html",
+          "basisTitle": "강남라이프 Vol.376 「강남에 살아요」"
+        }
+      ],
       "applyUrl": "https://www.gangnam.go.kr/gangnamlife/2026/html/vol376/sub02_06.html",
       "sourceUrl": "https://www.gangnam.go.kr/gangnamlife/2026/html/vol376/sub02_06.html",
       "addedAt": "2026-12-09"
@@ -176,6 +286,50 @@
       "summary": "한국잡월드 대표 누리집 서비스 및 이용 편의 개선 만족도 설문 참여",
       "applyUrl": "https://www.koreajobworld.or.kr/boardView.do?bid=1&mid=42&idx=56310&rnum=622&pageNo=&pageType=&site=10&portalMenuNo=39&searchField=0&searchString=",
       "sourceUrl": "https://www.koreajobworld.or.kr/boardView.do?bid=1&mid=42&idx=56310&rnum=622&pageNo=&pageType=&site=10&portalMenuNo=39&searchField=0&searchString=",
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "mediastat-2026-12-quiz",
+      "title": "방송통계포털 12월 방송통계 OX 퀴즈 이벤트",
+      "organizer": "정보통신정책연구원 (방송통계포털)",
+      "organizerType": "공공기관",
+      "category": "quiz",
+      "startDate": "2026-12-01",
+      "deadline": "2026-12-21",
+      "announceDate": "2026-12-23",
+      "announceNote": "2026년 12월 23일(수) 예정 (공지사항 발표)",
+      "prize": "상품권·치킨·커피 기프티콘 등 추첨 증정",
+      "summary": "2024년 우리나라 방송 프로그램 수출입 통계를 확인하고 OX 퀴즈 1문항 응모 (비로그인)",
+      "cost": "0원 (무료 · 비로그인)",
+      "eligibility": "누구나 (회원가입·로그인 없음)",
+      "submission": "OX 정답 선택 + [필수] 개인정보 수집·이용 동의 + 이름(*) + 휴대전화번호(*)",
+      "qaList": [
+        {
+          "q": "Q. 2024년 우리나라 방송 프로그램 수출액은 수입액보다 많다 (O / X)",
+          "copyText": "O",
+          "answerLabel": "예상 정답: O (맞음)",
+          "basis": "방송미디어통신위원회·정보통신정책연구원(KISDI) 공식 발표 「2025년 방송산업 실태조사(2024년 기준)」에 따르면 2024년 국내 방송프로그램 수출액은 6억 1,158만 달러, 수입액은 7,418만 달러(수출액의 약 1/10 규모)로 수출액이 수입액보다 훨씬 많습니다.",
+          "basisUrl": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156737672",
+          "basisTitle": "대한민국 정책브리핑 「2024년 국내 방송산업 실태조사」 보도자료"
+        }
+      ],
+      "applyUrl": "https://www.mediastat.or.kr/kor/event/EventPage.html",
+      "sourceUrl": "https://www.mediastat.or.kr/kor/event/EventPage.html",
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "scienceall-2026-advent-quiz",
+      "title": "2026 사이언스올 새해 인사말 어드벤트 과학 퀴즈 EVENT",
+      "organizer": "한국과학창의재단 (사이언스올)",
+      "organizerType": "공공기관",
+      "category": "quiz",
+      "startDate": "2026-11-30",
+      "deadline": "2026-12-31",
+      "announceNote": "종료 후 공식 공지 및 개별 발송",
+      "prize": "투썸플레이스 떠먹는 아이스박스 + 아메리카노(R) 기프티콘 (100명 추첨)",
+      "summary": "사이언스올 연말 특집 페이지의 숨겨진 과학 퀴즈를 풀어 새해 인사말 빈칸을 완성한 뒤 구글폼으로 응모 (비로그인)",
+      "applyUrl": "https://forms.gle/fR6p7bRkKFyshKre7",
+      "sourceUrl": "https://www.scienceall.com/cmn/mcs/page/2026year-end/menu/716",
       "addedAt": "2026-12-09"
     },
     {
@@ -205,7 +359,28 @@
       "announceDate": "2027-01-04",
       "announceNote": "2027년 1월 초 성인지통계 당첨자발표 게시판",
       "prize": "문화상품권 (30명 추첨)",
-      "summary": "성인지통계 시스템 인포그래픽 힌트를 확인하고 12월 퀴즈 정답 제출",
+      "summary": "성인지통계 시스템 인포그래픽·카드뉴스 힌트를 확인하고 2문항 정답 제출 (비로그인)",
+      "cost": "0원 (무료 · 비로그인)",
+      "eligibility": "누구나 (회원가입·로그인 없음)",
+      "submission": "문제 1·2 정답 선택 + [필수] 개인정보 활용 동의 + 이름(*) + 핸드폰(*) + 이메일(*) (소식지 구독은 선택)",
+      "qaList": [
+        {
+          "q": "문제 1. 인사혁신처 「통계연보」 2025년 중앙·지방자치단체 공무원 직급별 여성비율에서 여성비율이 가장 높은 직급(㉠)과 해당 직급의 중앙정부 여성비율(㉡)%는?",
+          "copyText": "특정직 / 51.7",
+          "answerLabel": "예상 정답: 2번 (특정직 / 51.7)",
+          "basis": "성인지통계 시스템 주요통계 > 인포그래픽 「중앙·지방자치단체 여성공무원 비율」 (원출처: 인사혁신처 「통계연보」 2025년 기준, 중앙·지방 모두 특정직 여성 비율이 가장 높으며 중앙정부 특정직 여성 비율은 51.7%).",
+          "basisUrl": "https://gsis.kwdi.re.kr/kr/event/EventView.html",
+          "basisTitle": "성인지통계 시스템 12월 퀴즈 및 인포그래픽 안내"
+        },
+        {
+          "q": "문제 2. 한국의 GII(성불평등지수)는 2023년 0.038로 12위이며 이 지표에서는 상위권이다. (O / X)",
+          "copyText": "O",
+          "answerLabel": "예상 정답: O (맞음)",
+          "basis": "성인지통계 시스템 주요통계 > 카드뉴스 「우리나라 성평등은 12위? 101위?」 (원출처: 유엔개발계획 UNDP 『인간개발보고서』 GII 성불평등지수 — 2023년 한국 0.038, 세계 12위로 상위권).",
+          "basisUrl": "https://gsis.kwdi.re.kr/kr/event/EventView.html",
+          "basisTitle": "성인지통계 시스템 카드뉴스 「우리나라 성평등은 12위? 101위?」"
+        }
+      ],
       "applyUrl": "https://gsis.kwdi.re.kr/kr/event/EventView.html",
       "sourceUrl": "https://gsis.kwdi.re.kr/kr/event/EventView.html",
       "addedAt": "2026-12-09"

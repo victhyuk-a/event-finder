@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-09T00:45:00+09:00",
+  "lastRunAt": "2026-12-09T10:02:00+09:00",
   "reportedEvents": {
     "kicece-2026-data-survey": {
       "title": "2026년 대국민 데이터 제공 만족도 조사",
@@ -37,6 +37,15 @@
       "sourceUrl": "https://www.koddi.or.kr/bbs/notice01_view.jsp?brdNum=7431033&brdType=NOT&brdTp=NOT01",
       "firstReportedAt": "2026-12-09"
     },
+    "scienceall-2026-survey": {
+      "title": "2026 사이언스올 이용 만족도 조사 EVENT (성인용)",
+      "organizer": "한국과학창의재단 (사이언스올)",
+      "deadline": "2026-12-13",
+      "announceDate": "2026-12-16",
+      "applyUrl": "https://forms.gle/MjfimA1bMiU9Dvgo7",
+      "sourceUrl": "https://www.scienceall.com/cmn/mcs/page/2026year-end/menu/716",
+      "firstReportedAt": "2026-12-09"
+    },
     "hyundai-mobed-2026-youtube": {
       "title": "MobED is ON 영상 활용 아이디어·응원 댓글 이벤트",
       "organizer": "현대자동차그룹",
@@ -44,6 +53,15 @@
       "announceDate": "2026-12-16",
       "applyUrl": "https://www.youtube.com/watch?v=JBah6ikzLH8",
       "sourceUrl": "https://www.youtube.com/watch?v=JBah6ikzLH8",
+      "firstReportedAt": "2026-12-09"
+    },
+    "tfood-2026-12-quiz": {
+      "title": "식품이력퀴즈 이벤트 「이력제품 찾아보자!」",
+      "organizer": "식품안전정보원 (식약처 위탁)",
+      "deadline": "2026-12-14",
+      "announceDate": "2026-12-18",
+      "applyUrl": "https://naver.me/F93CBfZg",
+      "sourceUrl": "https://tfood.go.kr/tfweb/ncs/ncs104View.do?menuCd=0001&boardSeq=29966",
       "firstReportedAt": "2026-12-09"
     },
     "lguplus-simplelab-ep6-youtube": {
@@ -73,6 +91,15 @@
       "sourceUrl": "https://www.goodprice.go.kr/",
       "firstReportedAt": "2026-12-09"
     },
+    "korad-2026-2nd-survey": {
+      "title": "2026년 2차 한국원자력환경공단 누리집 만족도 조사",
+      "organizer": "한국원자력환경공단 (KORAD)",
+      "deadline": "2026-12-18",
+      "announceDate": "",
+      "applyUrl": "https://naver.me/58qKhGaL",
+      "sourceUrl": "https://www.korad.or.kr/korad/board/view.do?menu_idx=54&manage_idx=22&board_idx=1332752&rowCount=10&",
+      "firstReportedAt": "2026-12-09"
+    },
     "komir-2026-mining-quiz": {
       "title": "광업인의 날 제정기념 광업 퀴즈 이벤트 (도전! 광업 골든벨)",
       "organizer": "한국광해광업공단",
@@ -100,6 +127,24 @@
       "sourceUrl": "https://www.gangnam.go.kr/gangnamlife/2026/html/vol376/sub02_06.html",
       "firstReportedAt": "2026-12-09"
     },
+    "mediastat-2026-12-quiz": {
+      "title": "방송통계포털 12월 방송통계 OX 퀴즈 이벤트",
+      "organizer": "정보통신정책연구원 (방송통계포털)",
+      "deadline": "2026-12-21",
+      "announceDate": "2026-12-23",
+      "applyUrl": "https://www.mediastat.or.kr/kor/event/EventPage.html",
+      "sourceUrl": "https://www.mediastat.or.kr/kor/event/EventPage.html",
+      "firstReportedAt": "2026-12-09"
+    },
+    "scienceall-2026-advent-quiz": {
+      "title": "2026 사이언스올 새해 인사말 어드벤트 과학 퀴즈 EVENT",
+      "organizer": "한국과학창의재단 (사이언스올)",
+      "deadline": "2026-12-31",
+      "announceDate": "",
+      "applyUrl": "https://forms.gle/fR6p7bRkKFyshKre7",
+      "sourceUrl": "https://www.scienceall.com/cmn/mcs/page/2026year-end/menu/716",
+      "firstReportedAt": "2026-12-09"
+    },
     "kwdi-gsis-2026-12-quiz": {
       "title": "성인지통계 2026년 12월 퀴즈 이벤트",
       "organizer": "한국여성정책연구원 (성인지통계)",
@@ -125,6 +170,11 @@
       "runAt": "2026-12-09T00:45:00+09:00",
       "newCount": 13,
       "note": "초기 데이터 구축 (공공기관·지자체·대기업 진행 중 이벤트 13건 검증 완료)"
+    },
+    {
+      "runAt": "2026-12-09T10:02:00+09:00",
+      "newCount": 5,
+      "note": "2026-12-09 평일 10시 정기 탐색 (신규 5건: 사이언스올 설문·어드벤트 퀴즈, 식품안전정보원 퀴즈, 한국원자력환경공단 설문, 방송통계포털 OX 퀴즈)"
     }
   ]
 }

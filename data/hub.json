@@ -1,0 +1,233 @@
+{
+  "updatedAt": "2026-12-09T10:02:00+09:00",
+  "attend": [
+    {
+      "id": "att-lguplus-12",
+      "org": "LG유플러스",
+      "title": "12월 U+one 앱 매일 출석체크 이벤트",
+      "cost": "0원 (무료)",
+      "eligibility": "통신사 무관 만 14세 이상 누구나 (U+one 앱 로그인)",
+      "deadline": "2026-12-31",
+      "announceDate": "2027-01-15",
+      "submission": "앱 내 출석 버튼 클릭 (월 누적 10일 이상 출석 시 경품 자동 응모)",
+      "benefit": "누적 10일 이상 출석자 추첨 모바일 기프티콘·경품",
+      "targetDays": 10,
+      "url": "https://m.lguplus.com/benefit-uplus/attend-event"
+    },
+    {
+      "id": "att-saramin-12",
+      "org": "사람인 (Saramin)",
+      "title": "2026년 12월 사람인 출석체크 챌린지",
+      "cost": "0원 (무료)",
+      "eligibility": "사람인 개인회원",
+      "deadline": "2026-12-31",
+      "announceDate": "2027-01-10 이내",
+      "submission": "이벤트 페이지 '오늘 출석하기' 버튼 클릭 (출석 도장 누적)",
+      "benefit": "네이버페이 포인트 1천원~5만원권 등 추첨",
+      "targetDays": 15,
+      "url": "https://m.saramin.co.kr/promotion/attend-promo?event_idx=584"
+    },
+    {
+      "id": "att-wconcept-12",
+      "org": "W컨셉 (W CONCEPT)",
+      "title": "2026년 12월 매일 출석체크 포인트 이벤트",
+      "cost": "0원 (무료)",
+      "eligibility": "W컨셉 통합회원",
+      "deadline": "2026-12-31",
+      "announceDate": "즉시 지급",
+      "submission": "출석하기 클릭 (5일 연속 출석 시 추가 보너스 포인트)",
+      "benefit": "일별 즉시 적립 포인트 + 연속 출석 추가 포인트",
+      "targetDays": 5,
+      "url": "https://event.wconcept.co.kr/promo/attend"
+    }
+  ],
+  "trials": [
+    {
+      "id": "trial-yes24-testigo",
+      "org": "예스24 × 동아출판",
+      "title": "[선착순 1,000명] 테스티고(Testigo) 얼리버드 무료 체험단",
+      "cost": "0원 (무료 이용 + 미션 완수 시 최대 50,000원 보상)",
+      "eligibility": "예스24 회원 중 신청 정보(학년·사용 기기 등, 통합사회·통합과학·한국사 학습 대상) 확인 선발",
+      "deadline": "2026-12-09",
+      "announceDate": "선발자 개별 문자 안내",
+      "applyFields": "예스24 로그인 후 학년, 사용 기기 등 신청서 정보 제출 (중복·허위 기재 시 제외)",
+      "reviewFields": "선발 문자 안내에 따라 앱 내 학습 미션 및 버그 제보 미션 수행",
+      "url": "https://event.yes24.com/detail?eventno=278306"
+    },
+    {
+      "id": "trial-sempio-2027",
+      "org": "샘표식품 (샘표마켓)",
+      "title": "2027년 샘표 소비자 패널 (가정 내 무료 제품 배송·시식 체험)",
+      "cost": "0원 (테스트 제품 무료 배송 + 등록 설문 시 샘표마켓 10,000P 및 조사별 리워드 지급)",
+      "eligibility": "20대 이상 기혼여성 또는 20~30대 미혼남녀 (식품 직접 구매자, 식품업 종사자·타사 모니터 제외)",
+      "deadline": "2026-12-13",
+      "announceDate": "2026-12-24 (SMS·이메일 개별 안내)",
+      "applyFields": "샘표 소비자 패널 온라인 지원서(인적사항, 식생활·구매 특성, 동종업계 종사 여부)",
+      "reviewFields": "2027.01~12 기간 중 가정 배송 제품 테스트 후 온라인 설문 응답 (선택 시 본사 좌담회/맛 테스트)",
+      "url": "https://linkareer.com/activity/368654"
+    },
+    {
+      "id": "trial-osulloc-6",
+      "org": "주식회사 오설록",
+      "title": "오설록 티 크리에이터 6기 (미공개 신제품·차 무료 체험단)",
+      "cost": "0원 (신제품·오설록 제품 무상 제공 + 월별 소정 활동비 지급)",
+      "eligibility": "연령·전공 제한 없음 (12/21~22 화상면접 및 2027.01.15 용산 본사 발대식·평일 행사 연 2~4회 참석 가능자)",
+      "deadline": "2026-12-14",
+      "announceDate": "서류 2026-12-17 / 최종 2026-12-28",
+      "applyFields": "오설록 공식몰 공지사항 지원서 작성(인터뷰 희망 시간 기재) 후 이메일(otc@osulloc.com) 제출",
+      "reviewFields": "신제품 품평·FGI·설문 및 월별 브랜드 체험 미션 수행 (4회 이상 누락 시 수료 불가)",
+      "url": "https://www.osulloc.com/kr/ko/cs/notice",
+      "subUrl": "https://linkareer.com/activity/368118"
+    },
+    {
+      "id": "trial-suyamu-lotion",
+      "org": "수야무 (멘토리 공식 체험단)",
+      "title": "[수야무] 오가닉 베드타임 듀얼 오일로션 본품 무료 체험단 (10명)",
+      "cost": "0원 (본품 무료 배송 · ※ 미작성 또는 6개월 유지 미준수 시 제품 대가 청구 조항 유의)",
+      "eligibility": "외부 검색 가능 포스팅 1개 이상 보유 블로그 또는 인스타그램 운영 회원",
+      "deadline": "2026-12-20",
+      "announceDate": "2026-12-22",
+      "applyFields": "회원정보(이름·생년월일·성별·휴대전화번호), 배송정보(이름·연락처·주소), 공개 블로그/SNS URL",
+      "reviewFields": "2026.12.28~2027.01.03 내 사진 10장+/릴스 + 계정태그·키워드 포함 후기(6개월 유지) 및 멘토리 리뷰 등록",
+      "url": "https://review.mamentory.com/main/detail?id=598"
+    },
+    {
+      "id": "trial-wewerehere-1",
+      "org": "빌드원 (We were here)",
+      "title": "위치 기반 추억 기록 앱 'We were here' 대학생 무료 체험단 1기 (전원 참여)",
+      "cost": "0원 (결제·카드 입력 없음 / 정식 출시 크레딧 이름 등재 및 활동 확인서 발급)",
+      "eligibility": "대학생·대학원생(휴학생 포함), 졸업생·취업준비생, 외국인 유학생 (iPhone·Android 지원, 신청 시 전원 참여)",
+      "deadline": "2026-12-25",
+      "announceDate": "신청 즉시 설치 안내 (확인서 2027-02-14까지 발급)",
+      "applyFields": "구글폼 신청서 작성(이메일, 사용 스마트폰 OS 등, 약 3분 소요)",
+      "reviewFields": "4주(28일)간 앱 사용(Android 최소 14일 설치 유지), 기록 8개+, 2·4주차 5분 설문 2회 및 한 줄 소감 제출",
+      "url": "https://linkareer.com/activity/366143",
+      "subUrl": "https://wewerehere.me/ko/"
+    },
+    {
+      "id": "trial-ibeon-app",
+      "org": "입에온 (Ibeon)",
+      "title": "[입에온] 영어 단어·숙어 연습 앱 온라인 무료 체험단 (100명)",
+      "cost": "0원 (결제 정보 미수집·자동결제 없음 / 설문 완료 시 3개월 이용권 무료 지급)",
+      "eligibility": "대학생·직장인·일반인 누구나 (지역 제한 없음, Android 앱 및 iPhone·PC 웹앱 지원)",
+      "deadline": "2026-12-31",
+      "announceDate": "신청 후 선정 메일 개별 발송",
+      "applyFields": "구글폼 신청서에 가입할 이메일 1개 입력 (약 1분 소요)",
+      "reviewFields": "7일 무료 체험 중 3일 이상 학습(하루 50문제) + 5일 차 발송 설문(2~3분) 제출",
+      "url": "https://linkareer.com/activity/361109",
+      "subUrl": "https://www.ibeon.kr"
+    }
+  ],
+  "gov24": [
+    {
+      "id": "gov-custom-portal",
+      "org": "행정안전부 · 정부24",
+      "title": "보조금24 & 혜택알리미 내 맞춤 지원금 통합 조회 (간편인증 필요)",
+      "benefit": "중앙부처·지자체·공공기관 1만여 개 지원금 중 내 소득·가구·거주지 맞춤 수급 자격 일괄 조회 (2026.12 자동신청 시범·프리랜서 안내 확대)",
+      "eligibility": "대한민국 국민 누구나 (정부24 또는 기업·신한·하나·우리·농협·삼성카드·삼쩜삼·웰로 앱에서 본인 간편인증 후 조회)",
+      "deadline": "",
+      "url": "https://www.gov.kr"
+    },
+    {
+      "id": "gov-energy-2026",
+      "org": "기후에너지환경부 · 복지로",
+      "title": "2026년도 에너지바우처 (연말 신청 마감 임박)",
+      "benefit": "전기·도시가스·지역난방·등유·연탄·LPG 냉난방 에너지 바우처 지급",
+      "eligibility": "생계·의료·주거·교육급여 수급가구 중 노인(65세+)·영유아(7세 이하)·장애인·임산부·중증/희귀질환자·한부모·소년소녀가정 포함 가구",
+      "deadline": "2026-12-31",
+      "url": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/news/1309922_1114.html"
+    },
+    {
+      "id": "gov-youth-culture-2026",
+      "org": "문화체육관광부 · 한국문화예술위원회",
+      "title": "2026 청년문화예술패스 (발급·사용 연말 마감)",
+      "benefit": "공연·전시·영화·도서 관람비 수도권 최대 15만 원 / 비수도권 최대 20만 원 포인트",
+      "eligibility": "대한민국 만 19~20세 청년 (2006~2007년생, 지역별 예산 범위 내 선착순)",
+      "deadline": "2026-12-31",
+      "url": "https://youthculturepass.or.kr"
+    },
+    {
+      "id": "gov-mind-voucher",
+      "org": "보건복지부 · 복지로",
+      "title": "정신건강 심리상담 바우처 (구 전국민 마음투자 지원)",
+      "benefit": "1:1 대면 전문 심리상담 총 8회기 바우처 (소득 수준별 본인부담금 0~50%)",
+      "eligibility": "우울·불안 등 정서적 어려움이 있어 정신건강복지센터·대학상담센터·의료기관 의뢰서/진단서를 발급받은 국민 (예산 소진 시 마감)",
+      "deadline": "2026-12-31",
+      "url": "https://www.bokjiro.go.kr"
+    },
+    {
+      "id": "gov-kosaf-2027-1",
+      "org": "교육부 · 한국장학재단",
+      "title": "2027학년도 1학기 국가장학금 Ⅰ유형 & 국가근로장학금 1차 신청",
+      "benefit": "소득구간별 등록금 연 100만 원~전액 지원(기초·차상위·다자녀 우대) 및 교내외 근로장학금",
+      "eligibility": "국내 대학 재학생·신입생·편입생·재입학생·복학생 (학자금 지원 9구간 이하 등)",
+      "deadline": "2027-01-07",
+      "url": "https://www.kosaf.go.kr"
+    },
+    {
+      "id": "gov-kpass",
+      "org": "국토교통부 · 대도시권광역교통위원회",
+      "title": "K-패스 & 모두의 카드 (대중교통비 환급)",
+      "benefit": "월 15회 이상 대중교통 이용 시 일반 20%·청년(19~34세) 30%·저소득 53% 환급 + 기준금액 초과분 100% 환급",
+      "eligibility": "K-패스 참여 지자체 거주 만 19세 이상 국민 (전용 카드 발급 후 K-패스 앱/웹 등록 필수)",
+      "deadline": "",
+      "url": "https://korea-pass.kr"
+    },
+    {
+      "id": "gov-naeul-card",
+      "org": "고용노동부 · 고용24",
+      "title": "국민내일배움카드 (직무·AI·자격증 국비 훈련)",
+      "benefit": "5년간 300만~500만 원 직업훈련비 지원 + 요건 충족 시 월 최대 11만 6천 원 훈련장려금",
+      "eligibility": "만 15~74세 구직자, 재직자, 프리랜서, 자영업자(연매출 4억 원 미만) 등 (일부 제외)",
+      "deadline": "",
+      "url": "https://www.work24.go.kr"
+    },
+    {
+      "id": "gov-kua",
+      "org": "고용노동부 · 고용24",
+      "title": "국민취업지원제도 (구직촉진수당 · 취업지원)",
+      "benefit": "Ⅰ유형 구직촉진수당 월 50만~60만 원×6개월(부양가족 가산) + 취업성공수당 최대 150만 원",
+      "eligibility": "만 15~69세 저소득 구직자(중위소득 60% 이하·재산 4억 이하) 및 청년(18~34세, 중위소득 120% 이하) 등",
+      "deadline": "",
+      "url": "https://www.work24.go.kr"
+    }
+  ],
+  "refundSources": [
+    {
+      "id": "card-points",
+      "title": "카드 포인트 · 캐시백 통합조회",
+      "where": "여신금융협회 카드포인트 통합조회 (계좌 입금 수수료 확인)",
+      "url": "https://www.cardpoint.or.kr/"
+    },
+    {
+      "id": "national-tax",
+      "title": "국세 미수령 환급금",
+      "where": "국세청 홈택스 → 국세환급금 찾기",
+      "url": "https://www.hometax.go.kr/"
+    },
+    {
+      "id": "local-tax",
+      "title": "지방세 환급금",
+      "where": "위택스 → 환급금 간단조회",
+      "url": "https://www.wetax.go.kr/"
+    },
+    {
+      "id": "health-ins",
+      "title": "건강보험 미지급 환급금",
+      "where": "국민건강보험공단 → 환급금 조회/신청",
+      "url": "https://www.nhis.or.kr/"
+    },
+    {
+      "id": "telecom-refund",
+      "title": "통신요금 미환급액",
+      "where": "스마트초이스 → 통신 미환급액 조회",
+      "url": "https://www.smartchoice.or.kr/"
+    },
+    {
+      "id": "inapp-subs",
+      "title": "스마트폰 인앱 정기결제 전수 확인",
+      "where": "iOS: 설정 → 내 이름 → 구독 / Android: Play 스토어 → 결제 및 정기 결제",
+      "url": ""
+    }
+  ]
+}

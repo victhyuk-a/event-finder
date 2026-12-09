@@ -66,6 +66,17 @@ def main() -> int:
     history = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
     assert "reportedEvents" in history and "userApplied" in history, "Invalid history.json structure"
 
+    hub_path = ROOT / "data" / "hub.json"
+    if hub_path.exists():
+        hub = json.loads(hub_path.read_text(encoding="utf-8"))
+        for section in ("attend", "trials", "gov24", "refundSources"):
+            assert isinstance(hub.get(section), list), f"Invalid hub.json section: {section}"
+        for section in ("attend", "trials", "gov24"):
+            for item in hub[section]:
+                assert item.get("id") and item.get("title") and item.get("url"), f"Invalid {section} item: {item}"
+                if item.get("deadline"):
+                    validate_date(item["deadline"], "deadline", item["id"])
+
     print(f"OK: {len(events)} events validated and sorted by deadline.")
     return 0
 
