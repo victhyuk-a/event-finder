@@ -1,4 +1,4 @@
-import { downloadGmailConnection, matchGmailResults, requestGmailResults } from './gmail-results.js?v=1';
+import { downloadGmailConnection, matchGmailResults, requestGmailResults } from './gmail-results.js?v=2';
 
 const STORAGE = 'eventFinder.personal.v1';
 const DAY = 86400000;
@@ -84,6 +84,8 @@ export function mountPersonalBoards({ refreshEvents, getSyncCode }) {
   let gmailNextPoll = 0;
   let gmailBusy = false;
   let gmailMessage = '';
+  const pcSetup = new URL(location.href).searchParams.get('gmailSetup');
+  let gmailSetupHash = /^[a-f0-9]{64}$/.test(pcSetup || '') ? pcSetup : '';
   const openCards = new Set();
 
   function save() {
@@ -312,11 +314,12 @@ export function mountPersonalBoards({ refreshEvents, getSyncCode }) {
     const connect = contests.querySelector('[data-gmail="connect"]');
     const disconnect = contests.querySelector('[data-gmail="disconnect"]');
     connect.disabled = !code || gmailBusy;
-    connect.textContent = gmailLinked ? 'PC 연결 파일 다시 받기' : 'PC 연결 파일 받기';
+    connect.textContent = gmailSetupHash ? '이 PC 예약 작업 연결' : gmailLinked ? 'PC 연결 파일 다시 받기' : 'PC 연결 파일 받기';
     disconnect.hidden = !gmailLinked;
     disconnect.disabled = gmailBusy;
     contests.querySelector('#gmailStatus').textContent = gmailMessage ||
-      (code ? 'PC에서 연결 파일을 한 번 받으면 같은 동기화 코드의 기기에서 결과를 확인할 수 있습니다.'
+      (code ? gmailSetupHash ? '이 PC 예약 작업에서 결과를 받은 뒤 일치하는 응모 기록을 자동으로 반영합니다.'
+        : 'PC에서 연결 파일을 한 번 받으면 같은 동기화 코드의 기기에서 결과를 확인할 수 있습니다.'
         : '먼저 응모 기록 동기화를 연결해 주세요.');
   }
 
@@ -369,12 +372,19 @@ export function mountPersonalBoards({ refreshEvents, getSyncCode }) {
     gmailBusy = true;
     renderGmailStatus();
     try {
-      const state = await requestGmailResults(code, action === 'connect' ? 'PUT' : 'DELETE');
+      const setup = action === 'connect' ? gmailSetupHash : '';
+      const state = await requestGmailResults(code, action === 'connect' ? 'PUT' : 'DELETE', setup);
       if (getSyncCode() !== code) return;
       gmailLinked = action === 'connect';
-      if (gmailLinked) {
+      if (gmailLinked && setup) {
+        const url = new URL(location.href);
+        url.searchParams.delete('gmailSetup');
+        history.replaceState(history.state, '', url);
+        gmailSetupHash = '';
+        gmailMessage = '이 PC의 예약 작업을 연결했습니다.';
+      } else if (gmailLinked) {
         downloadGmailConnection(state.workerToken);
-        gmailMessage = 'PC 다운로드 폴더에서 연결 파일을 받았습니다. 다음 Gmail 확인부터 자동 반영됩니다.';
+        gmailMessage = '연결 파일 다운로드를 요청했습니다. 파일이 PC 다운로드 폴더에 저장됐는지 확인해 주세요.';
       } else {
         gmailRows = [];
         gmailMessage = 'Gmail 연결을 해제했습니다.';
@@ -527,6 +537,11 @@ export function mountPersonalBoards({ refreshEvents, getSyncCode }) {
   renderPanels();
   renderContestList();
   renderGmailStatus();
+  if (gmailSetupHash) {
+    const settings = contests.querySelector('#gmailConnection');
+    settings.open = true;
+    requestAnimationFrame(() => settings.scrollIntoView({ block: 'center' }));
+  }
   refreshContestFeed();
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) syncGmailResults({ force: true });

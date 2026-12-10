@@ -1,5 +1,5 @@
 import { createAppliedStore } from './applied-sync.js?v=20261209v7';
-import { mountPersonalBoards } from './personal.js?v=2';
+import { mountPersonalBoards } from './personal.js?v=3';
 
 (() => {
   'use strict';

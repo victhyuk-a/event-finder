@@ -6,6 +6,8 @@ const MIRROR_ORIGIN = 'https://victhyuk-a.github.io';
 const SECRET = '[A-Za-z0-9_-]{43}';
 const PROFILE_CODE = new RegExp('^' + SECRET + '$');
 const WORKER_TOKEN = new RegExp('^([a-f0-9]{64})\\.(' + SECRET + ')$');
+const CLAIM_TOKEN = new RegExp('^pc\\.(' + SECRET + ')$');
+const DIGEST = /^[a-f0-9]{64}$/;
 const SCOPE = process.env.VERCEL_ENV === 'preview' ? 'preview' : 'production';
 const KEEP_DAYS = 90;
 const DAY = 86400000;
@@ -14,6 +16,7 @@ const MAX_RESULTS = 500;
 const hash = (value) => createHash('sha256').update(value).digest('hex');
 const resultPath = (profile) => SCOPE + '/gmail-results/' + profile + '.json';
 const profilePath = (profile) => SCOPE + '/applied/' + profile + '.json';
+const claimPath = (digest) => SCOPE + '/gmail-claims/' + digest + '.json';
 const respond = (body, status = 200) => Response.json(body, { status, headers: HEADERS });
 
 async function read(path) {
@@ -58,6 +61,15 @@ function recent(results, time) {
 }
 
 async function handleWorker(request, bearer) {
+  const claim = CLAIM_TOKEN.exec(bearer);
+  if (claim) {
+    const digest = hash(claim[1]);
+    const grant = (await read(claimPath(digest)))?.record;
+    if (!grant || !DIGEST.test(grant.profile) || grant.expiresAt < Date.now()) return respond({ error: 'unauthorized' }, 401);
+    const current = (await read(resultPath(grant.profile)))?.record;
+    if (current?.workerHash !== digest) return respond({ error: 'unauthorized' }, 401);
+    return respond({ workerToken: grant.profile + '.' + claim[1] });
+  }
   const credentials = WORKER_TOKEN.exec(bearer);
   if (!credentials) return respond({ error: 'unauthorized' }, 401);
 
@@ -104,7 +116,8 @@ async function handleWorker(request, bearer) {
   return respond({ error: 'concurrent_update' }, 409);
 }
 
-async function handleProfile(method, bearer) {
+async function handleProfile(request, bearer) {
+  const method = request.method;
   if (!PROFILE_CODE.test(bearer)) return respond({ error: 'unauthorized' }, 401);
   const profile = hash(bearer);
   const path = resultPath(profile);
@@ -119,17 +132,25 @@ async function handleProfile(method, bearer) {
   if (method === 'DELETE' && !current) return respond({ linked: false });
 
   const enabled = method === 'PUT';
-  const secret = enabled ? randomBytes(32).toString('base64url') : '';
+  let setupHash = '';
+  if (enabled && request.headers.get('content-type')?.startsWith('application/json')) {
+    const setup = await request.json().catch(() => null);
+    if (!DIGEST.test(setup?.setupHash || '')) return respond({ error: 'invalid_pc_request' }, 400);
+    setupHash = setup.setupHash;
+  }
+  const secret = enabled && !setupHash ? randomBytes(32).toString('base64url') : '';
   const record = enabled
-    ? { workerHash: hash(secret), checkedAt: current?.record.checkedAt ?? null, results: recent(current?.record.results, Date.now()) }
+    ? { workerHash: setupHash || hash(secret), checkedAt: current?.record.checkedAt ?? null, results: recent(current?.record.results, Date.now()) }
     : { workerHash: '', checkedAt: null, results: [] };
   try {
+    if (setupHash) await write(claimPath(setupHash), { profile, expiresAt: Date.now() + 15 * 60 * 1000 }, null);
     await write(path, record, current);
   } catch (error) {
     if (!(error instanceof BlobPreconditionFailedError)) throw error;
     return respond({ error: 'concurrent_update' }, 409);
   }
-  return enabled ? respond({ workerToken: profile + '.' + secret }, 201) : respond({ linked: false });
+  if (!enabled) return respond({ linked: false });
+  return respond(setupHash ? { linked: true } : { workerToken: profile + '.' + secret }, 201);
 }
 
 async function fetch(request) {
@@ -147,7 +168,7 @@ async function fetch(request) {
   } else {
     const bearer = request.headers.get('authorization')?.replace(/^Bearer /, '') ?? '';
     try {
-      response = method === 'POST' ? await handleWorker(request, bearer) : await handleProfile(method, bearer);
+      response = method === 'POST' ? await handleWorker(request, bearer) : await handleProfile(request, bearer);
     } catch (error) {
       console.error('Private Gmail results operation failed:', error.name);
       response = respond({ error: 'storage_unavailable' }, 503);

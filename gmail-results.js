@@ -2,13 +2,14 @@ const endpoint = window.location.origin === 'https://victhyuk-a.github.io'
   ? 'https://5wins-event.vercel.app/api/gmail-results'
   : '/api/gmail-results';
 
-export async function requestGmailResults(code, method = 'GET') {
+export async function requestGmailResults(code, method = 'GET', setupHash = '') {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12000);
   try {
     const response = await fetch(endpoint, {
       method,
-      headers: { Authorization: 'Bearer ' + code },
+      headers: { Authorization: 'Bearer ' + code, ...(setupHash ? { 'Content-Type': 'application/json' } : {}) },
+      ...(setupHash ? { body: JSON.stringify({ setupHash }) } : {}),
       cache: 'no-store',
       signal: controller.signal,
     });
