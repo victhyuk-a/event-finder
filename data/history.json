@@ -176,5 +176,151 @@
       "newCount": 5,
       "note": "2026-12-09 평일 10시 정기 탐색 (신규 5건: 사이언스올 설문·어드벤트 퀴즈, 식품안전정보원 퀴즈, 한국원자력환경공단 설문, 방송통계포털 OX 퀴즈)"
     }
-  ]
+  ],
+  "reportedHubItems": {
+    "att-lguplus-12": {
+      "section": "attend",
+      "title": "12월 U+one 앱 매일 출석체크 이벤트",
+      "org": "LG유플러스",
+      "deadline": "2026-12-31",
+      "url": "https://m.lguplus.com/benefit-uplus/attend-event",
+      "firstReportedAt": "2026-12-09"
+    },
+    "att-saramin-12": {
+      "section": "attend",
+      "title": "2026년 12월 사람인 출석체크 챌린지",
+      "org": "사람인 (Saramin)",
+      "deadline": "2026-12-31",
+      "url": "https://m.saramin.co.kr/promotion/attend-promo?event_idx=584",
+      "firstReportedAt": "2026-12-09"
+    },
+    "att-wconcept-12": {
+      "section": "attend",
+      "title": "2026년 12월 매일 출석체크 포인트 이벤트",
+      "org": "W컨셉 (W CONCEPT)",
+      "deadline": "2026-12-31",
+      "url": "https://event.wconcept.co.kr/promo/attend",
+      "firstReportedAt": "2026-12-09"
+    },
+    "trial-yes24-testigo": {
+      "section": "trials",
+      "title": "[선착순 1,000명] 테스티고(Testigo) 얼리버드 무료 체험단",
+      "org": "예스24 × 동아출판",
+      "deadline": "2026-12-09",
+      "url": "https://event.yes24.com/detail?eventno=278306",
+      "firstReportedAt": "2026-12-09"
+    },
+    "trial-sempio-2027": {
+      "section": "trials",
+      "title": "2027년 샘표 소비자 패널 (가정 내 무료 제품 배송·시식 체험)",
+      "org": "샘표식품 (샘표마켓)",
+      "deadline": "2026-12-13",
+      "url": "https://linkareer.com/activity/368654",
+      "firstReportedAt": "2026-12-09"
+    },
+    "trial-osulloc-6": {
+      "section": "trials",
+      "title": "오설록 티 크리에이터 6기 (미공개 신제품·차 무료 체험단)",
+      "org": "주식회사 오설록",
+      "deadline": "2026-12-14",
+      "url": "https://www.osulloc.com/kr/ko/cs/notice",
+      "firstReportedAt": "2026-12-09"
+    },
+    "trial-suyamu-lotion": {
+      "section": "trials",
+      "title": "[수야무] 오가닉 베드타임 듀얼 오일로션 본품 무료 체험단 (10명)",
+      "org": "수야무 (멘토리 공식 체험단)",
+      "deadline": "2026-12-20",
+      "url": "https://review.mamentory.com/main/detail?id=598",
+      "firstReportedAt": "2026-12-09"
+    },
+    "trial-wewerehere-1": {
+      "section": "trials",
+      "title": "위치 기반 추억 기록 앱 'We were here' 대학생 무료 체험단 1기 (전원 참여)",
+      "org": "빌드원 (We were here)",
+      "deadline": "2026-12-25",
+      "url": "https://linkareer.com/activity/366143",
+      "firstReportedAt": "2026-12-09"
+    },
+    "trial-ibeon-app": {
+      "section": "trials",
+      "title": "[입에온] 영어 단어·숙어 연습 앱 온라인 무료 체험단 (100명)",
+      "org": "입에온 (Ibeon)",
+      "deadline": "2026-12-31",
+      "url": "https://linkareer.com/activity/361109",
+      "firstReportedAt": "2026-12-09"
+    },
+    "gov-custom-portal": {
+      "section": "gov24",
+      "title": "보조금24 & 혜택알리미 내 맞춤 지원금 통합 조회 (간편인증 필요)",
+      "org": "행정안전부 · 정부24",
+      "deadline": "",
+      "url": "https://www.gov.kr",
+      "firstReportedAt": "2026-12-09"
+    },
+    "gov-energy-2026": {
+      "section": "gov24",
+      "title": "2026년도 에너지바우처 (연말 신청 마감 임박)",
+      "org": "기후에너지환경부 · 복지로",
+      "deadline": "2026-12-31",
+      "url": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/news/1309922_1114.html",
+      "firstReportedAt": "2026-12-09"
+    },
+    "gov-youth-culture-2026": {
+      "section": "gov24",
+      "title": "2026 청년문화예술패스 (발급·사용 연말 마감)",
+      "org": "문화체육관광부 · 한국문화예술위원회",
+      "deadline": "2026-12-31",
+      "url": "https://youthculturepass.or.kr",
+      "firstReportedAt": "2026-12-09"
+    },
+    "gov-mind-voucher": {
+      "section": "gov24",
+      "title": "정신건강 심리상담 바우처 (구 전국민 마음투자 지원)",
+      "org": "보건복지부 · 복지로",
+      "deadline": "2026-12-31",
+      "url": "https://www.bokjiro.go.kr",
+      "firstReportedAt": "2026-12-09"
+    },
+    "gov-kosaf-2027-1": {
+      "section": "gov24",
+      "title": "2027학년도 1학기 국가장학금 Ⅰ유형 & 국가근로장학금 1차 신청",
+      "org": "교육부 · 한국장학재단",
+      "deadline": "2027-01-07",
+      "url": "https://www.kosaf.go.kr",
+      "firstReportedAt": "2026-12-09"
+    },
+    "gov-kpass": {
+      "section": "gov24",
+      "title": "K-패스 & 모두의 카드 (대중교통비 환급)",
+      "org": "국토교통부 · 대도시권광역교통위원회",
+      "deadline": "",
+      "url": "https://korea-pass.kr",
+      "firstReportedAt": "2026-12-09"
+    },
+    "gov-naeul-card": {
+      "section": "gov24",
+      "title": "국민내일배움카드 (직무·AI·자격증 국비 훈련)",
+      "org": "고용노동부 · 고용24",
+      "deadline": "",
+      "url": "https://www.work24.go.kr",
+      "firstReportedAt": "2026-12-09"
+    },
+    "gov-kua": {
+      "section": "gov24",
+      "title": "국민취업지원제도 (구직촉진수당 · 취업지원)",
+      "org": "고용노동부 · 고용24",
+      "deadline": "",
+      "url": "https://www.work24.go.kr",
+      "firstReportedAt": "2026-12-09"
+    },
+    "gov-durunuri": {
+      "section": "gov24",
+      "title": "두루누리 사회보험료 지원 (소규모 사업장·예술인·노무제공자)",
+      "org": "고용노동부 · 근로복지공단",
+      "deadline": "",
+      "url": "https://insurancesupport.or.kr",
+      "firstReportedAt": "2026-12-09"
+    }
+  }
 }
