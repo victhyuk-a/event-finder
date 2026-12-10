@@ -77,6 +77,12 @@ def main() -> int:
                 if item.get("deadline"):
                     validate_date(item["deadline"], "deadline", item["id"])
 
+    candidates_path = ROOT / "data" / "candidates.json"
+    if candidates_path.exists():
+        cand_data = json.loads(candidates_path.read_text(encoding="utf-8"))
+        assert isinstance(cand_data.get("candidates"), list), "Invalid candidates.json candidates list"
+        assert isinstance(cand_data.get("snapshots"), dict), "Invalid candidates.json snapshots dict"
+
     print(f"OK: {len(events)} events validated and sorted by deadline.")
     return 0
 

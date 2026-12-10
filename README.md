@@ -15,3 +15,9 @@
 6. **놓친 돈 찾기 점검 보드 (`#money`)**: 정기결제·통신 부가서비스, 5대 미환급금·포인트 공식 조회처, 3년 시효 보험 계산기 및 CSV 내보내기
 
 응모 체크는 동기화 코드를 연결하면 두 주소에서 같은 서버 기록을 사용할 수 있습니다. 연결하기 전의 응모 체크와 출석·체험단·지원금 기록, 메모는 사용 중인 브라우저에 보관됩니다. 공식 응모는 직접 제출합니다.
+
+## 하이브리드 자동 수집·검증 구조
+
+- **1단계 · 무료 변경 감지 (GitHub Actions, AI 토큰 소모 0)**: [`.github/workflows/watch-feeds.yml`](.github/workflows/watch-feeds.yml)가 평일 한국 시간 09:00~18:00 매시간 [`scripts/watch_feeds.py`](scripts/watch_feeds.py)를 실행해 공식 RSS·공지 게시판·월간 퀴즈 스냅샷의 신규 후보만 [`data/candidates.json`](data/candidates.json)에 적재합니다. (신규 후보가 없으면 커밋하지 않음)
+- **2단계 · AI 공식 검증 및 배포 (평일 10:00 · 16:00 KST)**: 예약 에이전트가 `data/candidates.json`의 `pending` 후보를 우선 열람·검증해 비로그인 퀴즈 예상 정답·공식 근거, 무료 체험단 비용·자격, 정부24 지원금 변동을 반영하고 [`scripts/validate_data.py`](scripts/validate_data.py) 통과 후 자동 배포합니다.
+

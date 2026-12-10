@@ -1,0 +1,103 @@
+{
+  "updatedAt": "2026-12-10T09:59:07+09:00",
+  "snapshots": {
+    "kwdi-monthly-quiz": "be47addbcb8f6056",
+    "mediastat-monthly-quiz": "f0a9c5910e52056c"
+  },
+  "candidates": [
+    {
+      "id": "cand-46ff8fb4d07d",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "eventnet-freead",
+      "sourceName": "이벤트넷 홍보게시판 (단서 전용)",
+      "title": "#이벤트 질병관리청 〈승관 오네요 (On-Air)〉 새해..",
+      "url": "https://eventnet.co.kr/board/freead/?cf=view&seq=35118&pg=1",
+      "publishedAt": "",
+      "matchedKeywords": [
+        "이벤트"
+      ],
+      "clueOnly": true,
+      "detectedAt": "2026-12-10T09:59:07+09:00"
+    },
+    {
+      "id": "cand-16b3a8f22c17",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "eventnet-freead",
+      "sourceName": "이벤트넷 홍보게시판 (단서 전용)",
+      "title": "(케이크 쿠폰) 질병관리청 성장일기 9화 OX 퀴즈 이..",
+      "url": "https://eventnet.co.kr/board/freead/?cf=view&seq=35120&pg=1",
+      "publishedAt": "",
+      "matchedKeywords": [
+        "퀴즈"
+      ],
+      "clueOnly": true,
+      "detectedAt": "2026-12-10T09:59:07+09:00"
+    },
+    {
+      "id": "cand-4a04d90a69f7",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "eventnet-freead",
+      "sourceName": "이벤트넷 홍보게시판 (단서 전용)",
+      "title": "[설문조사 이벤트] 금연길라잡이 홈페이지 만족도 ..",
+      "url": "https://eventnet.co.kr/board/freead/?cf=view&seq=35127&pg=1",
+      "publishedAt": "",
+      "matchedKeywords": [
+        "이벤트",
+        "만족도",
+        "설문조사"
+      ],
+      "clueOnly": true,
+      "detectedAt": "2026-12-10T09:59:07+09:00"
+    },
+    {
+      "id": "cand-018b1da7f637",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "eventnet-freead",
+      "sourceName": "이벤트넷 홍보게시판 (단서 전용)",
+      "title": "[만족도조사] 아마존 기프티콘 증정",
+      "url": "https://eventnet.co.kr/board/freead/?cf=view&seq=35138&pg=1",
+      "publishedAt": "",
+      "matchedKeywords": [
+        "만족도",
+        "기프티콘"
+      ],
+      "clueOnly": true,
+      "detectedAt": "2026-12-10T09:59:07+09:00"
+    },
+    {
+      "id": "cand-368c4a287f5c",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "yt-mobis",
+      "sourceName": "현대모비스 공식 유튜브",
+      "title": "전기차로 이 정도까지 된다고?!⚡고수들만 아는 캠핑 꿀템 총집합 ㅣ 모비GO ep.11-2 PLUGROUND #전기차 #캠핑 #KIA #현대모비스 #모비템",
+      "url": "https://www.youtube.com/watch?v=eyBMer5CncU",
+      "publishedAt": "2026-11-27",
+      "matchedKeywords": [
+        "#event"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-10T09:59:07+09:00"
+    },
+    {
+      "id": "cand-8c95e187d045",
+      "status": "pending",
+      "bucket": "gov24",
+      "sourceId": "mois-press-rss",
+      "sourceName": "행정안전부 보도자료 RSS",
+      "title": "프리랜서·노무제공자를 위한 정부 혜택을 ‘정부24 혜택알리미’에서 확인하세요",
+      "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=131535",
+      "publishedAt": "2026-12-07",
+      "matchedKeywords": [
+        "정부24",
+        "혜택알리미"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-10T09:59:07+09:00"
+    }
+  ]
+}
