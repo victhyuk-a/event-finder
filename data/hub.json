@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T16:00:00+09:00",
+  "updatedAt": "2026-12-10T10:03:00+09:00",
   "gov24Guide": {
     "publicScope": "현재(2026년 12월) 전국 공통으로 신청 중이거나 연중 상시 접수 중인 범정부 핵심 지원금 8종을 공식 공고 기준으로 검증해 아래 리스트로 정리했습니다. (청년내일저축계좌·청년월세 2차 신규접수·근로장려금 기한후 신청 등 올해 접수가 마감된 사업은 제외)",
     "authScope": "가구 소득·재산·건강보험료·주민등록지 지자체 조례에 따라 달라지는 1만여 개 개인별 맞춤 지원금은 정부24(보조금24·혜택알리미) 또는 공식 제휴 민간앱(기업·신한·하나·우리·NH농협은행, 삼성카드, 삼쩜삼, 웰로)에서 본인 간편인증 및 자격 연계 동의 후 조회할 수 있습니다.",
@@ -70,7 +70,8 @@
       "announceDate": "2026-12-24 (SMS·이메일 개별 안내)",
       "applyFields": "샘표 소비자 패널 온라인 지원서(인적사항, 식생활·구매 특성, 동종업계 종사 여부)",
       "reviewFields": "2027.01~12 기간 중 가정 배송 제품 테스트 후 온라인 설문 응답 (선택 시 본사 좌담회/맛 테스트)",
-      "url": "https://linkareer.com/activity/368654"
+      "url": "https://www.sempio.com/news/view/1674",
+      "subUrl": "https://linkareer.com/activity/368654"
     },
     {
       "id": "trial-osulloc-6",
@@ -132,7 +133,8 @@
       "benefit": "중앙부처·지자체·공공기관 1만여 개 지원금 중 내 소득·가구·거주지 맞춤 수급 자격 일괄 조회 (2026.12 자동신청 시범·프리랜서 안내 확대)",
       "eligibility": "대한민국 국민 누구나 (정부24 또는 기업·신한·하나·우리·농협·삼성카드·삼쩜삼·웰로 앱에서 본인 간편인증 후 조회)",
       "deadline": "",
-      "url": "https://www.gov.kr"
+      "url": "https://www.gov.kr",
+      "subUrl": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=131535"
     },
     {
       "id": "gov-energy-2026",

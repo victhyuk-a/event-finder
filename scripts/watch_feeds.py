@@ -208,6 +208,13 @@ XML_FEEDS = [
         "buckets": ("event_quiz",),
         "kind": "youtube",
     },
+    {
+        "id": "yt-kdca",
+        "name": "질병관리청(아프지마TV) 공식 유튜브",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCa7-3Zvxg-5Rfxgu3RQY_gw",
+        "buckets": ("event_quiz",),
+        "kind": "youtube",
+    },
 ]
 
 HTML_BOARDS = [

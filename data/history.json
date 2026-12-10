@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-09T10:02:00+09:00",
+  "lastRunAt": "2026-12-10T10:03:00+09:00",
   "reportedEvents": {
     "kicece-2026-data-survey": {
       "title": "2026년 대국민 데이터 제공 만족도 조사",
@@ -162,6 +162,24 @@
       "applyUrl": "https://www.youtube.com/watch?v=a1Do_SZvqyA",
       "sourceUrl": "https://www.youtube.com/watch?v=a1Do_SZvqyA",
       "firstReportedAt": "2026-12-09"
+    },
+    "kdca-2026-12-cold-youtube": {
+      "title": "아프지마 전래동화 〈의좋은 형제〉 한랭질환 예방수칙 댓글 이벤트",
+      "organizer": "질병관리청 (아프지마TV)",
+      "deadline": "2026-12-13",
+      "announceDate": "2026-12-16",
+      "applyUrl": "https://www.youtube.com/shorts/L6VAQzfNIu8",
+      "sourceUrl": "https://www.youtube.com/shorts/L6VAQzfNIu8",
+      "firstReportedAt": "2026-12-10"
+    },
+    "kdca-2026-12-seungkwan-youtube": {
+      "title": "보이는 라디오 〈승관 오네요 (On-Air)〉 6회 새해 덕담 댓글 이벤트",
+      "organizer": "질병관리청 (아프지마TV)",
+      "deadline": "2026-12-14",
+      "announceDate": "2026-12-21",
+      "applyUrl": "https://www.youtube.com/watch?v=rwVW2w7QMDg",
+      "sourceUrl": "https://www.youtube.com/watch?v=rwVW2w7QMDg",
+      "firstReportedAt": "2026-12-10"
     }
   },
   "userApplied": [],
@@ -175,6 +193,11 @@
       "runAt": "2026-12-09T10:02:00+09:00",
       "newCount": 5,
       "note": "2026-12-09 평일 10시 정기 탐색 (신규 5건: 사이언스올 설문·어드벤트 퀴즈, 식품안전정보원 퀴즈, 한국원자력환경공단 설문, 방송통계포털 OX 퀴즈)"
+    },
+    {
+      "runAt": "2026-12-10T10:03:00+09:00",
+      "newCount": 2,
+      "note": "2026-12-10 평일 10시 하이브리드 검증 (후보 6건 검토·종결, 신규 유튜브 이벤트 2건: 질병관리청 아프지마 전래동화·승관 오네요 6회 / 샘표·행안부 공식 링크 보강)"
     }
   ],
   "reportedHubItems": {
@@ -215,7 +238,7 @@
       "title": "2027년 샘표 소비자 패널 (가정 내 무료 제품 배송·시식 체험)",
       "org": "샘표식품 (샘표마켓)",
       "deadline": "2026-12-13",
-      "url": "https://linkareer.com/activity/368654",
+      "url": "https://www.sempio.com/news/view/1674",
       "firstReportedAt": "2026-12-09"
     },
     "trial-osulloc-6": {

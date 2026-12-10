@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T09:59:07+09:00",
+  "updatedAt": "2026-12-10T10:03:00+09:00",
   "snapshots": {
     "kwdi-monthly-quiz": "be47addbcb8f6056",
     "mediastat-monthly-quiz": "f0a9c5910e52056c"
@@ -7,7 +7,7 @@
   "candidates": [
     {
       "id": "cand-46ff8fb4d07d",
-      "status": "pending",
+      "status": "approved",
       "bucket": "event_quiz",
       "sourceId": "eventnet-freead",
       "sourceName": "이벤트넷 홍보게시판 (단서 전용)",
@@ -18,11 +18,13 @@
         "이벤트"
       ],
       "clueOnly": true,
-      "detectedAt": "2026-12-10T09:59:07+09:00"
+      "detectedAt": "2026-12-10T09:59:07+09:00",
+      "reviewedAt": "2026-12-10T10:03:00+09:00",
+      "reviewNote": "질병관리청 아프지마TV 공식 유튜브(@KDCAkorea) 확인 후 events.json(kdca-2026-12-seungkwan-youtube) 반영"
     },
     {
       "id": "cand-16b3a8f22c17",
-      "status": "pending",
+      "status": "rejected",
       "bucket": "event_quiz",
       "sourceId": "eventnet-freead",
       "sourceName": "이벤트넷 홍보게시판 (단서 전용)",
@@ -33,11 +35,13 @@
         "퀴즈"
       ],
       "clueOnly": true,
-      "detectedAt": "2026-12-10T09:59:07+09:00"
+      "detectedAt": "2026-12-10T09:59:07+09:00",
+      "reviewedAt": "2026-12-10T10:03:00+09:00",
+      "reviewNote": "마감됨 (2026-12-07 종료)"
     },
     {
       "id": "cand-4a04d90a69f7",
-      "status": "pending",
+      "status": "rejected",
       "bucket": "event_quiz",
       "sourceId": "eventnet-freead",
       "sourceName": "이벤트넷 홍보게시판 (단서 전용)",
@@ -50,11 +54,13 @@
         "설문조사"
       ],
       "clueOnly": true,
-      "detectedAt": "2026-12-10T09:59:07+09:00"
+      "detectedAt": "2026-12-10T09:59:07+09:00",
+      "reviewedAt": "2026-12-10T10:03:00+09:00",
+      "reviewNote": "마감됨 (2026-12-08 종료)"
     },
     {
       "id": "cand-018b1da7f637",
-      "status": "pending",
+      "status": "rejected",
       "bucket": "event_quiz",
       "sourceId": "eventnet-freead",
       "sourceName": "이벤트넷 홍보게시판 (단서 전용)",
@@ -66,11 +72,13 @@
         "기프티콘"
       ],
       "clueOnly": true,
-      "detectedAt": "2026-12-10T09:59:07+09:00"
+      "detectedAt": "2026-12-10T09:59:07+09:00",
+      "reviewedAt": "2026-12-10T10:03:00+09:00",
+      "reviewNote": "해외 시청자 대상 설문이며 주최 측 공식 채널 원문 미확인"
     },
     {
       "id": "cand-368c4a287f5c",
-      "status": "pending",
+      "status": "rejected",
       "bucket": "event_quiz",
       "sourceId": "yt-mobis",
       "sourceName": "현대모비스 공식 유튜브",
@@ -81,11 +89,13 @@
         "#event"
       ],
       "clueOnly": false,
-      "detectedAt": "2026-12-10T09:59:07+09:00"
+      "detectedAt": "2026-12-10T09:59:07+09:00",
+      "reviewedAt": "2026-12-10T10:03:00+09:00",
+      "reviewNote": "기존 등록 이벤트(mobis-mobitem-2026-12-youtube)와 동일 12월 통합 댓글 이벤트"
     },
     {
       "id": "cand-8c95e187d045",
-      "status": "pending",
+      "status": "approved",
       "bucket": "gov24",
       "sourceId": "mois-press-rss",
       "sourceName": "행정안전부 보도자료 RSS",
@@ -97,7 +107,9 @@
         "혜택알리미"
       ],
       "clueOnly": false,
-      "detectedAt": "2026-12-10T09:59:07+09:00"
+      "detectedAt": "2026-12-10T09:59:07+09:00",
+      "reviewedAt": "2026-12-10T10:03:00+09:00",
+      "reviewNote": "행정안전부 2026.12.07 공식 보도자료 확인 — hub.json(gov-custom-portal) 공식 출처(subUrl) 반영"
     }
   ]
 }
