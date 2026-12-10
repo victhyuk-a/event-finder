@@ -1,4 +1,5 @@
 import { createAppliedStore } from './applied-sync.js?v=20261209v7';
+import { mountPersonalBoards } from './personal.js?v=1';
 
 (() => {
   'use strict';
@@ -15,7 +16,7 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
   const DEFAULT_EVENT_TAB = 'unapplied';
   // Let the iOS Home Screen app present out-of-scope links with its Done button.
   const officialApplicationTarget = navigator.standalone === true ? '_self' : '_blank';
-  const SECTION_IDS = ['quizzes', 'trials', 'gov24', 'attend', 'events', 'money', 'saved'];
+  const SECTION_IDS = ['quizzes', 'trials', 'gov24', 'attend', 'events', 'money', 'saved', 'panels', 'contests'];
   const VALID_SECTIONS = ['all', ...SECTION_IDS];
 
   const CATEGORY_META = {
@@ -1447,6 +1448,7 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
     });
 
     const enriched = enrichEvents(state.events, todayKst);
+    personalBoards.updateEvents(enriched, todayKst);
     const deadlineItems = getDeadlineItems(enriched, todayKst);
     renderDeadlineOverview(deadlineItems);
     renderSavedList(todayKst);
@@ -1468,7 +1470,7 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
       els.homeAttendCount.textContent = `오늘 ${attendStats.doneToday} / ${attendStats.total} 완료`;
     }
     document.querySelector('[data-today-action="deadline"]').setAttribute('aria-pressed', String(state.todayDeadlineOnly));
-    els.summaryBar.hidden = showAll || state.activeSection === 'saved' || state.activeSection === 'quizzes';
+    els.summaryBar.hidden = !['trials', 'gov24', 'attend', 'events', 'money'].includes(state.activeSection);
     document.querySelectorAll('.mobile-nav [data-navigate]').forEach((button) => {
       const current = button.dataset.navigate === state.activeSection;
       if (current) button.setAttribute('aria-current', 'page');
@@ -2110,7 +2112,7 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
     const touchScreen = window.matchMedia('(any-pointer: coarse)');
 
     const ignoredTargetSelector =
-      'a, button, input, select, textarea, label, summary, dialog, [contenteditable], .tabs-scroll, .section-nav-scroll, .table-scroll';
+      'a, button, input, select, textarea, label, summary, dialog, [contenteditable], .tabs-scroll, .section-nav-scroll, .table-scroll, .pb-chips';
     const edgeGuard = 24;
     const minSwipeDistance = 80;
     const maxSwipeDuration = 1000;
@@ -2224,6 +2226,7 @@ import { createAppliedStore } from './applied-sync.js?v=20261209v7';
     }
   }
 
+  const personalBoards = mountPersonalBoards({ refreshEvents: () => refreshBoard() });
   bindEvents();
   renderAll();
   refreshBoard(true);

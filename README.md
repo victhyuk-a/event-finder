@@ -16,6 +16,13 @@
 
 응모 체크는 동기화 코드를 연결하면 두 주소에서 같은 서버 기록을 사용할 수 있습니다. 연결하기 전의 응모 체크와 출석·체험단·지원금 기록, 메모는 사용 중인 브라우저에 보관됩니다. 공식 응모는 직접 제출합니다.
 
+## 설문 패널과 공모전
+
+- `#panels`에서 패널 가입·직접 참여 여부, 잔액과 최소 환급 조건, 적립과 제휴 수익, 보너스, 체크리스트, 메모를 관리합니다. 패널 로그인과 리워드 수령은 각 공식 사이트에서 직접 진행합니다.
+- `#contests`에서 공개 공고와 내 응모를 검색하거나 제출·발표 대기·당첨·미선정 상태로 분류할 수 있습니다. 경품 보드에서 체크한 응모도 표시됩니다.
+- 공모전 공개 데이터는 `data/contests.json`에 있습니다. `id`, `title`, `organizer`, `deadline`(한국 날짜), `category`, `url`, `sourceUrl`을 사용합니다. 공식 확인이 불가능한 날짜는 비워 두고, 수동 확인이 필요한 공고에는 `manualReason`을 기록합니다.
+- 연결 Gmail 결과는 이 채팅에서 확인합니다. `title`, `organizer`, `stage`(`won` 또는 `lost`)를 담은 JSON 배열을 공모전 메뉴에 붙여넣으면, 제출 완료 상태에서 제목과 기관이 같은 항목만 변경됩니다. 새 패널 기록과 공모전 메모·상태는 브라우저에 저장합니다.
+
 ## 하이브리드 자동 수집·검증 구조
 
 - **1단계 · 무료 변경 감지 (GitHub Actions, AI 토큰 소모 0)**: [`.github/workflows/watch-feeds.yml`](.github/workflows/watch-feeds.yml)가 평일 한국 시간 09:00~18:00 매시간 [`scripts/watch_feeds.py`](scripts/watch_feeds.py)를 실행해 공식 RSS·공지 게시판·월간 퀴즈 스냅샷의 신규 후보만 [`data/candidates.json`](data/candidates.json)에 적재합니다. (신규 후보가 없으면 커밋하지 않음)

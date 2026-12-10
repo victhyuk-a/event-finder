@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="styles.css?v=20261210v2" />
+  <link rel="stylesheet" href="personal.css?v=1" />
 </head>
 <body>
   <div class="app-shell">
@@ -86,6 +87,8 @@
             <span>경품</span>
             <span class="sec-count" id="secCount-events">-</span>
           </button>
+          <button type="button" role="tab" class="section-tab" id="sec-panels" data-section="panels" aria-selected="false">설문 패널</button>
+          <button type="button" role="tab" class="section-tab" id="sec-contests" data-section="contests" aria-selected="false">공모전·응모</button>
           <button type="button" role="tab" class="section-tab" id="sec-money" data-section="money" aria-selected="false">
             <span>놓친 돈 찾기</span>
             <span class="sec-count" id="secCount-money">0원</span>
@@ -124,6 +127,8 @@
         <div class="dashboard-links">
           <button type="button" data-navigate="quizzes"><strong>퀴즈·정답</strong><span id="homeQuizzesCount">로그인 없이 참여</span></button>
           <button type="button" data-navigate="events"><strong>경품 이벤트</strong><span id="homeEventsCount">설문·댓글·퀴즈</span></button>
+          <button type="button" data-navigate="panels"><strong>설문 패널</strong><span>적립금·환급·보너스</span></button>
+          <button type="button" data-navigate="contests"><strong>공모전·응모</strong><span>마감·제출·결과</span></button>
           <button type="button" data-navigate="trials"><strong>무료 체험단</strong><span id="homeTrialsCount">모집 공고 보기</span></button>
           <button type="button" data-navigate="gov24"><strong>정부24 지원금</strong><span id="homeGovCount">공고·신청 확인</span></button>
           <button type="button" data-navigate="attend"><strong>출석체크</strong><span id="homeAttendCount">오늘 출석 기록</span></button>
@@ -476,6 +481,8 @@
       </div>
     </section>
 
+    <section id="view-panels" class="section-view main-content personal-board" aria-labelledby="panels-title" hidden></section>
+    <section id="view-contests" class="section-view main-content personal-board" aria-labelledby="contests-title" hidden></section>
     </main>
 
     <footer class="site-footer">
@@ -497,6 +504,8 @@
   <dialog id="moreDialog" class="menu-dialog" aria-labelledby="moreHeading">
     <div class="menu-dialog-heading"><h2 id="moreHeading">더보기</h2><button type="button" class="btn-secondary-sm" data-close-dialog>닫기</button></div>
     <div class="more-links">
+      <button type="button" data-navigate="panels">설문 패널</button>
+      <button type="button" data-navigate="contests">공모전·응모</button>
       <button type="button" data-navigate="trials">무료 체험단</button>
       <button type="button" data-navigate="gov24">정부24 지원금</button>
       <button type="button" data-navigate="attend">출석체크</button>
@@ -539,6 +548,6 @@
     <button type="button" class="toast-undo" id="toastUndoBtn" hidden>되돌리기</button>
   </div>
 
-  <script src="app.js?v=20261210v3" type="module"></script>
+  <script src="app.js?v=20261210v4" type="module"></script>
 </body>
 </html>
