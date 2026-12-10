@@ -1,10 +1,25 @@
 {
-  "updatedAt": "2026-12-10T10:03:00+09:00",
+  "updatedAt": "2026-12-11T01:39:46+09:00",
   "snapshots": {
     "kwdi-monthly-quiz": "be47addbcb8f6056",
     "mediastat-monthly-quiz": "f0a9c5910e52056c"
   },
   "candidates": [
+    {
+      "id": "cand-0b9d9747de46",
+      "status": "pending",
+      "bucket": "gov24",
+      "sourceId": "mois-press-rss",
+      "sourceName": "행정안전부 보도자료 RSS",
+      "title": "취업·자격증 준비에 필요한 ‘군 경력증명서’, 청년의 사회진출 서류를 정부24에서 한 번에!",
+      "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=131637",
+      "publishedAt": "2026-12-10",
+      "matchedKeywords": [
+        "정부24"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-11T01:39:46+09:00"
+    },
     {
       "id": "cand-46ff8fb4d07d",
       "status": "approved",
