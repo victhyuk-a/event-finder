@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-10T10:03:00+09:00",
+  "lastRunAt": "2026-12-10T16:02:00+09:00",
   "reportedEvents": {
     "kicece-2026-data-survey": {
       "title": "2026년 대국민 데이터 제공 만족도 조사",
@@ -198,6 +198,11 @@
       "runAt": "2026-12-10T10:03:00+09:00",
       "newCount": 2,
       "note": "2026-12-10 평일 10시 하이브리드 검증 (후보 6건 검토·종결, 신규 유튜브 이벤트 2건: 질병관리청 아프지마 전래동화·승관 오네요 6회 / 샘표·행안부 공식 링크 보강)"
+    },
+    {
+      "runAt": "2026-12-10T16:02:00+09:00",
+      "newCount": 1,
+      "note": "2026-12-10 평일 16시 하이브리드 검증 (대기 후보 0건, 보완 탐색 신규 무료 체험단 1건: 골드교육 씨뮬 체험단 3기)"
     }
   ],
   "reportedHubItems": {
@@ -256,6 +261,14 @@
       "deadline": "2026-12-20",
       "url": "https://review.mamentory.com/main/detail?id=598",
       "firstReportedAt": "2026-12-09"
+    },
+    "trial-goldedu-cmul-3": {
+      "section": "trials",
+      "title": "[씨뮬 체험단 3기] 2028 고3 전국연합 3년간 기출 모의고사 무료 체험단 (30명)",
+      "org": "골드교육 (씨뮬)",
+      "deadline": "2026-12-20",
+      "url": "https://goldedu.co.kr/sub04/sub02.php?type=view&uid=1300",
+      "firstReportedAt": "2026-12-10"
     },
     "trial-wewerehere-1": {
       "section": "trials",
