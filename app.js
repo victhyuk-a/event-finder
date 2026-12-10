@@ -1,5 +1,5 @@
 import { createAppliedStore } from './applied-sync.js?v=20261209v7';
-import { mountPersonalBoards } from './personal.js?v=1';
+import { mountPersonalBoards } from './personal.js?v=2';
 
 (() => {
   'use strict';
@@ -2226,7 +2226,10 @@ import { mountPersonalBoards } from './personal.js?v=1';
     }
   }
 
-  const personalBoards = mountPersonalBoards({ refreshEvents: () => refreshBoard() });
+  const personalBoards = mountPersonalBoards({
+    refreshEvents: () => refreshBoard(),
+    getSyncCode: () => appliedRecords.code,
+  });
   bindEvents();
   renderAll();
   refreshBoard(true);

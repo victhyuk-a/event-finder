@@ -1,3 +1,5 @@
+import { downloadGmailConnection, matchGmailResults, requestGmailResults } from './gmail-results.js?v=1';
+
 const STORAGE = 'eventFinder.personal.v1';
 const DAY = 86400000;
 const SOURCES = [
@@ -58,7 +60,7 @@ function nextRun(hour, step = 1, anchor = '2026-12-10') {
   return '일정 확인 필요';
 }
 
-export function mountPersonalBoards({ refreshEvents }) {
+export function mountPersonalBoards({ refreshEvents, getSyncCode }) {
   const panels = document.querySelector('#view-panels');
   const contests = document.querySelector('#view-contests');
   const stored = readStore();
@@ -76,6 +78,12 @@ export function mountPersonalBoards({ refreshEvents }) {
   let panelFilter = '';
   let panelRefresh = '';
   let refreshing = false;
+  let gmailCode = '';
+  let gmailLinked = false;
+  let gmailRows = [];
+  let gmailNextPoll = 0;
+  let gmailBusy = false;
+  let gmailMessage = '';
   const openCards = new Set();
 
   function save() {
@@ -192,8 +200,8 @@ export function mountPersonalBoards({ refreshEvents }) {
   function allEntries() {
     const publicItems = new Map([...publicContests, ...publicEvents].map((item) => [item.id, item]));
     const merged = [...publicItems].map(([id, item]) => {
-      const { stage, appliedOn, submission, proof, resultOn } = profile.entries[id] || {};
-      return { ...item, id, stage, appliedOn, submission, proof, resultOn };
+      const { stage, appliedOn, submission, proof, resultOn, gmailResultId } = profile.entries[id] || {};
+      return { ...item, id, stage, appliedOn, submission, proof, resultOn, gmailResultId };
     });
     for (const [id, entry] of Object.entries(profile.entries)) {
       if (!publicItems.has(id)) merged.push({...entry, id});
@@ -291,9 +299,94 @@ export function mountPersonalBoards({ refreshEvents }) {
     '<p class="pb-muted" id="contestCount" role="status"></p><div class="pb-stack" id="contestList"></div>' +
     '<details class="pb-panel"><summary>공고 출처와 메일 결과</summary><p class="pb-muted" id="contestSourceStatus"></p><div class="pb-actions">' +
     SOURCES.map(([name, url]) => link(url, name)).join('') + link('https://mail.google.com/mail/u/0/#search/' + encodeURIComponent('newer_than:30d {당첨 선정 발표 결과}'), 'Gmail 결과 검색') +
-    '</div><p class="pb-muted">Gmail 확인 결과를 이 채팅에서 받으면, 아래에 결과 목록을 붙여넣어 내가 응모한 공고와 일치하는 항목의 상태를 반영할 수 있습니다.</p>' +
-    '<form class="pb-form" id="contestResultImport"><label>결과 목록<textarea name="bundle" rows="3" maxlength="10000" required placeholder="이 채팅에서 받은 결과 목록 붙여넣기"></textarea></label><button class="pb-btn">결과 반영</button></form><p class="pb-muted" id="contestImportStatus" role="status"></p></details>' +
+    '</div></details>' +
+    '<details class="pb-panel" id="gmailConnection"><summary>Gmail 결과 자동 반영</summary>' +
+    '<p class="pb-muted">제출 완료 목록에서 제목과 주관기관이 모두 일치하는 한 건만 변경합니다.</p>' +
+    '<p class="pb-muted" id="gmailStatus" role="status"></p><div class="pb-actions">' +
+    '<button type="button" class="pb-btn pb-primary" data-gmail="connect">PC 연결 파일 받기</button>' +
+    '<button type="button" class="pb-btn" data-gmail="disconnect" hidden>Gmail 연결 해제</button></div></details>' +
     '<div class="pb-bottom"><button class="pb-btn" data-cfilter="today-results">오늘 발표 결과 확인</button><button class="pb-btn pb-primary" data-cfilter="recommend">마감 임박 추천</button></div>';
+
+  function renderGmailStatus() {
+    const code = getSyncCode();
+    const connect = contests.querySelector('[data-gmail="connect"]');
+    const disconnect = contests.querySelector('[data-gmail="disconnect"]');
+    connect.disabled = !code || gmailBusy;
+    connect.textContent = gmailLinked ? 'PC 연결 파일 다시 받기' : 'PC 연결 파일 받기';
+    disconnect.hidden = !gmailLinked;
+    disconnect.disabled = gmailBusy;
+    contests.querySelector('#gmailStatus').textContent = gmailMessage ||
+      (code ? 'PC에서 연결 파일을 한 번 받으면 같은 동기화 코드의 기기에서 결과를 확인할 수 있습니다.'
+        : '먼저 응모 기록 동기화를 연결해 주세요.');
+  }
+
+  function applyGmailResults() {
+    if (!gmailRows.length || getSyncCode() !== gmailCode) return 0;
+    const updated = matchGmailResults(allEntries(), gmailRows);
+    for (const item of updated) profile.entries[item.id] = item;
+    if (updated.length) {
+      save();
+      renderContestList();
+    }
+    return updated.length;
+  }
+
+  async function syncGmailResults({ force = false } = {}) {
+    const code = getSyncCode();
+    if (code !== gmailCode) {
+      gmailCode = code;
+      gmailLinked = false;
+      gmailRows = [];
+      gmailNextPoll = 0;
+      gmailMessage = '';
+    }
+    if (!code || contests.hidden || document.hidden || gmailBusy || (!force && Date.now() < gmailNextPoll)) {
+      renderGmailStatus();
+      return;
+    }
+    gmailBusy = true;
+    gmailNextPoll = Date.now() + 120000;
+    try {
+      const state = await requestGmailResults(code);
+      if (getSyncCode() !== code) return;
+      gmailLinked = state.linked === true;
+      gmailRows = Array.isArray(state.results) ? state.results : [];
+      const count = applyGmailResults();
+      const checkedAt = state.checkedAt ? new Date(state.checkedAt).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '';
+      gmailMessage = count ? '일치하는 결과 ' + count + '건을 반영했습니다.' :
+        checkedAt ? '최근 Gmail 확인 · ' + checkedAt : gmailLinked ? 'PC 예약 작업의 첫 확인을 기다리고 있습니다.' : '';
+    } catch {
+      if (getSyncCode() === code) gmailMessage = '비공개 Gmail 결과에 연결하지 못했습니다. 잠시 후 다시 확인합니다.';
+    } finally {
+      gmailBusy = false;
+      renderGmailStatus();
+    }
+  }
+
+  async function changeGmailConnection(action) {
+    const code = getSyncCode();
+    if (!code || gmailBusy) return;
+    gmailBusy = true;
+    renderGmailStatus();
+    try {
+      const state = await requestGmailResults(code, action === 'connect' ? 'PUT' : 'DELETE');
+      if (getSyncCode() !== code) return;
+      gmailLinked = action === 'connect';
+      if (gmailLinked) {
+        downloadGmailConnection(state.workerToken);
+        gmailMessage = 'PC 다운로드 폴더에서 연결 파일을 받았습니다. 다음 Gmail 확인부터 자동 반영됩니다.';
+      } else {
+        gmailRows = [];
+        gmailMessage = 'Gmail 연결을 해제했습니다.';
+      }
+    } catch {
+      if (getSyncCode() === code) gmailMessage = 'Gmail 연결을 변경하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+    } finally {
+      gmailBusy = false;
+      gmailNextPoll = 0;
+      renderGmailStatus();
+    }
+  }
 
   async function refreshContestFeed() {
     const load = async (url) => {
@@ -309,6 +402,7 @@ export function mountPersonalBoards({ refreshEvents }) {
     }
     if (schedules.status === 'fulfilled') scheduleState = schedules.value;
     contests.querySelector('#contestSourceStatus').textContent = sourceError ? '새 공고 목록을 가져오지 못했습니다.' : '공식 확인 목록 갱신 · ' + updatedAt;
+    applyGmailResults();
     renderContestList();
     renderPanels();
   }
@@ -381,6 +475,11 @@ export function mountPersonalBoards({ refreshEvents }) {
     else openCards.delete(target.dataset.entry);
   }, true);
   contests.addEventListener('click', (event) => {
+    const gmail = event.target.closest('[data-gmail]');
+    if (gmail) {
+      changeGmailConnection(gmail.dataset.gmail);
+      return;
+    }
     const btn = event.target.closest('[data-cfilter]');
     if (!btn) return;
     filter = filter === btn.dataset.cfilter ? 'current' : btn.dataset.cfilter;
@@ -391,45 +490,7 @@ export function mountPersonalBoards({ refreshEvents }) {
     event.preventDefault();
     const { target } = event;
     const form = new FormData(target);
-    if (target.id === 'contestResultImport') {
-      const feedback = contests.querySelector('#contestImportStatus');
-      let results;
-      try {
-        results = JSON.parse(form.get('bundle'));
-        if (!Array.isArray(results)) throw new Error('Invalid result');
-      } catch {
-        feedback.textContent = '결과 목록 형식을 확인해 주세요.';
-        return;
-      }
-      const awaiting = allEntries().filter(waiting);
-      const normalize = (value) => String(value || '').normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
-      const accepted = new Map();
-      for (const result of results) {
-        if (!result || !['won', 'lost'].includes(result.stage)) continue;
-        const matches = awaiting.filter((item) => normalize(item.title) === normalize(result.title) &&
-          normalize(item.organizer) && normalize(item.organizer) === normalize(result.organizer));
-        if (matches.length !== 1) continue;
-        const item = matches[0];
-        if (accepted.has(item.id) && accepted.get(item.id)?.stage !== result.stage) {
-          accepted.set(item.id, null);
-          continue;
-        }
-        accepted.set(item.id, { ...item, stage: result.stage, resultOn: day });
-      }
-      let count = 0;
-      for (const [id, item] of accepted) {
-        if (!item) continue;
-        profile.entries[id] = item;
-        count += 1;
-      }
-      if (count && save()) {
-        filter = 'outcomes';
-        renderContestList();
-        target.reset();
-      }
-      feedback.textContent = count ? count + '건을 반영했습니다.' : '제출 완료 기록과 제목·기관이 일치하는 결과가 없습니다.';
-      return;
-    } else if (target.id === 'interestForm') {
+    if (target.id === 'interestForm') {
       profile.interests = form.get('interests').trim();
       filter = 'interest';
     } else if (target.dataset.entryForm) {
@@ -448,6 +509,7 @@ export function mountPersonalBoards({ refreshEvents }) {
         ...metadata, stage, submission: values.submission, proof: form.has('proof'),
         appliedOn: values.appliedOn || (secured(stage) && !secured(existing.stage) ? day : existing.appliedOn || ''),
         resultOn: hasResult({stage}) ? existing.resultOn || day : '',
+        gmailResultId: existing.gmailResultId,
       };
       if (target.dataset.entryForm === 'new') {
         target.reset();
@@ -457,15 +519,23 @@ export function mountPersonalBoards({ refreshEvents }) {
       else if (stage === 'hold') filter = 'hold';
     }
     save();
+    applyGmailResults();
     renderContestList();
     renderPanels();
   });
 
   renderPanels();
   renderContestList();
+  renderGmailStatus();
   refreshContestFeed();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncGmailResults({ force: true });
+  });
+  window.addEventListener('online', () => syncGmailResults({ force: true }));
+  setInterval(syncGmailResults, 120000);
   return {
     updateEvents(events, today) {
+      syncGmailResults();
       const nextSignature = today + events.map((i) => i.id + ':' + i.isApplied + ':' + i.deadline).join('|');
       if (signature === nextSignature) return;
       const before = new Map(publicEvents.map((item) => [item.id, item]));
@@ -494,6 +564,7 @@ export function mountPersonalBoards({ refreshEvents }) {
         return entry;
       });
       if (recordsChanged) save();
+      applyGmailResults();
       renderContestList();
       if (panelTab === 'panels') renderPanels();
     },
