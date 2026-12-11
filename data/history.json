@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-10T16:02:00+09:00",
+  "lastRunAt": "2026-12-11T10:02:00+09:00",
   "reportedEvents": {
     "kicece-2026-data-survey": {
       "title": "2026년 대국민 데이터 제공 만족도 조사",
@@ -180,6 +180,24 @@
       "applyUrl": "https://www.youtube.com/watch?v=rwVW2w7QMDg",
       "sourceUrl": "https://www.youtube.com/watch?v=rwVW2w7QMDg",
       "firstReportedAt": "2026-12-10"
+    },
+    "nfm-2026-12-sheep-youtube": {
+      "title": "특별전 《함께해, 양!》 비하인드 스토리 영상 시청·댓글 이벤트",
+      "organizer": "국립민속박물관",
+      "deadline": "2026-12-15",
+      "announceDate": "",
+      "applyUrl": "https://www.youtube.com/watch?v=Y1zwwFMylsE",
+      "sourceUrl": "https://www.youtube.com/watch?v=un3Y1WuCCoo",
+      "firstReportedAt": "2026-12-11"
+    },
+    "icouncil-2026-12-safety-youtube": {
+      "title": "행정안전위원회 소개 영상 빈칸 퀴즈·응원 댓글 이벤트",
+      "organizer": "인천광역시의회",
+      "deadline": "2026-12-21",
+      "announceDate": "2026-12-23",
+      "applyUrl": "https://www.youtube.com/watch?v=HjIkzDzFFtM",
+      "sourceUrl": "https://www.youtube.com/watch?v=HjIkzDzFFtM",
+      "firstReportedAt": "2026-12-11"
     }
   },
   "userApplied": [],
@@ -203,6 +221,11 @@
       "runAt": "2026-12-10T16:02:00+09:00",
       "newCount": 1,
       "note": "2026-12-10 평일 16시 하이브리드 검증 (대기 후보 0건, 보완 탐색 신규 무료 체험단 1건: 골드교육 씨뮬 체험단 3기)"
+    },
+    {
+      "runAt": "2026-12-11T10:02:00+09:00",
+      "newCount": 2,
+      "note": "2026-12-11 평일 10시 하이브리드 검증 (후보 1건 제외 처리, 보완 탐색 신규 공공기관·지자체 유튜브 댓글 이벤트 2건: 국립민속박물관·인천광역시의회)"
     }
   ],
   "reportedHubItems": {

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T01:39:46+09:00",
+  "updatedAt": "2026-12-11T10:02:00+09:00",
   "snapshots": {
     "kwdi-monthly-quiz": "be47addbcb8f6056",
     "mediastat-monthly-quiz": "f0a9c5910e52056c"
@@ -7,7 +7,7 @@
   "candidates": [
     {
       "id": "cand-0b9d9747de46",
-      "status": "pending",
+      "status": "rejected",
       "bucket": "gov24",
       "sourceId": "mois-press-rss",
       "sourceName": "행정안전부 보도자료 RSS",
@@ -18,7 +18,9 @@
         "정부24"
       ],
       "clueOnly": false,
-      "detectedAt": "2026-12-11T01:39:46+09:00"
+      "detectedAt": "2026-12-11T01:39:46+09:00",
+      "reviewedAt": "2026-12-11T10:02:00+09:00",
+      "reviewNote": "정부24 민원서류(군 경력증명서 8종) 통합 발급 안내 — 현금·바우처 지원금 대상 아님"
     },
     {
       "id": "cand-46ff8fb4d07d",
