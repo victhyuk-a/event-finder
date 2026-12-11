@@ -1,10 +1,25 @@
 {
-  "updatedAt": "2026-12-11T10:02:00+09:00",
+  "updatedAt": "2026-12-11T23:33:40+09:00",
   "snapshots": {
     "kwdi-monthly-quiz": "be47addbcb8f6056",
     "mediastat-monthly-quiz": "f0a9c5910e52056c"
   },
   "candidates": [
+    {
+      "id": "cand-ea301784fdbf",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "yt-mobis",
+      "sourceName": "현대모비스 공식 유튜브",
+      "title": "F1에 진심인 양상국도 놀란 역대급 자동차 축제 🏎️ F1 머신부터 슈퍼카까지! ㅣ 모비GO ep.12-1 RUF2026 #양상국 #F1 #현대모비스 #애스턴마틴",
+      "url": "https://www.youtube.com/watch?v=-ZI27hf4TMo",
+      "publishedAt": "2026-12-11",
+      "matchedKeywords": [
+        "#event"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-11T23:33:40+09:00"
+    },
     {
       "id": "cand-0b9d9747de46",
       "status": "rejected",
