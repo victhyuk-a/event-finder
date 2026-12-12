@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-12",
   "contests": [
     {
       "id": "smartcity-ai-2026",
@@ -14,6 +14,54 @@
       "benefit": "아이디어 부문 대상 100만 원, 기술 부문 대상 300만 원",
       "url": "https://smartcity-ai.kr/",
       "sourceUrl": "https://www.nipa.kr/home/bsnsAll/3/nttDetail?bbsNo=1&bsnsDtlsIemNo=&nttNo=17003&tab=3"
+    },
+    {
+      "id": "kvic-startups-wings-ai-video-2026",
+      "title": "한국벤처투자 ‘스타트업에 날개를!’ 대국민 AI 영상 공모전",
+      "organizer": "한국벤처투자",
+      "deadline": "2026-12-29",
+      "deadlineTime": "23:59",
+      "announcement": "",
+      "resultNote": "2027년 1월 셋째 주 최종 발표 예정",
+      "category": "공모전",
+      "tags": "금융, 벤처투자, 스타트업, AI 영상, 전국",
+      "eligibility": "대한민국 국민 누구나, 개인 또는 3인 이하 팀",
+      "benefit": "온누리상품권 총 500만 원 규모, 부문별 대상 100만 원",
+      "manualReason": "신청서 작성과 영상 제출은 주최 측 접수 폼에서 직접 확인하세요.",
+      "url": "https://forms.gle/PGU8wjnJG8icdeMu5",
+      "sourceUrl": "https://www.kvic.or.kr/notice/kvic-notice/other-notice?id=5251"
+    },
+    {
+      "id": "chest-grant-ideas-2027",
+      "title": "사랑의열매 배분사업 아이디어 공모전",
+      "organizer": "사랑의열매 사회복지공동모금회",
+      "deadline": "2027-01-15",
+      "deadlineTime": "",
+      "announcement": "",
+      "resultNote": "2027년 3월 결과 발표 예정",
+      "category": "공모전",
+      "tags": "사회복지, 아이디어, 대외활동, 전국",
+      "eligibility": "사회문제 해결에 관심 있는 국민 누구나, 개인·5명 이내 팀·기관",
+      "benefit": "대상 보건복지부 장관상 및 상금 200만 원",
+      "manualReason": "지정 제안서와 개인정보 제공 동의서를 직접 제출해야 합니다.",
+      "url": "https://www.chest-contest.co.kr/mobile/receive_intro.asp?tp=contest_1",
+      "sourceUrl": "https://www.chest-contest.co.kr/mobile/info.asp"
+    },
+    {
+      "id": "db-ifc-17-2027",
+      "title": "2027 제17회 DB보험금융공모전(IFC)",
+      "organizer": "DB김준기문화재단",
+      "deadline": "2027-02-28",
+      "deadlineTime": "",
+      "announcement": "",
+      "resultNote": "2027년 4월 말 심사 발표 예정",
+      "category": "공모전",
+      "tags": "금융, 보험, 경제, 대학생, 대학원생",
+      "eligibility": "국내외 대학생 및 요강의 학기 기준을 충족하는 대학원생, 개인 또는 2인 팀",
+      "benefit": "대상 500만 원과 수상 등급별 금융탐방 등",
+      "manualReason": "회원 로그인 후 신청서를 제출합니다. 작품 접수는 2027년 2월 1일부터 별도로 진행됩니다.",
+      "url": "https://www.dbifc.co.kr/fec/competition/apply/apply",
+      "sourceUrl": "https://www.dbifc.co.kr/fec/fecInfo/handbook"
     }
   ]
 }
