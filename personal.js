@@ -20,7 +20,7 @@ const PANELS = [
 const STAGES = { ready: '미응모', submitted: '제출 완료', hold: '보류·확인 필요', won: '당첨·선정', lost: '미선정' };
 const FILTERS = [
   ['current', '지금 할 일'], ['urgent', 'D-3'], ['due', '오늘 지원'], ['announcing', '발표 예정'],
-  ['submitted', '제출 완료'], ['quiz', '설문·퀴즈'], ['hold', '보류·확인 필요'], ['interest', '관심 분야'], ['archive', '지난 공고'],
+  ['submitted', '제출 완료'], ['result-check', '발표 확인 필요'], ['quiz', '설문·퀴즈'], ['hold', '보류·확인 필요'], ['interest', '관심 분야'], ['archive', '지난 공고'],
 ];
 const esc = (s = '') => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const amount = (n) => Number(n || 0).toLocaleString('ko-KR');
@@ -218,6 +218,7 @@ export function mountPersonalBoards({ refreshEvents, getSyncCode }) {
   }
 
   const waiting = (item) => item.stage === 'submitted';
+  const resultCheckDue = (item) => waiting(item) && item.announcement && item.announcement <= day;
   const hasResult = (item) => item.stage === 'won' || item.stage === 'lost';
   const active = (item) => item.remaining >= 0 && !hasResult(item);
   const urgent = (item) => active(item) && item.remaining <= 3 && item.stage === 'ready';
@@ -234,6 +235,7 @@ export function mountPersonalBoards({ refreshEvents, getSyncCode }) {
       case 'urgent': return urgent(item);
       case 'due': return item.remaining === 0 && item.stage === 'ready';
       case 'announcing': return waiting(item);
+      case 'result-check': return resultCheckDue(item);
       case 'submitted': return secured(item.stage);
       case 'quiz': return active(item) && item.category === '설문·퀴즈';
       case 'hold': return active(item) && item.stage === 'hold';
@@ -270,9 +272,31 @@ export function mountPersonalBoards({ refreshEvents, getSyncCode }) {
       '<p>' + esc(item.organizer || '기관 미기록') + ' · ' + esc(item.category) + ' · ' + STAGES[item.stage] + '</p>' +
       (item.benefit ? '<p>혜택 · ' + esc(item.benefit) + '</p>' : '') +
       '<p>발표 · ' + esc(item.resultNote || todayLabel(item.announcement)) + '</p>' +
+      (resultCheckDue(item) ? '<p class="pb-attention">발표일이 지났습니다. 공식 발표나 Gmail 결과를 확인해 당첨·미선정을 기록해 주세요.</p>' : '') +
       (item.manualReason ? '<p class="pb-attention">' + esc(item.manualReason) + '</p>' : '') +
       '<div class="pb-actions">' + link(item.url, '공식 응모') + (item.sourceUrl && item.sourceUrl !== item.url ? link(item.sourceUrl, '공식 공고') : '') + '</div>' +
       '<form class="pb-form" data-entry-form="' + esc(item.id) + '">' + entryFields(item) + '</form></details>';
+  }
+
+  function gmailSearchLink(item) {
+    const query = 'newer_than:90d "' + item.title + '" {당첨 선정 발표 결과}';
+    return link('https://mail.google.com/mail/u/0/#search/' + encodeURIComponent(query), 'Gmail 결과 검색');
+  }
+
+  function renderResultCheckPanel(all) {
+    const panel = contests.querySelector('#resultCheckPanel');
+    if (!panel) return;
+    const due = all.filter(resultCheckDue).sort((a, b) => a.announcement.localeCompare(b.announcement));
+    panel.innerHTML = '<div class="pb-line"><h3>당첨 발표 자동 확인</h3><span class="pb-badge' +
+      (due.length ? ' pb-urgent' : '') + '">' + (due.length ? due.length + '건 확인 필요' : '확인할 발표 없음') + '</span></div>' +
+      (due.length
+        ? '<p class="pb-muted">발표일이 지난 제출 완료 건입니다. 공식 발표와 Gmail 결과를 확인한 뒤 결과를 바로 기록하세요. Gmail 자동 반영이 연결돼 있으면 일치하는 결과는 자동으로 채워집니다.</p>' +
+          due.map((item) => '<article class="pb-entry"><p><strong>' + esc(item.title) + '</strong></p>' +
+            '<p>' + esc(item.organizer || '기관 미기록') + ' · 발표 ' + esc(todayLabel(item.announcement)) + '</p>' +
+            '<div class="pb-actions">' + link(item.sourceUrl || item.url, '공식 발표 확인') + gmailSearchLink(item) +
+            '<button type="button" class="pb-btn pb-primary" data-result="won" data-entry-id="' + esc(item.id) + '">당첨으로 기록</button>' +
+            '<button type="button" class="pb-btn" data-result="lost" data-entry-id="' + esc(item.id) + '">미선정으로 기록</button></div></article>').join('')
+        : '<p class="pb-muted">발표일이 지난 제출 완료 건이 없습니다. 발표일이 되면 여기에 자동으로 모입니다.</p>');
   }
 
   function renderContestList() {
@@ -283,9 +307,10 @@ export function mountPersonalBoards({ refreshEvents, getSyncCode }) {
       return visibleInFilter(item) && terms.every((term) => text.includes(term));
     });
     if (filter === 'recommend') matches = matches.sort((a, b) => Number(matchesInterest(b)) - Number(matchesInterest(a))).slice(0, 5);
+    renderResultCheckPanel(all);
     contests.querySelector('#contestMetrics').innerHTML = metric('총 응모', all.filter((i) => secured(i.stage)).length + '건', 'applied') +
       metric('당첨·결과', all.filter(hasResult).length + '건', 'outcomes') + metric('마감 임박 D-3', all.filter(urgent).length + '건', 'urgent') +
-      metric('발표 대기', all.filter(waiting).length + '건', 'announcing');
+      metric('발표 확인 필요', all.filter(resultCheckDue).length + '건', 'result-check');
     contests.querySelector('#contestChips').innerHTML = FILTERS.map(([key, label]) => chip(key, label, filter, 'cfilter')).join('');
     contests.querySelector('#contestCount').textContent = matches.length + '건' +
       (filter === 'today-results' ? ' · 오늘 발표' : filter === 'recommend' ? ' · 마감 임박 추천' : '');
@@ -293,6 +318,7 @@ export function mountPersonalBoards({ refreshEvents, getSyncCode }) {
   }
 
   contests.innerHTML = '<h2 id="contests-title">공모전·응모 관리</h2><div id="contestMetrics" class="pb-metrics"></div>' +
+    '<section class="pb-panel" id="resultCheckPanel" aria-label="당첨 발표 자동 확인"></section>' +
     '<label class="pb-search"><span>공고 검색</span><input id="contestSearch" type="search" placeholder="제목·기관·키워드"></label>' +
     '<div id="contestChips" class="pb-chips" aria-label="공모전 필터"></div>' +
     '<details class="pb-panel" id="newContest"><summary>내 응모 기록 추가</summary><form class="pb-form" data-entry-form="new">' + entryFields() + '</form></details>' +
@@ -485,6 +511,18 @@ export function mountPersonalBoards({ refreshEvents, getSyncCode }) {
     else openCards.delete(target.dataset.entry);
   }, true);
   contests.addEventListener('click', (event) => {
+    const resultBtn = event.target.closest('[data-result]');
+    if (resultBtn) {
+      const item = allEntries().find((entry) => entry.id === resultBtn.dataset.entryId);
+      if (item) {
+        const { remaining, isApplied, ...snapshot } = item;
+        profile.entries[item.id] = { ...snapshot, stage: resultBtn.dataset.result, resultOn: day };
+        save();
+        renderContestList();
+        renderPanels();
+      }
+      return;
+    }
     const gmail = event.target.closest('[data-gmail]');
     if (gmail) {
       changeGmailConnection(gmail.dataset.gmail);
