@@ -1,6 +1,22 @@
 {
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "contests": [
+    {
+      "id": "kotra-post-export-1t-youth-2026",
+      "title": "Post 수출 1조 달러 청년 아이디어 공모전",
+      "organizer": "대한무역투자진흥공사",
+      "deadline": "2026-12-13",
+      "deadlineTime": "",
+      "announcement": "2026-12-18",
+      "resultNote": "12월 18일 1차 발표, 12월 22일 최종 발표 심사 잠정 예정",
+      "category": "공모전",
+      "tags": "무역, 수출, 청년, 아이디어, 전국",
+      "eligibility": "만 19~34세 청년, 개인 또는 최대 3인 팀",
+      "benefit": "대상 100만 원 등 총 300만 원, 기준 충족 시 참가 상품",
+      "manualReason": "공식 양식에 작성한 제안서를 공고에 나온 담당자 이메일로 직접 제출합니다.",
+      "url": "https://www.kotra.or.kr/subList/20000020753/subhome/bizAply/selectBizMntInfoDetail.do?cpbizYn=N&dtlBizMntNo=26ED01G",
+      "sourceUrl": "https://www.kotra.or.kr/subList/20000020753/subhome/bizAply/selectBizMntInfoDetail.do?cpbizYn=N&dtlBizMntNo=26ED01G"
+    },
     {
       "id": "smartcity-ai-2026",
       "title": "2026 국가시범도시 AI 아이디어·기술 공모전",
@@ -14,6 +30,22 @@
       "benefit": "아이디어 부문 대상 100만 원, 기술 부문 대상 300만 원",
       "url": "https://smartcity-ai.kr/",
       "sourceUrl": "https://www.nipa.kr/home/bsnsAll/3/nttDetail?bbsNo=1&bsnsDtlsIemNo=&nttNo=17003&tab=3"
+    },
+    {
+      "id": "boryeong-mud-30-poster-2026",
+      "title": "제30회 보령머드축제 공식 포스터 디자인 공모전",
+      "organizer": "보령축제관광재단",
+      "deadline": "2026-12-18",
+      "deadlineTime": "18:00",
+      "announcement": "2026-12-23",
+      "resultNote": "12월 23일 재단 홈페이지 게시 및 개별 통보 예정",
+      "category": "공모전",
+      "tags": "디자인, 포스터, 축제, 전국",
+      "eligibility": "대한민국 국민 누구나, 개인 또는 3인 이내 팀",
+      "benefit": "대상 250만 원, 최우수상 100만 원, 우수상 50만 원, 장려상 각 25만 원",
+      "manualReason": "신청서·심사용 파일·Illustrator 원본을 이메일로 보내고, 출력본도 우편 또는 방문으로 마감 시각까지 제출해야 합니다.",
+      "url": "https://mudfestival.or.kr/foundation/board/read?boardManagementNo=1&boardNo=1264&level=2&menuNo=6&page=2&searchCategory=2&searchType=title&searchWord=",
+      "sourceUrl": "https://mudfestival.or.kr/foundation/board/read?boardManagementNo=1&boardNo=1264&level=2&menuNo=6&page=2&searchCategory=2&searchType=title&searchWord="
     },
     {
       "id": "kvic-startups-wings-ai-video-2026",
@@ -30,6 +62,22 @@
       "manualReason": "신청서 작성과 영상 제출은 주최 측 접수 폼에서 직접 확인하세요.",
       "url": "https://forms.gle/PGU8wjnJG8icdeMu5",
       "sourceUrl": "https://www.kvic.or.kr/notice/kvic-notice/other-notice?id=5251"
+    },
+    {
+      "id": "kamco-small-business-program-naming-2026",
+      "title": "코로나 피해 소상공인 특별채무조정 프로그램 명칭 공모전",
+      "organizer": "한국자산관리공사",
+      "deadline": "2026-12-29",
+      "deadlineTime": "",
+      "announcement": "",
+      "resultNote": "2027년 1월 중 발표 예정",
+      "category": "공모전",
+      "tags": "금융, 소상공인, 명칭, 아이디어, 전국",
+      "eligibility": "전 국민 누구나",
+      "benefit": "최우수상 200만 원, 우수상 20만 원씩 3명, 참가상 커피 쿠폰 100명 추첨",
+      "manualReason": "주최 기관 공고의 QR코드를 이용해 네이버폼에 직접 제출합니다.",
+      "url": "https://www.kamco.or.kr/portal/bbs/view.do?bIdx=29555&mId=0701010000&ptIdx=380",
+      "sourceUrl": "https://www.kamco.or.kr/portal/bbs/view.do?bIdx=29555&mId=0701010000&ptIdx=380"
     },
     {
       "id": "chest-grant-ideas-2027",
