@@ -80,6 +80,37 @@
       "sourceUrl": "https://www.kamco.or.kr/portal/bbs/view.do?bIdx=29555&mId=0701010000&ptIdx=380"
     },
     {
+      "id": "tpanel-december-2026-signup",
+      "title": "2026 12월 회원가입 이벤트",
+      "organizer": "티패널",
+      "deadline": "2026-12-31",
+      "deadlineTime": "",
+      "announcement": "",
+      "resultNote": "2027년 1월 8일 쿠폰 지급 예정",
+      "category": "경품 이벤트",
+      "tags": "티패널, 가입, 프로파일 조사, 포인트",
+      "eligibility": "12월 1~31일 신규 가입자 중 2027년 1월 7일까지 패널 프로파일 조사에 참여한 회원",
+      "benefit": "조건 충족 시 네이버페이 포인트 쿠폰 2천 원권",
+      "manualReason": "티패널 정책에 따라 회원가입·로그인·프로파일 조사 참여는 본인이 직접 진행해야 합니다.",
+      "url": "https://www.tpanel.kr/Event/event_detail?EIDX=58",
+      "sourceUrl": "https://www.tpanel.kr/Event/event_detail?EIDX=58"
+    },
+    {
+      "id": "tpanel-december-2026-survey",
+      "title": "2026 12월 조사참여 이벤트",
+      "organizer": "티패널",
+      "deadline": "2026-12-31",
+      "deadlineTime": "",
+      "announcement": "2027-01-08",
+      "category": "설문·퀴즈",
+      "tags": "티패널, 설문, 경품",
+      "eligibility": "12월 중 프로파일 조사를 포함한 티패널 조사에 한 번 이상 참여한 회원",
+      "benefit": "투썸플레이스 케이크 1명, 구글플레이 5천 원권 5명 추첨",
+      "manualReason": "티패널은 자동화 가입·로그인·설문 참여를 금지합니다. 회원이 직접 로그인해 조사에 참여해야 합니다. 조기 종료될 수 있습니다.",
+      "url": "https://www.tpanel.kr/Event/event_detail?EIDX=59",
+      "sourceUrl": "https://www.tpanel.kr/Event/event_detail?EIDX=59"
+    },
+    {
       "id": "chest-grant-ideas-2027",
       "title": "사랑의열매 배분사업 아이디어 공모전",
       "organizer": "사랑의열매 사회복지공동모금회",
