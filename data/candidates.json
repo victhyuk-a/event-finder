@@ -1,10 +1,73 @@
 {
-  "updatedAt": "2026-12-11T23:33:40+09:00",
+  "updatedAt": "2026-12-14T22:28:35+09:00",
   "snapshots": {
     "kwdi-monthly-quiz": "be47addbcb8f6056",
     "mediastat-monthly-quiz": "f0a9c5910e52056c"
   },
   "candidates": [
+    {
+      "id": "cand-95ae77c42701",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "eventnet-freead",
+      "sourceName": "이벤트넷 홍보게시판 (단서 전용)",
+      "title": "[빗썸] 신규회원 최대 7만원 지급 이벤트",
+      "url": "https://eventnet.co.kr/board/freead/?cf=view&seq=35180&pg=1",
+      "publishedAt": "",
+      "matchedKeywords": [
+        "이벤트"
+      ],
+      "clueOnly": true,
+      "detectedAt": "2026-12-14T22:28:35+09:00"
+    },
+    {
+      "id": "cand-7871fdd6e037",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "eventnet-freead",
+      "sourceName": "이벤트넷 홍보게시판 (단서 전용)",
+      "title": "댓글 이벤트 참여하시고 선물 받아가세요!",
+      "url": "https://eventnet.co.kr/board/freead/?cf=view&seq=35194&pg=1",
+      "publishedAt": "",
+      "matchedKeywords": [
+        "이벤트",
+        "댓글 이벤트"
+      ],
+      "clueOnly": true,
+      "detectedAt": "2026-12-14T22:28:35+09:00"
+    },
+    {
+      "id": "cand-5ba3e5322267",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "eventnet-freead",
+      "sourceName": "이벤트넷 홍보게시판 (단서 전용)",
+      "title": "댓글 이벤트 참여하시고 상품권 받아가세요!",
+      "url": "https://eventnet.co.kr/board/freead/?cf=view&seq=35198&pg=1",
+      "publishedAt": "",
+      "matchedKeywords": [
+        "이벤트",
+        "댓글 이벤트"
+      ],
+      "clueOnly": true,
+      "detectedAt": "2026-12-14T22:28:35+09:00"
+    },
+    {
+      "id": "cand-890d622089d0",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "yt-befm",
+      "sourceName": "부산영어방송(BeFM) 공식 유튜브",
+      "title": "[🎁댓글이벤트🎁] [김조한의 처음 듣는 이야긴데 EP 4] 국립수산과학관",
+      "url": "https://www.youtube.com/watch?v=C6nv68y1-og",
+      "publishedAt": "2026-12-13",
+      "matchedKeywords": [
+        "댓글 이벤트",
+        "참여 방법"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-14T22:28:35+09:00"
+    },
     {
       "id": "cand-ea301784fdbf",
       "status": "pending",
