@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-16",
   "contests": [
     {
       "id": "kotra-post-export-1t-youth-2026",
@@ -30,6 +30,22 @@
       "benefit": "아이디어 부문 대상 100만 원, 기술 부문 대상 300만 원",
       "url": "https://smartcity-ai.kr/",
       "sourceUrl": "https://www.nipa.kr/home/bsnsAll/3/nttDetail?bbsNo=1&bsnsDtlsIemNo=&nttNo=17003&tab=3"
+    },
+    {
+      "id": "yeongwol-danjong-60-slogan-2026",
+      "title": "제60회 단종문화제 슬로건 공모전",
+      "organizer": "영월문화관광재단",
+      "deadline": "2026-12-17",
+      "deadlineTime": "",
+      "announcement": "2027-01-07",
+      "resultNote": "변경 공지 기준 2027년 1월 7일 발표, 수상자 개별 통보",
+      "category": "공모전",
+      "tags": "슬로건, 네이밍, 문화, 전국",
+      "eligibility": "단종문화제에 관심 있는 국민 누구나, 1인 1건",
+      "benefit": "대상 100만 원, 총상금 200만 원",
+      "manualReason": "미발표 본인 창작 슬로건과 설명을 네이버폼에 직접 제출합니다.",
+      "url": "https://naver.me/IgMEFdHJ",
+      "sourceUrl": "https://www.ywcf.or.kr/notices/3547"
     },
     {
       "id": "boryeong-mud-30-poster-2026",
