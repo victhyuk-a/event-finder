@@ -1,10 +1,26 @@
 {
-  "updatedAt": "2026-12-14T22:28:35+09:00",
+  "updatedAt": "2026-12-16T20:30:21+09:00",
   "snapshots": {
     "kwdi-monthly-quiz": "be47addbcb8f6056",
     "mediastat-monthly-quiz": "f0a9c5910e52056c"
   },
   "candidates": [
+    {
+      "id": "cand-a31db518982b",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "yt-lguplus",
+      "sourceName": "LG유플러스 공식 유튜브",
+      "title": "대한민국이 만든 AI가 국민 모두의 능력으로",
+      "url": "https://www.youtube.com/watch?v=PkdmrDL31mg",
+      "publishedAt": "2026-12-16",
+      "matchedKeywords": [
+        "이벤트 기간",
+        "#event"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-16T20:30:21+09:00"
+    },
     {
       "id": "cand-95ae77c42701",
       "status": "pending",
