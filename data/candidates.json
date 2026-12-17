@@ -1,10 +1,28 @@
 {
-  "updatedAt": "2026-12-16T20:30:21+09:00",
+  "updatedAt": "2026-12-17T21:43:09+09:00",
   "snapshots": {
     "kwdi-monthly-quiz": "be47addbcb8f6056",
     "mediastat-monthly-quiz": "f0a9c5910e52056c"
   },
   "candidates": [
+    {
+      "id": "cand-8484502bc9de",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "mois-notice-rss",
+      "sourceName": "행정안전부 공지사항 RSS",
+      "title": "\"2026년 행정안전부 대표홈페이지 고객만족도 설문조사(하반기)\" 이벤트 당첨자 알림",
+      "url": "https://www.mois.go.kr/frt/bbs/type013/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000006&nttId=131843",
+      "publishedAt": "2026-12-17",
+      "matchedKeywords": [
+        "이벤트",
+        "만족도",
+        "설문조사",
+        "기프티콘"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-17T21:43:09+09:00"
+    },
     {
       "id": "cand-a31db518982b",
       "status": "pending",
