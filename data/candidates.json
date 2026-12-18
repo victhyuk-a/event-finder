@@ -1,10 +1,25 @@
 {
-  "updatedAt": "2026-12-17T21:43:09+09:00",
+  "updatedAt": "2026-12-18T20:03:20+09:00",
   "snapshots": {
     "kwdi-monthly-quiz": "be47addbcb8f6056",
     "mediastat-monthly-quiz": "f0a9c5910e52056c"
   },
   "candidates": [
+    {
+      "id": "cand-9eebed3aa2ca",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "yt-mobis",
+      "sourceName": "현대모비스 공식 유튜브",
+      "title": "현대차그룹 직장인들이 퇴근 후 홍대에 모인 이유 🎤 MOBIDAY2 #모비템 #현대모비스 #현대자동차그룹 #캔스웰",
+      "url": "https://www.youtube.com/watch?v=8truzDCS0xI",
+      "publishedAt": "2026-12-18",
+      "matchedKeywords": [
+        "#event"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-18T20:03:20+09:00"
+    },
     {
       "id": "cand-8484502bc9de",
       "status": "pending",
