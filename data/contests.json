@@ -143,6 +143,22 @@
       "sourceUrl": "https://www.tpanel.kr/Event/event_detail?EIDX=59"
     },
     {
+      "id": "kiwisurvey-december-attendance-2026",
+      "title": "키위서베이 12월 출석체크",
+      "organizer": "키위서베이",
+      "deadline": "2026-12-31",
+      "deadlineTime": "",
+      "announcement": "",
+      "resultNote": "해당 출석 조건 충족 시 포인트 즉시 지급",
+      "category": "경품 이벤트",
+      "tags": "키위서베이, 출석체크, 포인트, 설문 패널",
+      "eligibility": "키위서베이 회원, 계정당 하루 한 번",
+      "benefit": "하루 10P, 10일 연속 출석마다 100P 추가. 31일 모두 출석한 경우 300P 추가",
+      "manualReason": "키위서베이 약관에 따라 출석체크 자동화는 금지됩니다. 회원이 직접 로그인해 출석 버튼을 누릅니다.",
+      "url": "https://kiwisurvey.kr/attendance",
+      "sourceUrl": "https://kiwisurvey.kr/attendance"
+    },
+    {
       "id": "chest-grant-ideas-2027",
       "title": "사랑의열매 배분사업 아이디어 공모전",
       "organizer": "사랑의열매 사회복지공동모금회",
