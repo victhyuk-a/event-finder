@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-19",
   "contests": [
     {
       "id": "kotra-post-export-1t-youth-2026",
@@ -62,6 +62,22 @@
       "manualReason": "신청서·심사용 파일·Illustrator 원본을 이메일로 보내고, 출력본도 우편 또는 방문으로 마감 시각까지 제출해야 합니다.",
       "url": "https://mudfestival.or.kr/foundation/board/read?boardManagementNo=1&boardNo=1264&level=2&menuNo=6&page=2&searchCategory=2&searchType=title&searchWord=",
       "sourceUrl": "https://mudfestival.or.kr/foundation/board/read?boardManagementNo=1&boardNo=1264&level=2&menuNo=6&page=2&searchCategory=2&searchType=title&searchWord="
+    },
+    {
+      "id": "khs-disaster-safety-2027",
+      "title": "2027 국가유산 재난안전 공모전",
+      "organizer": "국가유산청",
+      "deadline": "2026-12-28",
+      "deadlineTime": "18:00",
+      "announcement": "2027-02-03",
+      "resultNote": "2027년 2월 3일 발표 예정, 일정 변경 시 공식 홈페이지 공지",
+      "category": "공모전",
+      "tags": "국가유산, 재난안전, 영상, 포스터, 전국",
+      "eligibility": "대한민국 국민 누구나, 개인 또는 대표자 포함 3인 이내 팀",
+      "benefit": "국가유산청상 12점, 총상금 1,000만 원. 최우수상은 동영상 200만 원, 포스터 170만 원",
+      "manualReason": "공식 접수 페이지에서 본인 창작 영상 또는 포스터를 직접 제출합니다. 팀 응모는 구성원 정보 입력이 필요합니다.",
+      "url": "https://xn--o39a5rglg9hq5qvyiili2xdbobhzaca.com/",
+      "sourceUrl": "https://xn--o39a5rglg9hq5qvyiili2xdbobhzaca.com/summary"
     },
     {
       "id": "kvic-startups-wings-ai-video-2026",
@@ -157,6 +173,22 @@
       "manualReason": "회원 로그인 후 신청서를 제출합니다. 작품 접수는 2027년 2월 1일부터 별도로 진행됩니다.",
       "url": "https://www.dbifc.co.kr/fec/competition/apply/apply",
       "sourceUrl": "https://www.dbifc.co.kr/fec/fecInfo/handbook"
+    },
+    {
+      "id": "jindo-sea-parting-ai-song-video-2027",
+      "title": "2027년 제47회 진도신비의바닷길축제 AI 창작 노래 영상 공모전",
+      "organizer": "진도군",
+      "deadline": "2027-02-28",
+      "deadlineTime": "",
+      "announcement": "",
+      "resultNote": "2027년 3월 중 축제 홈페이지 공지 및 개별 통보 예정",
+      "category": "공모전",
+      "tags": "AI 영상, 음악, 축제, 진도, 전국",
+      "eligibility": "국내외 누구나, 지역 및 연령 제한 없이 개인 또는 팀당 1작품",
+      "benefit": "총상금 500만 원. 금상 150만 원, 은상 100만 원, 동상 50만 원, 인기상 각 20만 원",
+      "manualReason": "참가자가 직접 쓴 가사로 만든 영상을 본인 유튜브 채널에 게시하고, 신청서·동의서와 함께 이메일로 제출한 뒤 담당자에게 접수 여부를 확인해야 합니다.",
+      "url": "https://www.jindo.go.kr/home/gosi/general.cs?act=view&notAncmtMgtNo=26631",
+      "sourceUrl": "https://www.jindo.go.kr/home/gosi/general.cs?act=view&notAncmtMgtNo=26631"
     }
   ]
 }
