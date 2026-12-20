@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "contests": [
     {
       "id": "kotra-post-export-1t-youth-2026",
@@ -62,6 +62,38 @@
       "manualReason": "신청서·심사용 파일·Illustrator 원본을 이메일로 보내고, 출력본도 우편 또는 방문으로 마감 시각까지 제출해야 합니다.",
       "url": "https://mudfestival.or.kr/foundation/board/read?boardManagementNo=1&boardNo=1264&level=2&menuNo=6&page=2&searchCategory=2&searchType=title&searchWord=",
       "sourceUrl": "https://mudfestival.or.kr/foundation/board/read?boardManagementNo=1&boardNo=1264&level=2&menuNo=6&page=2&searchCategory=2&searchType=title&searchWord="
+    },
+    {
+      "id": "ktng-busan-artistart-7-2027",
+      "title": "제7회 아티스타트(ARTISTART) 전시 작가 공모",
+      "organizer": "KT&G 상상마당 부산",
+      "deadline": "2026-12-20",
+      "deadlineTime": "",
+      "announcement": "",
+      "resultNote": "2027년 1월 중 발표 예정",
+      "category": "공모전",
+      "tags": "미술, 전시, 작가, 부산, 울산, 경남",
+      "eligibility": "부산·울산·대구·경남·경북·전남·전북·제주 지역 미술대학 학부 2027년 2월 졸업 예정자. 2026년 졸업전시를 마친 2027년 8월 졸업 예정자도 지원 가능",
+      "benefit": "선정 작가 전시 예정, 2027년 2월 26일~4월 9일",
+      "manualReason": "신청서를 내려받아 필수 서류와 함께 공고의 이메일 두 곳으로 직접 제출하고 회신을 확인합니다.",
+      "url": "https://sangsangmadang.com/support/detail/374",
+      "sourceUrl": "https://sangsangmadang.com/support/detail/374"
+    },
+    {
+      "id": "khnp-einstein-class-18-2027",
+      "title": "2027 아인슈타인클래스 18기 대학생 멘토 모집",
+      "organizer": "한국수력원자력 · 더나은세상",
+      "deadline": "2026-12-21",
+      "deadlineTime": "24:00",
+      "announcement": "2027-01-08",
+      "resultNote": "2026년 12월 24일 서류 발표, 12월 30일 면접, 2027년 1월 8일 최종 발표 예정",
+      "category": "대외활동",
+      "tags": "대외활동, 대학생, 교육, 멘토링, 부산, 울산, 전국",
+      "eligibility": "국내 4년제 대학 학부 재학생, 평균 학점 3.0/4.5 이상이며 전 일정 참석 가능한 사람. 50명 선발",
+      "benefit": "장학금 300만 원(식비·숙박비 포함), 활동 인증서, 활동 지역 왕복 교통편 지원",
+      "manualReason": "공식 모집 공고문을 읽고 지원서를 직접 제출합니다. 서류 합격 시 면접에 참여해야 합니다.",
+      "url": "https://www.1.or.kr/einsteinclass/mento/",
+      "sourceUrl": "https://www.1.or.kr/einsteinclass/mento/"
     },
     {
       "id": "khs-disaster-safety-2027",
@@ -157,6 +189,22 @@
       "manualReason": "키위서베이 약관에 따라 출석체크 자동화는 금지됩니다. 회원이 직접 로그인해 출석 버튼을 누릅니다.",
       "url": "https://kiwisurvey.kr/attendance",
       "sourceUrl": "https://kiwisurvey.kr/attendance"
+    },
+    {
+      "id": "jinair-busan-aircraft-design-music-2026",
+      "title": "통합 진에어 항공기 디자인 & 음원 공모전",
+      "organizer": "진에어",
+      "deadline": "2026-12-31",
+      "deadlineTime": "",
+      "announcement": "",
+      "resultNote": "2027년 1월 말 결과 발표 예정",
+      "category": "공모전",
+      "tags": "부산, 경남, 항공기, 디자인, 음악",
+      "eligibility": "부산·경남 거주자 및 해당 지역 대학생, 개인 또는 팀",
+      "benefit": "총상금 800만 원과 항공권 34매. 부문별 대상 상금 200만 원 및 국제선 항공권 2매",
+      "manualReason": "생성형 AI를 활용한 작품은 제출할 수 없습니다. 진에어 홈페이지에서 신청서와 순수 창작 작품을 직접 제출합니다.",
+      "url": "https://www.jinair.com/promotion/eventView?evntSeq=15806",
+      "sourceUrl": "https://pknujob.pknu.ac.kr/main/30?action=view&bbsId=0&no=29818"
     },
     {
       "id": "chest-grant-ideas-2027",
