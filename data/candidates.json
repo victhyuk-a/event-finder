@@ -1,10 +1,42 @@
 {
-  "updatedAt": "2026-12-18T20:03:20+09:00",
+  "updatedAt": "2026-12-21T21:50:01+09:00",
   "snapshots": {
     "kwdi-monthly-quiz": "be47addbcb8f6056",
     "mediastat-monthly-quiz": "f0a9c5910e52056c"
   },
   "candidates": [
+    {
+      "id": "cand-7b6f4f1914a7",
+      "status": "pending",
+      "bucket": "gov24",
+      "sourceId": "korea-policy",
+      "sourceName": "대한민국 정책브리핑 정책뉴스",
+      "title": "내년 농식품 바우처 지원금 평균 25% 증액…18만 가구 지원",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978417",
+      "publishedAt": "",
+      "matchedKeywords": [
+        "바우처",
+        "지원금"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-21T21:50:01+09:00"
+    },
+    {
+      "id": "cand-0134290b70a7",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "yt-lguplus",
+      "sourceName": "LG유플러스 공식 유튜브",
+      "title": "[Simple. Lab Interview] EP. 07 스마트폰 AI부터 보이스피싱 예방까지, 어르신과 함께한 U+ 스마트폰 AI 교실",
+      "url": "https://www.youtube.com/watch?v=0gV6LgqUE38",
+      "publishedAt": "2026-12-21",
+      "matchedKeywords": [
+        "댓글 이벤트",
+        "#event"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-21T21:50:01+09:00"
+    },
     {
       "id": "cand-9eebed3aa2ca",
       "status": "pending",
