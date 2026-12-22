@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "contests": [
     {
       "id": "kotra-post-export-1t-youth-2026",
@@ -160,6 +160,22 @@
       "sourceUrl": "https://www.kvic.or.kr/notice/kvic-notice/other-notice?id=5251"
     },
     {
+      "id": "moin-global-friends-24-2027",
+      "title": "모인 글로벌 프렌즈(모글즈) 24기 모집",
+      "organizer": "모인",
+      "deadline": "2026-12-29",
+      "deadlineTime": "23:59",
+      "announcement": "2026-12-30",
+      "resultNote": "12월 30일 개별 이메일로 합격 여부 안내",
+      "category": "대외활동",
+      "tags": "금융, 해외송금, 서포터즈, 콘텐츠",
+      "eligibility": "만 19세 이상으로 활동 기간 중 모인 해외송금을 이용할 예정인 사람, 국내외 거주 무관",
+      "benefit": "공식 수료증, 콘텐츠 제작비 최대 6만 원, 조건에 따른 수수료 할인 및 친구 초대 리워드",
+      "manualReason": "공식 블로그에서 송금 대상 국가와 활동 조건을 확인한 후 지원서를 직접 작성해 제출합니다.",
+      "url": "https://themoin.com/blog/%EC%84%9C%ED%8F%AC%ED%84%B0%EC%A6%88-%EB%AA%A8%EC%A7%91-%EB%AA%A8%EC%9D%B8-%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%94%84%EB%A0%8C%EC%A6%88-%EB%AA%A8%EA%B8%80%EC%A6%88-24%EA%B8%B0-%EB%AA%A8%EC%A7%91/",
+      "sourceUrl": "https://themoin.com/blog/%EC%84%9C%ED%8F%AC%ED%84%B0%EC%A6%88-%EB%AA%A8%EC%A7%91-%EB%AA%A8%EC%9D%B8-%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%94%84%EB%A0%8C%EC%A6%88-%EB%AA%A8%EA%B8%80%EC%A6%88-24%EA%B8%B0-%EB%AA%A8%EC%A7%91/"
+    },
+    {
       "id": "kamco-small-business-program-naming-2026",
       "title": "코로나 피해 소상공인 특별채무조정 프로그램 명칭 공모전",
       "organizer": "한국자산관리공사",
@@ -239,6 +255,22 @@
       "sourceUrl": "https://pknujob.pknu.ac.kr/main/30?action=view&bbsId=0&no=29818"
     },
     {
+      "id": "nh-n-dolphin-15-2027",
+      "title": "NH농협은행 대학생봉사단 N돌핀 15기 모집",
+      "organizer": "NH농협은행",
+      "deadline": "2027-01-03",
+      "deadlineTime": "18:00",
+      "announcement": "2027-02-05",
+      "resultNote": "1월 14일 16시 서류 발표, 2월 5일 17시 최종 발표 예정",
+      "category": "대외활동",
+      "tags": "금융, 봉사, 대학생, 부산, 울산, 경남, 전국",
+      "eligibility": "2027년 3월 기준 전국 대학생 2~3학년(휴학생 포함). 활동 기간에 졸업학기가 포함된 경우 제외",
+      "benefit": "팀별 활동비와 봉사시간, 우수 활동자 은행장 표창 및 장학금 등",
+      "manualReason": "농협 채용정보에서 직접 지원합니다. 서류 합격자는 자기소개 영상과 사진을 내고 지역별 면접에 참여해야 합니다.",
+      "url": "https://with.nonghyup.com/jbnf/jbnfDtl.do?jbnfSqno=91651&srcAuthDsc=1",
+      "sourceUrl": "https://with.nonghyup.com/jbnf/jbnfDtl.do?jbnfSqno=91651&srcAuthDsc=1"
+    },
+    {
       "id": "chest-grant-ideas-2027",
       "title": "사랑의열매 배분사업 아이디어 공모전",
       "organizer": "사랑의열매 사회복지공동모금회",
@@ -269,6 +301,22 @@
       "manualReason": "Award Force에서 작품과 생성형 AI 사용 여부를 제출하고 마감 전 작품당 미화 30달러의 참가비를 납부합니다.",
       "url": "https://www.dbewaward.com/how-to-apply/submission",
       "sourceUrl": "https://www.dbewaward.com/"
+    },
+    {
+      "id": "hyundai-kids-motorshow-11-2027",
+      "title": "제11회 현대키즈모터쇼 그림 공모전",
+      "organizer": "현대자동차",
+      "deadline": "2027-02-21",
+      "deadlineTime": "",
+      "announcement": "",
+      "resultNote": "예선 결과 2027년 3월 중 발표, 초등부 오프라인 본선 5월 중 예정",
+      "category": "공모전",
+      "tags": "그림, 어린이, 자동차, 미술, 전국",
+      "eligibility": "전국 유치부(2027년 기준 연 나이 4~7세) 및 초등학생(저학년·고학년 부문)",
+      "benefit": "교육부 장관상, 현대자동차 대표이사상, 우수상 등. 최종 수상작 전시 예정",
+      "manualReason": "어린이가 직접 그린 그림을 촬영해 제출하고 원본을 보관해야 합니다. 접수 시 개인정보 이용 동의가 필요합니다.",
+      "url": "https://kidsmotorshow.com/about/overview/",
+      "sourceUrl": "https://www.hyundaimotorgroup.com/ko/news/hyundai-motor-company-11th-hyundai-kids-motor-show-contest"
     },
     {
       "id": "db-ifc-17-2027",
