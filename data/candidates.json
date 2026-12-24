@@ -1,10 +1,56 @@
 {
-  "updatedAt": "2026-12-23T14:35:04+09:00",
+  "updatedAt": "2026-12-24T22:35:28+09:00",
   "snapshots": {
     "kwdi-monthly-quiz": "be47addbcb8f6056",
     "mediastat-monthly-quiz": "f0a9c5910e52056c"
   },
   "candidates": [
+    {
+      "id": "cand-5f16cde888da",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "eventnet-freead",
+      "sourceName": "이벤트넷 홍보게시판 (단서 전용)",
+      "title": "#이벤트 #케이크 질병관리청 전지적 승관 시점 명장..",
+      "url": "https://eventnet.co.kr/board/freead/?cf=view&seq=35339&pg=1",
+      "publishedAt": "",
+      "matchedKeywords": [
+        "이벤트"
+      ],
+      "clueOnly": true,
+      "detectedAt": "2026-12-24T22:35:28+09:00"
+    },
+    {
+      "id": "cand-6167da7b1528",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "yt-befm",
+      "sourceName": "부산영어방송(BeFM) 공식 유튜브",
+      "title": "[🎁댓글이벤트🎁] [김조한의 처음 듣는 이야긴데 EP 5] 국립한국해양대학교 해양영어영문학과 편",
+      "url": "https://www.youtube.com/watch?v=MPY3nRgEKNA",
+      "publishedAt": "2026-12-24",
+      "matchedKeywords": [
+        "댓글 이벤트",
+        "참여 방법"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-24T22:35:28+09:00"
+    },
+    {
+      "id": "cand-f891ab9ac9d8",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "yt-mobis",
+      "sourceName": "현대모비스 공식 유튜브",
+      "title": "애스턴 마틴 F1 🏎️ 양상국 코앞에서 직관한 썰 풉니다 ㅣ 모비GO ep.12-2 RUF2026 #양상국 #F1 #현대모비스 #애스턴마틴",
+      "url": "https://www.youtube.com/watch?v=v1VJwFliRTA",
+      "publishedAt": "2026-12-24",
+      "matchedKeywords": [
+        "#event"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-24T22:35:28+09:00"
+    },
     {
       "id": "cand-904cfd1ee9fb",
       "status": "pending",
