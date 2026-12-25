@@ -1,10 +1,26 @@
 {
-  "updatedAt": "2026-12-24T22:35:28+09:00",
+  "updatedAt": "2026-12-25T22:26:14+09:00",
   "snapshots": {
     "kwdi-monthly-quiz": "be47addbcb8f6056",
     "mediastat-monthly-quiz": "f0a9c5910e52056c"
   },
   "candidates": [
+    {
+      "id": "cand-aba550b26b78",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "yt-befm",
+      "sourceName": "부산영어방송(BeFM) 공식 유튜브",
+      "title": "[🎁댓글이벤트🎁] [김조한의 처음 듣는 이야긴데 EP 6] 가덕도신공항 & 신항",
+      "url": "https://www.youtube.com/watch?v=3FNmR6f0lTk",
+      "publishedAt": "2026-12-25",
+      "matchedKeywords": [
+        "댓글 이벤트",
+        "참여 방법"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-25T22:26:14+09:00"
+    },
     {
       "id": "cand-5f16cde888da",
       "status": "pending",
