@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-27",
   "contests": [
     {
       "id": "kotra-post-export-1t-youth-2026",
@@ -224,6 +224,21 @@
       "sourceUrl": "https://www.kamco.or.kr/portal/bbs/view.do?bIdx=29555&mId=0701010000&ptIdx=380"
     },
     {
+      "id": "kosac-digital-seed-essay-2026",
+      "title": "2026년 디지털새싹 수기 공모전",
+      "organizer": "한국과학창의재단",
+      "deadline": "2026-12-30",
+      "deadlineTime": "16:00",
+      "announcement": "",
+      "category": "공모전",
+      "tags": "교육, 디지털새싹, 수기, 학생, 학부모, 교사",
+      "eligibility": "디지털새싹 참여 초등학생 및 참여 학생의 학부모, 디지털새싹·팝씨드를 신청하거나 활용한 교사, 운영기관",
+      "benefit": "41명에게 총 400만 원 상당 온누리상품권. 새싹상 3명 각 50만 원권",
+      "manualReason": "참가신청서·개인정보 및 저작물 활용 동의서·수기를 지정 양식에 작성해 직접 제출합니다.",
+      "url": "https://apply.kosac.re.kr/onlnRcpt/getBscInfo.do?pbancNo=2026-S733",
+      "sourceUrl": "https://newsac.kosac.re.kr/public/boards/1089/posts/62220"
+    },
+    {
       "id": "bucheon-sosa-library-naming-2026",
       "title": "(가칭) 소사도서관 명칭 공모전",
       "organizer": "부천시",
@@ -335,6 +350,38 @@
       "sourceUrl": "https://with.nonghyup.com/jbnf/jbnfDtl.do?jbnfSqno=91651&srcAuthDsc=1"
     },
     {
+      "id": "incheon-airport-value-jump-7-2027",
+      "title": "인천공항 가치점프 7기 대학생 장학샘 모집",
+      "organizer": "인천국제공항공사",
+      "deadline": "2027-01-07",
+      "deadlineTime": "24:00",
+      "announcement": "2027-02-12",
+      "resultNote": "1월 19일 서류 결과와 2월 12일 최종 결과를 개별 이메일로 안내 예정",
+      "category": "대외활동",
+      "tags": "멘토링, 교육봉사, 대학생, 장학금, 인천, 경기",
+      "eligibility": "인천·경기에서 10개월간 활동할 수 있는 대학(원) 재·휴학생. 2027년 1학기 기준 잔여 학기 2학기 이상",
+      "benefit": "학업 및 생활 장려 장학금 300만 원, 사회인 멘토링과 역량 강화 프로그램",
+      "manualReason": "온라인 지원서를 직접 제출합니다. 서류 합격자는 대면 면접에 참여하고 최종 합격자는 사전교육과 발대식에 참석해야 합니다.",
+      "url": "https://www.value-jump.org/landing",
+      "sourceUrl": "https://www.value-jump.org/landing"
+    },
+    {
+      "id": "sangju-representative-festival-ideas-2027",
+      "title": "상주시 대표축제 대국민 아이디어 공모전",
+      "organizer": "상주시",
+      "deadline": "2027-01-15",
+      "deadlineTime": "18:00",
+      "announcement": "",
+      "resultNote": "2027년 2월 말 결과 발표와 시상식 예정",
+      "category": "공모전",
+      "tags": "축제, 기획, 아이디어, 지역경제, 전국",
+      "eligibility": "만 19세 이상 국민 누구나, 개인 또는 팀. 법인·기관·단체는 관련 증빙 제출",
+      "benefit": "대상 3,000만 원, 최우수상 2,000만 원, 우수상 1,000만 원",
+      "manualReason": "지정 서류를 직접 제출하고, 본선 진출 시 PPT를 제출해 발표와 질의응답에 참여합니다.",
+      "url": "https://sangjufestival.com/",
+      "sourceUrl": "https://sangjufestival.com/"
+    },
+    {
       "id": "chest-grant-ideas-2027",
       "title": "사랑의열매 배분사업 아이디어 공모전",
       "organizer": "사랑의열매 사회복지공동모금회",
@@ -349,6 +396,22 @@
       "manualReason": "지정 제안서와 개인정보 제공 동의서를 직접 제출해야 합니다.",
       "url": "https://www.chest-contest.co.kr/mobile/receive_intro.asp?tp=contest_1",
       "sourceUrl": "https://www.chest-contest.co.kr/mobile/info.asp"
+    },
+    {
+      "id": "kiwoom-ai-trading-agent-hackathon-1-2027",
+      "title": "제1회 키움증권 AI 트레이딩 에이전트 해커톤",
+      "organizer": "키움증권",
+      "deadline": "2027-01-22",
+      "deadlineTime": "",
+      "announcement": "2027-02-26",
+      "resultNote": "2월 1일 서류 발표, 2월 26일 최종 발표 및 시상 예정",
+      "category": "공모전",
+      "tags": "금융, 모의투자, 해커톤, 대학생, AI, 전국",
+      "eligibility": "국내 대학(원) 재·휴학생. 팀으로 지원할 때는 팀원 전원이 자격을 충족해야 함",
+      "benefit": "총상금 1,000만 원, 대상 500만 원, 우수 참가자 인턴 기회",
+      "manualReason": "공식 페이지에서 참가 신청과 기획서를 직접 제출합니다. 본선은 모의투자 전용이며 실전계좌 주문을 연동하면 실격됩니다.",
+      "url": "https://openapi.kiwoom.com/m/hackathon/hackathonIntro?dummyVal=0",
+      "sourceUrl": "https://openapi.kiwoom.com/m/hackathon/hackathonIntro?dummyVal=0"
     },
     {
       "id": "dbew-award-2-2027",
