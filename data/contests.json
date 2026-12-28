@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "contests": [
     {
       "id": "kotra-post-export-1t-youth-2026",
@@ -255,6 +255,38 @@
       "sourceUrl": "https://bucheon.go.kr/site/program/gosi/view?ancmt_mgt_no=108811&currentpage=11&menuid=148002003001"
     },
     {
+      "id": "eu-korea-schuman-challenge-2026",
+      "title": "2026 슈만 챌린지: EU-한 파트너십 강화를 위한 정책 아이디어 공모전",
+      "organizer": "주한유럽연합대표부",
+      "deadline": "2026-12-30",
+      "deadlineTime": "",
+      "announcement": "2027-02-26",
+      "resultNote": "12월 30일 참가팀 등록 마감, 2027년 1월 29일 에세이 제출 마감, 2월 10일 결선 진출팀 발표, 2월 26일 결선·최종 발표 예정",
+      "category": "공모전",
+      "tags": "경제, 국제협력, 정책, 대학생, 대학원생, 전국",
+      "eligibility": "같은 국내 대학의 학부·석사과정 학생 3인 팀, 한국 국적 팀원 2명 이상 및 지도교수 또는 외부 EU 전문가 1명 필요",
+      "benefit": "1위 팀과 지도교수의 브뤼셀 연수 경비 전액 지원. 2위 태블릿, 3위 1인당 50만 원 상당 상품권",
+      "manualReason": "팀을 먼저 등록한 뒤 영문 정책 에세이를 직접 제출합니다. 결선 진출팀은 영어 발표와 질의응답에 참여합니다.",
+      "url": "https://www.eeas.europa.eu/delegations/south-korea/gongmo-2026-syuman-chaellinji-eu-han-pateuneosib-ganghwaleul-wihan-jeongchaeg-aidieo-gongmojeon_ko",
+      "sourceUrl": "https://www.eeas.europa.eu/delegations/south-korea/gongmo-2026-syuman-chaellinji-eu-han-pateuneosib-ganghwaleul-wihan-jeongchaeg-aidieo-gongmojeon_ko"
+    },
+    {
+      "id": "jeju-new-primary-school-name-2028",
+      "title": "2028년 신설 공립 초등학교 교명 제안 공모",
+      "organizer": "제주시교육지원청",
+      "deadline": "2026-12-30",
+      "deadlineTime": "",
+      "announcement": "",
+      "resultNote": "2027년 1월 중 제주시교육지원청 누리집 발표 예정",
+      "category": "공모전",
+      "tags": "교명, 네이밍, 초등학교, 제주",
+      "eligibility": "제주도민 누구나",
+      "benefit": "상품권 50만 원 이내. 같은 교명의 제안자 수에 따라 배분될 수 있음",
+      "manualReason": "공식 제안 양식을 작성해 온라인, 이메일, 우편 또는 방문으로 직접 제출합니다.",
+      "url": "https://www.jje.go.kr/jjse/board/view.jje?boardId=BBS_0000388&dataSid=1487409&menuCd=DOM_000001503001000000",
+      "sourceUrl": "https://www.jje.go.kr/board/view.jje?boardId=BBS_0000652&dataSid=1489724&menuCd=DOM_000000209001000000"
+    },
+    {
       "id": "youth-jeonse-fraud-zero-essay-2026",
       "title": "2026 청년 전세사기 피해예방 수기 공모전 「전세사기 ZERO 챌린지」",
       "organizer": "국토교통부 · 주택도시보증공사(HUG) · KB국민은행",
@@ -348,6 +380,22 @@
       "manualReason": "농협 채용정보에서 직접 지원합니다. 서류 합격자는 자기소개 영상과 사진을 내고 지역별 면접에 참여해야 합니다.",
       "url": "https://with.nonghyup.com/jbnf/jbnfDtl.do?jbnfSqno=91651&srcAuthDsc=1",
       "sourceUrl": "https://with.nonghyup.com/jbnf/jbnfDtl.do?jbnfSqno=91651&srcAuthDsc=1"
+    },
+    {
+      "id": "pnu-ai-convergence-essay-2026",
+      "title": "2026 PNU AI융합교육 수기 공모전",
+      "organizer": "부산대학교 AI융합교육원",
+      "deadline": "2027-01-06",
+      "deadlineTime": "23:59",
+      "announcement": "2027-01-14",
+      "resultNote": "2027년 1월 14일 심사 결과 발표 예정",
+      "category": "공모전",
+      "tags": "부산, 대학생, AI융합교육, 수기",
+      "eligibility": "2026학년도 부산대 SW융합트랙·SW융합전공 이수 중이거나 수료한 재학생, 또는 AI융합교육원 비교과 프로그램 참여 학생. 개인만 가능",
+      "benefit": "우수상 10명에게 각 20만 원, 총 200만 원",
+      "manualReason": "학생역량지원시스템에 로그인해 본인 작성 수기·동의서·참가 증빙을 직접 제출합니다. 생성형 AI를 활용했다면 도구와 활용 범위를 밝혀야 합니다.",
+      "url": "https://my.pusan.ac.kr/ko/extracurricular/eco2/contest/view/24838/description",
+      "sourceUrl": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1512957&mCode=MN095&mgr_seq=3&mode=view"
     },
     {
       "id": "incheon-airport-value-jump-7-2027",
@@ -444,6 +492,22 @@
       "manualReason": "어린이가 직접 그린 그림을 촬영해 제출하고 원본을 보관해야 합니다. 접수 시 개인정보 이용 동의가 필요합니다.",
       "url": "https://kidsmotorshow.com/about/overview/",
       "sourceUrl": "https://www.hyundaimotorgroup.com/ko/news/hyundai-motor-company-11th-hyundai-kids-motor-show-contest"
+    },
+    {
+      "id": "haksan-open-genre-webtoon-4-2027",
+      "title": "학산문화사 제4회 장르불문 웹툰 공모전",
+      "organizer": "학산문화사",
+      "deadline": "2027-02-26",
+      "deadlineTime": "23:59",
+      "announcement": "2027-03-31",
+      "resultNote": "2027년 3월 31일 학산문화사 공식 홈페이지와 SNS 발표",
+      "category": "공모전",
+      "tags": "웹툰, 만화, 창작, 출판, 전국",
+      "eligibility": "만 19세 이상 신인·기성 작가. 오리지널 및 출판 부문은 상업 미발표 창작물",
+      "benefit": "총상금 3,000만 원. 주최사와 작품 계약을 체결하는 조건으로 상금 지급",
+      "manualReason": "AI로 제작한 작품은 제출할 수 없습니다. 지원서·개인정보 동의서·원고를 ZIP 파일로 묶어 이메일로 직접 제출합니다.",
+      "url": "https://www.haksanpub.co.kr/ko/community/2201_event/1286",
+      "sourceUrl": "https://www.haksanpub.co.kr/ko/community/2201_event/1286"
     },
     {
       "id": "db-ifc-17-2027",
