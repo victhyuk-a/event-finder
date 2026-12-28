@@ -1,10 +1,40 @@
 {
-  "updatedAt": "2026-12-25T22:26:14+09:00",
+  "updatedAt": "2026-12-29T01:00:43+09:00",
   "snapshots": {
     "kwdi-monthly-quiz": "be47addbcb8f6056",
     "mediastat-monthly-quiz": "f0a9c5910e52056c"
   },
   "candidates": [
+    {
+      "id": "cand-d4425085c170",
+      "status": "pending",
+      "bucket": "gov24",
+      "sourceId": "korea-policy",
+      "sourceName": "대한민국 정책브리핑 정책뉴스",
+      "title": "내년 중소기업 수출바우처 3137억 원 '역대 최대'…2배 이상 확대",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978850",
+      "publishedAt": "",
+      "matchedKeywords": [
+        "바우처"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-29T01:00:43+09:00"
+    },
+    {
+      "id": "cand-d5f2cdce4fa0",
+      "status": "pending",
+      "bucket": "gov24",
+      "sourceId": "korea-policy",
+      "sourceName": "대한민국 정책브리핑 정책뉴스",
+      "title": "중소조선사 경쟁력 강화…내년 선수금환급보증 1조 원 이상으로 확대",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978858",
+      "publishedAt": "",
+      "matchedKeywords": [
+        "환급"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-29T01:00:43+09:00"
+    },
     {
       "id": "cand-aba550b26b78",
       "status": "pending",
