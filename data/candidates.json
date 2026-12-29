@@ -1,10 +1,40 @@
 {
-  "updatedAt": "2026-12-29T01:00:43+09:00",
+  "updatedAt": "2026-12-29T15:42:17+09:00",
   "snapshots": {
     "kwdi-monthly-quiz": "be47addbcb8f6056",
     "mediastat-monthly-quiz": "f0a9c5910e52056c"
   },
   "candidates": [
+    {
+      "id": "cand-38efe57ffc8d",
+      "status": "pending",
+      "bucket": "gov24",
+      "sourceId": "mois-press-rss",
+      "sourceName": "행정안전부 보도자료 RSS",
+      "title": "숨은 환급금부터 연말정산 혜택까지 행안부, 새해알뜰혜택서비스 3선 소개",
+      "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=132156",
+      "publishedAt": "2026-12-29",
+      "matchedKeywords": [
+        "환급"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-29T15:42:17+09:00"
+    },
+    {
+      "id": "cand-05f7c36bb57b",
+      "status": "pending",
+      "bucket": "gov24",
+      "sourceId": "mois-press-rss",
+      "sourceName": "행정안전부 보도자료 RSS",
+      "title": "소방 안전 관리부터 시설 점검 보고까지 몰라서 방문했던 소방민원, 이제 정부24에서 해결",
+      "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=132174",
+      "publishedAt": "2026-12-29",
+      "matchedKeywords": [
+        "정부24"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-29T15:42:17+09:00"
+    },
     {
       "id": "cand-d4425085c170",
       "status": "pending",
