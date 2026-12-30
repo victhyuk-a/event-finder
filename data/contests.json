@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "contests": [
     {
       "id": "kotra-post-export-1t-youth-2026",
@@ -335,6 +335,22 @@
       "sourceUrl": "https://www.kosaf.go.kr/ko/info.do?ctgrId1=&ctgrId2=&mode=view&page=1&pg=press01_02&searchStr=&searchType=&seqNo=21527"
     },
     {
+      "id": "greenfund-climate-relay-novel-2026",
+      "title": "환경재단 함께 쓰는 기후 웹소설 이벤트",
+      "organizer": "환경재단",
+      "deadline": "2026-12-31",
+      "deadlineTime": "23:59",
+      "announcement": "2027-01-08",
+      "resultNote": "2027년 1월 8일 환경재단 인스타그램 발표 및 수상자 개별 안내",
+      "category": "공모전",
+      "tags": "글쓰기, 소설, 기후, 환경, 전국",
+      "eligibility": "만 14세 이상 누구나",
+      "benefit": "총 20만 원 상당 문화상품권. 대상 10만 원, 인기상과 하드캐리상 각 5만 원",
+      "manualReason": "이벤트 페이지에서 다음 장을 직접 작성해 제출합니다. 시상 요건으로 환경재단 인스타그램 팔로우가 필요합니다.",
+      "url": "https://earth-event-2026-mbv4.vercel.app/",
+      "sourceUrl": "https://earth-event-2026-mbv4.vercel.app/"
+    },
+    {
       "id": "tpanel-december-2026-signup",
       "title": "2026 12월 회원가입 이벤트",
       "organizer": "티패널",
@@ -446,6 +462,20 @@
       "sourceUrl": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1512957&mCode=MN095&mgr_seq=3&mode=view"
     },
     {
+      "id": "koddi-public-integrity-survey-2027",
+      "title": "2027년 한국장애인개발원 외부 청렴도 설문조사",
+      "organizer": "한국장애인개발원",
+      "deadline": "2027-01-06",
+      "deadlineTime": "",
+      "announcement": "",
+      "category": "설문·퀴즈",
+      "tags": "설문, 청렴도, 공공기관, 전국",
+      "eligibility": "전 국민",
+      "manualReason": "공식 공지의 설문 링크 또는 QR코드로 들어가 직접 응답합니다.",
+      "url": "https://www.koddi.or.kr/bbs/notice01_view.jsp?brdNum=7431263",
+      "sourceUrl": "https://www.koddi.or.kr/bbs/notice01_view.jsp?brdNum=7431263"
+    },
+    {
       "id": "incheon-airport-value-jump-7-2027",
       "title": "인천공항 가치점프 7기 대학생 장학샘 모집",
       "organizer": "인천국제공항공사",
@@ -523,6 +553,22 @@
       "manualReason": "공식 페이지에서 참가 신청과 기획서를 직접 제출합니다. 본선은 모의투자 전용이며 실전계좌 주문을 연동하면 실격됩니다.",
       "url": "https://openapi.kiwoom.com/m/hackathon/hackathonIntro?dummyVal=0",
       "sourceUrl": "https://openapi.kiwoom.com/m/hackathon/hackathonIntro?dummyVal=0"
+    },
+    {
+      "id": "sieff-24-environmental-film-call-2027",
+      "title": "제24회 서울국제환경영화제 출품 공모",
+      "organizer": "환경재단",
+      "deadline": "2027-02-01",
+      "deadlineTime": "",
+      "announcement": "",
+      "resultNote": "경쟁 부문 선정과 상영 여부를 2027년 4월 1일까지 개별 안내 예정",
+      "category": "공모전",
+      "tags": "영화, 영상, 환경, 국제, 전국",
+      "eligibility": "2025년 1월 1일 이후 완성했고 서울국제환경영화제에 출품한 적 없는 환경 관련 영화. 장르·길이 제한 없음",
+      "benefit": "총상금 2,600만 원. 한국환경영화 부문 대상 1,000만 원, 국제환경영화 부문 대상 800만 원. 출품료 무료",
+      "manualReason": "국내외 작품별 접수 경로에서 상영본과 동일한 미리보기 파일 또는 비공개 상영 링크를 직접 제출합니다. 영어 이외 언어 작품에는 영어 자막이 필요합니다.",
+      "url": "https://www.seoulfc.or.kr/Communication/OfferingSearching/index.asp?IDX=3936&mode=view&no=474&p=1",
+      "sourceUrl": "https://filmfreeway.com/SIEFF"
     },
     {
       "id": "dbew-award-2-2027",
