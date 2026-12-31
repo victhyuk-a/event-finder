@@ -1,10 +1,25 @@
 {
-  "updatedAt": "2026-12-29T15:42:17+09:00",
+  "updatedAt": "2026-12-31T14:48:53+09:00",
   "snapshots": {
     "kwdi-monthly-quiz": "be47addbcb8f6056",
     "mediastat-monthly-quiz": "f0a9c5910e52056c"
   },
   "candidates": [
+    {
+      "id": "cand-54cd32be3703",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "eventnet-freead",
+      "sourceName": "이벤트넷 홍보게시판 (단서 전용)",
+      "title": "[질병관리청 #이벤트] 전지적 승관 시점 명장면 이..",
+      "url": "https://eventnet.co.kr/board/freead/?cf=view&seq=35391&pg=1",
+      "publishedAt": "",
+      "matchedKeywords": [
+        "이벤트"
+      ],
+      "clueOnly": true,
+      "detectedAt": "2026-12-31T14:48:53+09:00"
+    },
     {
       "id": "cand-38efe57ffc8d",
       "status": "pending",
