@@ -1,10 +1,56 @@
 {
-  "updatedAt": "2026-12-31T14:48:53+09:00",
+  "updatedAt": "2026-12-31T23:11:12+09:00",
   "snapshots": {
     "kwdi-monthly-quiz": "be47addbcb8f6056",
     "mediastat-monthly-quiz": "f0a9c5910e52056c"
   },
   "candidates": [
+    {
+      "id": "cand-ca68ac6e954e",
+      "status": "pending",
+      "bucket": "event_quiz",
+      "sourceId": "eventnet-freead",
+      "sourceName": "이벤트넷 홍보게시판 (단서 전용)",
+      "title": "[질병청 #이벤트] 성장일기 10부 OX 퀴즈 이벤트",
+      "url": "https://eventnet.co.kr/board/freead/?cf=view&seq=35395&pg=1",
+      "publishedAt": "",
+      "matchedKeywords": [
+        "이벤트",
+        "퀴즈"
+      ],
+      "clueOnly": true,
+      "detectedAt": "2026-12-31T23:11:12+09:00"
+    },
+    {
+      "id": "cand-97a383a8151c",
+      "status": "pending",
+      "bucket": "gov24",
+      "sourceId": "korea-policy",
+      "sourceName": "대한민국 정책브리핑 정책뉴스",
+      "title": "새해부터 정부24 앱 '내 지갑'에서 공공서비스 60종 한눈에",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979115",
+      "publishedAt": "",
+      "matchedKeywords": [
+        "정부24"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-31T23:11:12+09:00"
+    },
+    {
+      "id": "cand-7d5b2dc4d2c6",
+      "status": "pending",
+      "bucket": "gov24",
+      "sourceId": "mois-press-rss",
+      "sourceName": "행정안전부 보도자료 RSS",
+      "title": "흩어진 정부 서비스를 내 손안에, 정부24(앱) ‘내 지갑’",
+      "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=132257",
+      "publishedAt": "2026-12-31",
+      "matchedKeywords": [
+        "정부24"
+      ],
+      "clueOnly": false,
+      "detectedAt": "2026-12-31T23:11:12+09:00"
+    },
     {
       "id": "cand-54cd32be3703",
       "status": "pending",
