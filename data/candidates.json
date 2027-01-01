@@ -1,10 +1,25 @@
 {
-  "updatedAt": "2026-12-31T23:11:12+09:00",
+  "updatedAt": "2027-01-02T00:41:21+09:00",
   "snapshots": {
     "kwdi-monthly-quiz": "be47addbcb8f6056",
     "mediastat-monthly-quiz": "f0a9c5910e52056c"
   },
   "candidates": [
+    {
+      "id": "cand-c4c3827e944e",
+      "status": "pending",
+      "bucket": "trial",
+      "sourceId": "eventnet-freead",
+      "sourceName": "이벤트넷 홍보게시판 (단서 전용)",
+      "title": "[무료 체험] 행사·촬영 장비 렌탈업체 사장님 5곳을..",
+      "url": "https://eventnet.co.kr/board/freead/?cf=view&seq=35402&pg=1",
+      "publishedAt": "",
+      "matchedKeywords": [
+        "무료 체험"
+      ],
+      "clueOnly": true,
+      "detectedAt": "2027-01-02T00:41:21+09:00"
+    },
     {
       "id": "cand-ca68ac6e954e",
       "status": "pending",
